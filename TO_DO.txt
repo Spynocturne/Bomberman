@@ -1,0 +1,62 @@
+Le jeu 
+    Plateau 
+        Matrice carré (plateau de jeu) pouvant contenir:
+            Vide
+            Joueur 
+            Bombe
+            Explosion
+            Murs
+                Indestructible (incassable)
+                Destructible   (Destructible -Explosé-> Debris)
+                Renforce       (Renforcé -Explosé-> Destructible -Explosé-> Debris)
+                Roche_Explosif (Roche_Explosif -Explosé-> Roche -explose-> Debris)
+            Debris (equivalent a case vide)
+            Bonus
+
+    Bonus
+      Les différent bonus:
+        Augmentation du nb de Bombe
+        Augmentation de portée
+        Invinsiblité tempo
+        Bombe spécial
+            Destruction Accrue (La bombe détruit le mur sans s'areter au premier mur)
+            Esplosion carré    (La bombe explose en carré et pas en croix)
+
+    Joueur
+        Mouvement
+            Haut [i + 1][j]
+            Bas [i - 1][j]
+            Gauche [i][j- 1]
+            Droite [i][j + 1]
+            SI CASE_LIBRE
+                Vide
+                Debris
+                Bonus
+            
+        Pose Bombe
+            SI CASE_LIBRE
+                Vide
+                Debris
+            Touche bombe pressé:
+                stocke la case en mémoire
+                Si vide(le Joueur la quitte)
+                    La case devient une bombe et explose dans (Temp macro défini)
+
+    Bombe  
+        Prend une case vide -> attemps les x seconde -> explose
+        taille explosion prévue (augmentable bonus)
+
+    Explosion
+        -Si explosion touche bombe, la seconde explose instante
+        -Si rencontre un bloc cassable, détruit la case, puis s'arréte dans la direction où mur cassé (exeption pour Destruction accrue)
+    
+Mode de jeu
+    -2 Joueur 
+    -Pluie de bombe 
+    -Bonus dans les roches (quand on casse une roche ~2% chaque bonus donc 80% pas de bonus)        
+
+Quand projet finie: 
+    vider tout les fichier git
+    enlever les fichier caché
+
+Utilisé Doxygen qui génre automatiquement la documentation
