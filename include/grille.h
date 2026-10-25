@@ -1,0 +1,32 @@
+#ifndef GRILLE_H
+#define GRILLE_H
+
+
+#define MAX_GRID_WIDTH 40   /* Largeur en cases */
+#define MAX_GRID_HEIGHT 30  /* Hauteur en cases */
+#define MIN_GRID_WIDTH 10   /* Largeur minimale en cases */
+#define MIN_GRID_HEIGHT 10  /* Hauteur minimale en cases */
+#define NB_CELLS 1200
+
+#include <stdio.h>
+
+
+typedef enum {
+    CELL_EMPTY,                 /* Case vide */
+    CELL_PLAYER,                /* Le/Les Joueurs */
+    CELL_BOMB,                  /* Les Bombes (obstacles dynamiques) */
+    CELL_EXPLOSION,             /* Les parties de l'explosion (obstacles dynamiques)*/
+    CELL_WALL_INDESTRUCTIBLE,   /* Mur incassables */
+    CELL_WALL_CRACKED,          /* Mur destructibles */
+    CELL_WALL_REINFORCED,       /* Mur renforcé -Explosion-> CELL_WALL_CRACKED*/  
+    CELL_WALL_EXPLOSIVE,        /* Mur explosif explose comme une bombe si toucher par explosion*/
+    CELL_RUBBLE,                /* Débris de mur, marche comme case vide*/
+    CELL_BONUS_MORE_BOMBE,      /* Plus de bombe*/
+    CELL_BONUS_MORE_EXPLOSION,  /* L'explosion du joueur va plus loin*/
+    CELL_BONUS_INVINCIBLE,      /* Invincibilité tempo*/
+    CELL_SPECIAL_DESTRUCTION,   /* Explosion non limité par les murs*/
+    CELL_SPECIAL_SQUARE         /* Explosion en carré */
+} CellType;
+
+
+#endif
