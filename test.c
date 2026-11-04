@@ -15,3 +15,5 @@ git status
 git remote add origin git@github.com:Synocturne/Bomerman.git
 
 git remote -v
+git fetch origin
+git branch -a
