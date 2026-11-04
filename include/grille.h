@@ -28,5 +28,11 @@ typedef enum {
     CELL_SPECIAL_SQUARE         /* Explosion en carré */
 } CellType;
 
+typedef struct {
+    int width;
+    int height;
+    int has_borders;
+    CellType cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
+} Grid;
 
 #endif
