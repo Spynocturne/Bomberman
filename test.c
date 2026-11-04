@@ -19,3 +19,5 @@ git fetch origin
 git branch -a
 
   git clone git@github.com:Spynocturne/Bomberman.git
+
+tu casse les couilles git
