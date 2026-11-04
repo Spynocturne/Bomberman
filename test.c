@@ -23,3 +23,8 @@ git branch -a
 tu casse les couilles git
 
 https://github.com/El-Tome/projectSnakeInC/tree/main
+
+git pull
+git status
+git commit -m ""
+git push
