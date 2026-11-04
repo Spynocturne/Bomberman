@@ -4,4 +4,5 @@ ssh-keygen -t ed25519 -C "ton-email-github@example.com"
   
 eval "$(ssh-agent -s)"
 
-  ssh-add ~/.ssh/id_ed25519
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
