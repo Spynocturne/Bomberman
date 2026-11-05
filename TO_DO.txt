@@ -15,15 +15,15 @@ Le jeu
 
     Bonus
       Les différent bonus:
-        Augmentation du nb de Bombe
-        Augmentation de portée
+        Augmentation du nb de Bombe (la structure joueur possède un nb de bombe (départ a 1 bombe Max 10))
+        Augmentation de portée (La Bombe dans la structure joueur a une portée augmenté (départ boucle 0 a 1 max boucle 0 a 10))
         Invinsiblité tempo
         Bombe spécial
-            Destruction Accrue (La bombe détruit le mur sans s'areter au premier mur)
-            Esplosion carré    (La bombe explose en carré et pas en croix)
+            Destruction Accrue (La bombe détruit le mur sans s'areter au premier mur et fini sa boucle excepté si il y 'a un mur indestructible)
+            Esplosion carré    (La bombe explose en carré et pas en croix prend la partie explosion dans la structure bombe de la structure joueur)
 
     Joueur
-        Mouvement
+        Mouvement (vas vers une case libre et la case libre devient le joueur et celle que le joueur a quitté devient libre)
             Haut [i + 1][j]
             Bas [i - 1][j]
             Gauche [i][j- 1]
@@ -39,20 +39,20 @@ Le jeu
                 Debris
             Touche bombe pressé:
                 stocke la case en mémoire
-                Si vide(le Joueur la quitte)
+                Si vide(le Joueur la quitte donc if case == vide || case == debris)
                     La case devient une bombe et explose dans (Temp macro défini)
 
-    Bombe  
-        Prend une case vide -> attemps les x seconde -> explose
+    Bombe  (structure coordonnées x et y + taille explosion)
+        Prend une case vide -> attend les x seconde -> explose
         taille explosion prévue (augmentable bonus)
 
-    Explosion
+    Explosion 
         -Si explosion touche bombe, la seconde explose instante
-        -Si rencontre un bloc cassable, détruit la case, puis s'arréte dans la direction où mur cassé (exeption pour Destruction accrue)
+        -Si rencontre un bloc cassable, détruit la case, puis s'arrête dans la direction où mur cassé (exeption pour Destruction accrue)
     
 Mode de jeu
     -2 Joueur 
-    -Pluie de bombe 
+    -Pluie de bombe (entre 1 et 10 (faire un rand()) tombe sur des case libre)
     -Bonus dans les roches (quand on casse une roche ~2% chaque bonus donc 80% pas de bonus)        
 
 Quand projet finie: 
