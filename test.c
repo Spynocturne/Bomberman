@@ -28,3 +28,5 @@ git pull
 git status
 git commit -m ""
 git push
+
+/* salut */
