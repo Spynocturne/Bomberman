@@ -9,6 +9,6 @@ typedef struct{
 
 typedef struct{
     position joueur;
-}
+} joueur;
 #endif
 
