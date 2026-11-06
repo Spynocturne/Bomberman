@@ -33,20 +33,21 @@ Le jeu
                 Debris
                 Bonus
             
-        Pose Bombe
+        Pose Bombe (Quand la touche pose_bombe est presser, stocke la case en mémoire et lancela fonction poser_bombe )
             SI CASE_LIBRE
                 Vide
                 Debris
-            Touche bombe pressé:
-                stocke la case en mémoire
+            Touche bombe pressé:(attend qu'elle soit vide genre while(resultat ==0){si case_x_ case_y_ == vide alors plus vide pose bombe })
+                
                 Si vide(le Joueur la quitte donc if case == vide || case == debris)
                     La case devient une bombe et explose dans (Temp macro défini)
 
-    Bombe  (structure coordonnées x et y + taille explosion)
+    Bombe  (structure coordonnées (x et y) + taille explosion (un int entre 2 macro MIN_BOMBE et MAX_BOMBE))
         Prend une case vide -> attend les x seconde -> explose
         taille explosion prévue (augmentable bonus)
 
-    Explosion 
+        
+    Explosion (prend la valeur explosion de la structure bombe pour savoir sa distance (boucle for de i=0; i<=distance )
         -Si explosion touche bombe, la seconde explose instante
         -Si rencontre un bloc cassable, détruit la case, puis s'arrête dans la direction où mur cassé (exeption pour Destruction accrue)
     

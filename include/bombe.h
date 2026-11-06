@@ -6,12 +6,16 @@
 
 #define BOMB_FUSE_SECONDS 3  /* temp entre placement et explosion */
 #define MAX_BOMBS 10         /* nb max de bombes */
+#define MIN_BOMBS 1
+#define MAX_EXPLOSION 10
+#define MAX_EXPLOSION 1
 
 typedef struct {
     int x;
     int y;
     time_t heure_placement;
     int active;
+    int niv_explosion;        /* la distance d'explosion de la bombe  */
 } Bombe;
 
 typedef struct {
