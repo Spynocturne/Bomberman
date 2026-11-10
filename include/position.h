@@ -7,8 +7,5 @@ typedef struct{
     int y;
 } position;
 
-typedef struct{
-    position joueur;
-} joueur;
 #endif
 
