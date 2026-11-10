@@ -11,22 +11,38 @@
 #include <stdio.h>
 
 
+/*les different type de terrain possible pour les cases*/
 typedef enum {
-    CELL_EMPTY,                 /* Case vide */
-    CELL_PLAYER,                /* Le/Les Joueurs */
-    CELL_BOMB,                  /* Les Bombes (obstacles dynamiques) */
-    CELL_EXPLOSION,             /* Les parties de l'explosion (obstacles dynamiques)*/
-    CELL_WALL_INDESTRUCTIBLE,   /* Mur incassables */
-    CELL_WALL_CRACKED,          /* Mur destructibles */
-    CELL_WALL_REINFORCED,       /* Mur renforcé -Explosion-> CELL_WALL_CRACKED*/  
-    CELL_WALL_EXPLOSIVE,        /* Mur explosif explose comme une bombe si toucher par explosion*/
-    CELL_RUBBLE,                /* Débris de mur, marche comme case vide*/
-    CELL_BONUS_MORE_BOMBE,      /* Plus de bombe*/
-    CELL_BONUS_MORE_EXPLOSION,  /* L'explosion du joueur va plus loin*/
-    CELL_BONUS_INVINCIBLE,      /* Invincibilité tempo*/
-    CELL_SPECIAL_DESTRUCTION,   /* Explosion non limité par les murs*/
-    CELL_SPECIAL_SQUARE         /* Explosion en carré */
-} CellType;
+    TERRAIN_EMPTY,                 /* Case vide */
+    TERRAIN_WALL_INDESTRUCTIBLE,   /* Mur incassable */
+    TERRAIN_WALL_CRACKED,          /* Mur destructible */
+    TERRAIN_WALL_REINFORCED,       /* Mur renforcé - Explosion -> TERRAIN_WALL_CRACKED */
+    TERRAIN_WALL_EXPLOSIVE,        /* Mur explosif - Explose comme une bombe si touché par une explosion */
+    TERRAIN_RUBBLE                 /* Débris de mur, marche comme une case vide */
+} TerrainType;
+
+
+/*Les differents Bonus*/
+typedef enum {
+    BONUS_NONE,                 /* Aucun bonus */
+    BONUS_MORE_BOMBS,           /* Augmente le nombre de bombes que le joueur peut poser */
+    BONUS_MORE_EXPLOSION,       /* Augmente la portée des explosions du joueur */
+    BONUS_INVINCIBLE,           /* Invincibilité temporaire */
+    BONUS_SPECIAL_DESTRUCTION,  /* Explosion non limitée par les murs */
+    BONUS_SPECIAL_SQUARE        /* Explosion en carré */
+} BonusType;
+
+
+typedef struct {
+    TerrainType terrain;        /* Type de terrain de la case */
+    BonusType bonus;            /* Bonus présent sur la case */
+
+    int joueur_id;              /* Identifiant du joueur présent sur la case, -1 si aucun */
+    int bombe_id;               /* Identifiant de la bombe présente sur la case, -1 si aucune */
+    int explosion_timer;        /* Temps restant avant disparition de l'explosion */
+} Cell;
+
+
 
 typedef struct {
     int width;
