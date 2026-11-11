@@ -1,7 +1,7 @@
 #ifndef BOMBE_H
 #define BOMBE_H
 
-#include "grille.h"
+
 #include "position.h"
 #include <time.h>
 
@@ -9,9 +9,15 @@
 #define MAX_BOMBS 10         /* Nombre max de bombes */
 #define MIN_BOMBS 1          /* Nombre min de bombes */
 #define MAX_EXPLOSION 10     /* Porte max explosion */
-#define MAX_EXPLOSION 1      /* Porte min explosion */
+#define MIN_EXPLOSION 1      /* Porte min explosion */
+
 
 typedef struct {
+    short taille_explosion;    /* Portée des explosions du joueur */
+} Explosion;
+
+typedef struct {
+    short joueur_id;           /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
     int id;
     position p;
     time_t heure_placement;
@@ -24,10 +30,6 @@ typedef struct {
     int demande_en_attente;    /* Demande de pose en attente */
     position demande_position; /* La postion en attente d'être libérer */
 } GestionBombes;
-
-typedef struct {
-    short taille_explosion;    /* Portée des explosions du joueur */
-} Explosion;
 
 /* Initialise le gestionnaire de bombes */
 void initialiser_bombes(GestionBombes *gestion);
