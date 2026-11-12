@@ -1,7 +1,6 @@
 #ifndef BOMBE_H
 #define BOMBE_H
 
-#include "position.h"
 #include <time.h>
 
 #define BOMB_FUSE_SECONDS 3  /* Temp entre placement et explosion */

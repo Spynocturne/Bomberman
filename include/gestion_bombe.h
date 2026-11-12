@@ -1,7 +1,7 @@
 #ifndef GESTION_BOMBE_H
 #define GESTION_BOMBE_H
 
-#include "position.h"
+
 #include "bombe.h"
 #include "grille.h"
 #include "joueur.h"
