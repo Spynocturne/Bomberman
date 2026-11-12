@@ -1,5 +1,10 @@
+#ifndef JOUEUR_H
+#define JOUEUR_H
+
 #include "position.h"
 #include "bombe.h"
+
+#define NB_JOUEUR_MAX 2 /* Nombre de joueur max*/
 
 typedef enum {
     JOUEUR_MORT,
@@ -16,3 +21,5 @@ typedef struct{
     
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
 } Joueur;
+
+#endif
