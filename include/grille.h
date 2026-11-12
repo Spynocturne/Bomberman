@@ -2,13 +2,15 @@
 #define GRILLE_H
 
 
+#include <stdio.h>
+#include "bombe.h"
+
 #define MAX_GRID_WIDTH 40   /* Largeur en cases */
 #define MAX_GRID_HEIGHT 30  /* Hauteur en cases */
 #define MIN_GRID_WIDTH 10   /* Largeur minimale en cases */
 #define MIN_GRID_HEIGHT 10  /* Hauteur minimale en cases */
 #define NB_CELLS 1200
 
-#include <stdio.h>
 
 
 /*les different type de terrain possible pour les cases*/
@@ -38,7 +40,8 @@ typedef struct {
     BonusType bonus;            /* Bonus présent sur la case */
 
     int joueur_id;              /* Identifiant du joueur présent sur la case, -1 si aucun */
-    int bombe_id;               /* Identifiant de la bombe présente sur la case, -1 si aucune */
+    Bombe bombe;                /* */
+    
     int explosion_timer;        /* Temps restant avant disparition de l'explosion */
 } Cell;
 
@@ -48,7 +51,8 @@ typedef struct {
     int width;
     int height;
     int has_borders;
-    CellType cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
+    
+    Cell cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
 } Grid;
 
 /*Fonctions :*/
@@ -57,7 +61,7 @@ void clear_grid(Grid *grid);                          /*  - Remplit de CELL_EMPT
 void init_grid(Grid *grid, int has_borders);          /*  - Initialise tableau */
 void update_grid_with_snake(Grid *grid, Snake snake); /* - Marque cellules serpent */
 void update_grid_with_food(Grid *grid, Position food);/*  - Marque cellule nourriture */
-CellType get_cell(Grid grid, Position p);             /*  - Lecture cellule */
+Cell get_cell(Grid grid, Position p);                 /*  - Lecture cellule */
 void set_cell(Grid *grid, Position p, CellType type); /*  - Écriture cellule */
 
 

@@ -1,7 +1,6 @@
 #ifndef BOMBE_H
 #define BOMBE_H
 
-
 #include "position.h"
 #include <time.h>
 
@@ -11,28 +10,44 @@
 #define MAX_EXPLOSION 10     /* Porte max explosion */
 #define MIN_EXPLOSION 1      /* Porte min explosion */
 
+/* Les différents états d'une bombe */
+typedef enum {
+    BOMBE_INACTIVE, /* aucune bombe. */
+    BOMBE_ACTIVE,   /* bombe en attente*/
+    BOMBE_EXPLODING /* bombe dont l'explosion est en cours de traitement.*/
+} BombeEtat;
 
+
+ /* Portée des explosions du joueur */
 typedef struct {
-    short taille_explosion;    /* Portée des explosions du joueur */
+    short taille_explosion;   
 } Explosion;
 
-typedef struct {
-    short joueur_id;           /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
-    int id;
-    position p;
-    time_t heure_placement;
-    int active;
-    Explosion niv_explosion;   /* Portée de l'explosion de cette bombe */
+
+typedef struct {s
+    short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
+    position p;               /*Position Bombe*/
+    time_t heure_placement;   /*Moment ou placer */
+    BombeEtat etat;
+    Explosion niv_explosion;  /* Portée de l'explosion de cette bombe */
 } Bombe;
 
+/*
 typedef struct {
     Bombe bombes[MAX_BOMBS];
-    int demande_en_attente;    /* Demande de pose en attente */
-    position demande_position; /* La postion en attente d'être libérer */
+    int demande_en_attente;    /* Demande de pose en attente *
+    position demande_position; /* La postion en attente d'être libérer *
 } GestionBombes;
+*/
+
+
+/*********************************** 
+************* FONCTION *************
+************************************/
+
 
 /* Initialise le gestionnaire de bombes */
-void initialiser_bombes(GestionBombes *gestion);
+void initialiser_bombes(GestionBombes gestion);
 
 /* Enregistre une demande de pose */
 void demander_bombe(GestionBombes *gestion, int x, int y);
@@ -40,7 +55,7 @@ void demander_bombe(GestionBombes *gestion, int x, int y);
 /* Place les bombes et vérifie les explosions */
 void actualiser_bombes(
     GestionBombes *gestion,
-    CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
+    Cell grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
 );
 
 #endif
