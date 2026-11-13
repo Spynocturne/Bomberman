@@ -14,9 +14,9 @@ typedef struct {
 } GestionBombes;
 */
 
-/***************************************************
-******************FONCTION**************************
-*****************************************************/
+/****************************************************
+******************      FONCTION     ****************
+****************************************************/
 
 /*Si le joueur a une bombe posable dans l'inventaire + que l'endroit est vide + n'as pas de bombe sa renvoie 1 sinon 0 et vérifie */
 int verif_pose_bombe(Grid grid,  Joueur J, position p);
