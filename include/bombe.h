@@ -12,7 +12,7 @@
 /* Les différents états d'une bombe */
 typedef enum {
     BOMBE_INACTIVE, /* aucune bombe. */
-    BOMBE_ACTIVE,   /* bombe en attente*/
+    BOMBE_ACTIVE    /* bombe en attente*/
 } BombeEtat;
 
 
