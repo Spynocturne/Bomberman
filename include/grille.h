@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include "bombe.h"
+#include "position.h"
 
 #define MAX_GRID_WIDTH 40   /* Largeur en cases */
 #define MAX_GRID_HEIGHT 30  /* Hauteur en cases */
