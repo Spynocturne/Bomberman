@@ -42,8 +42,19 @@ void init_grid(Grid *grid, int has_borders){
     }
     /* mur destructible */
 
-    grille->cells[1][3].terrain = TERRAIN_WALL_CRACKED
+    grille->cells[1][3].terrain = TERRAIN_WALL_CRACKED;
+
+    /* position joueur */
+    grille->cells[1][1].terrain = TERRAIN_EMPTY;
     
+}
+
+Cell get_cell(Grid grille, Position position){
+    return grille.cells[position.y][position.x];
+}
+
+void set_cell(Grid *grid, Position p, CellType type){
+    grille->cells[position.y][position.x] = nouvelle_case;
 }
 
                 
