@@ -57,47 +57,4 @@ void set_cell(Grid *grid, Position p, CellType type){
     grille->cells[position.y][position.x] = nouvelle_case;
 }
 
-                
-                
-    
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int main() {
-    MLV_Event event;
-    int sortir = 0;
-
-    MLV_create_window("Bomberman", "Test du Jeu", 800, 800);
-
-    MLV_clear_window(MLV_COLOR_FIREBRICK);
-    MLV_draw_filled_rectangle(400, 400, 50, 50, MLV_COLOR_RED);
-    MLV_actualise_window();
-
-    while (sortir != 1) {
-        event = MLV_wait_event(
-            NULL, NULL, NULL,
-            NULL, NULL, NULL,
-            NULL, NULL, NULL
-        );
-
-        if (event == MLV_NONE) {
-            sortir = 1;
-        }
-    }
-
-    MLV_free_window();
-
-    exit(EXIT_SUCCESS);
-}
