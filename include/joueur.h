@@ -22,4 +22,10 @@ typedef struct{
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
 } Joueur;
 
+void init_joueur(joueur*j, position debut);
+int deplacement_libre(Grid*grid, position j);
+int deplacer(Grid*grid, Joueur*j, int x, int y);
+int ramasser_bonus(Grid*grid, Joueur*j);
+
+
 #endif
