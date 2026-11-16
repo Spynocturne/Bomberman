@@ -23,7 +23,12 @@ void pose_bombe(Grid grid,  Joueur j, position p){
 
 
 /*Verifie si la bombe dois exploser, et renvoie 1 si oui 0 sinon*/
-int verif_explosion(Bombe b);
+int verif_explosion(Bombe b){
+    int res = 0;
+    if((time(NULL) - b.heure_placement) >= BOMB_FUSE_SECONDS)
+        res = 1;
+    return res;
+}
 
 /*Crée l'explosion de la bombe et agis les destruction en consequence */
 void explosion_bombe(Grid grid, position p);
