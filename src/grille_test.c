@@ -1,42 +1,60 @@
-#include <stdio.h>
+#include <MLV/MLV_all.h>
 #include <stdlib.h>
+#include "grille.h"
 
-#define MAX 100
 
-void affichage_matrice(int mat[MAX][MAX], int lar, int lon){
-    int i, j;
-    for(i = 0; i < lar; i++) {
-        for(j = 0; j < lon; j++) { 
-            printf(" [%d] ", mat[i][j]);
+void clear_grid(Grid *grid){
+    int ligne, col;
+    for (ligne = 0; ligne < MAX_GRID_HEIGHT; ligne++){
+        for(col = 0; col < MAX_GRID_WIDTH; col++){
+            /* la case est vide */
+            grille->cells[ligne][col].terrain = TERRAIN_EMPTY;
+            
+            /* Aucun bonus sur la case */
+            grille->cells[ligne][colonne].bonus = BONUS_NONE;
+
+            /* Aucun joueur sur la case */
+            grille->cells[ligne][colonne].joueur_id = -1;
+
+            /* Aucune explosion sur la case */
+            grille->cells[ligne][colonne].explosion_timer = 0;
         }
-        printf("\n");
     }
 }
+void init_grid(Grid *grid, int has_borders){
+    int ligne, col;
 
-void init_mat(int mat[MAX][MAX], int lar, int lon){
-    int i, j;
-    for(i = 0; i < lar; i++) {
-        for(j = 0; j < lon; j++) {
-            mat[i][j] = 0;
+    grille->width = 20;
+    grille->height = 20;
+
+    grille->has_borders = has_borders;
+
+    clear_grid(grille);
+
+    for (ligne = 0; ligne < grille->height; ligne++){
+        for (col = 0; col < grille->width; col++){
+            /* on met des murs indestructibles sur les bordures */
+            if (has_borders && (ligne == 0 || ligne == grille->height - 1
+                 || col == 0 || col == grille->width - 1)){
+                grille->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
+            }
         }
     }
+    /* mur destructible */
+
+    grille->cells[1][3].terrain = TERRAIN_WALL_CRACKED;
+
+    /* position joueur */
+    grille->cells[1][1].terrain = TERRAIN_EMPTY;
+    
 }
 
-void init_joueur(int mat[MAX][MAX]){
-    mat[1][1] = 1;
+Cell get_cell(Grid grille, Position position){
+    return grille.cells[position.y][position.x];
 }
 
-void place_joueur(int mat[MAX][MAX], int x, int y){
-    mat[x][y] = 1;
+void set_cell(Grid *grid, Position p, CellType type){
+    grille->cells[position.y][position.x] = nouvelle_case;
 }
 
-int main(){
-    int mat[MAX][MAX];
-    int lar = 10, lon = 5;
 
-    init_mat(mat, lar, lon);
-    place_joueur(mat, 1, 1);
-    affichage_matrice(mat, lar, lon);
-
-    exit(EXIT_SUCCESS);
-}
