@@ -12,7 +12,7 @@
 /* Les différents états d'une bombe */
 typedef enum {
     BOMBE_INACTIVE, /* aucune bombe. */
-    BOMBE_ACTIVE,   /* bombe en attente*/
+    BOMBE_ACTIVE    /* bombe en attente*/
 } BombeEtat;
 
 
@@ -22,7 +22,7 @@ typedef struct {
 } Explosion;
 
 
-typedef struct {s
+typedef struct {
     short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
     time_t heure_placement;   /*Moment ou placer */
     BombeEtat etat;
