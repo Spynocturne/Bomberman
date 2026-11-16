@@ -20,6 +20,9 @@ void pose_bombe(Grid grid,  Joueur J, position p);
 /*Verifie si la bombe dois exploser, et renvoie 1 si oui 0 sinon*/
 int verif_explosion(Bombe b);
 
+/*gere comment reagis un Terrain a une explosion*/
+TerrainType result_explosion(TerrainType);
+
 /*Crée l'explosion de la bombe et agis les destruction en consequence */
 void explosion_bombe(Grid grid, position p);
 

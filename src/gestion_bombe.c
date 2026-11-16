@@ -30,8 +30,10 @@ int verif_explosion(Bombe b){
     return res;
 }
 
+/*gere comment reagis un Terrain a une explosion*/
+TerrainType result_explosion(TerrainType);
+
 /*Crée l'explosion de la bombe et agis les destruction en consequence */
-void explosion_bombe(Grid grid, position p);
+void explosion_bombe(Grid grid, position p){
+}
 
-
-/*ALLEZ FOUILLEZ bombe.c IL Y AS PEUT ËTRE DES FONCTIONS UTILE, A TERME bombe.c SERA SUPR*/
