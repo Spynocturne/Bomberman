@@ -6,13 +6,6 @@
 #include "grille.h"
 #include "joueur.h"
 
-/*
-typedef struct {
-    Bombe bombes[MAX_BOMBS];
-    int demande_en_attente;    /* Demande de pose en attente *
-    position demande_position; /* La postion en attente d'être libérer *
-} GestionBombes;
-*/
 
 /****************************************************
 ******************      FONCTION     ****************
