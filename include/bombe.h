@@ -22,7 +22,7 @@ typedef struct {
 } Explosion;
 
 
-typedef struct {s
+typedef struct {
     short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
     time_t heure_placement;   /*Moment ou placer */
     BombeEtat etat;
