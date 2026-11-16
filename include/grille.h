@@ -63,5 +63,4 @@ Cell get_cell(Grid grid, Position p);                 /*  - Lecture cellule */
 void set_cell(Grid *grid, Position p, CellType type); /*  - Écriture cellule */
 
 
-
 #endif

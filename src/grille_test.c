@@ -1,42 +1,92 @@
-#include <stdio.h>
+#include <MLV/MLV_all.h>
 #include <stdlib.h>
+#include "grille.h"
 
-#define MAX 100
 
-void affichage_matrice(int mat[MAX][MAX], int lar, int lon){
-    int i, j;
-    for(i = 0; i < lar; i++) {
-        for(j = 0; j < lon; j++) { 
-            printf(" [%d] ", mat[i][j]);
+void clear_grid(Grid *grid){
+    int ligne, col;
+    for (ligne = 0; ligne < MAX_GRID_HEIGHT; ligne++){
+        for(col = 0; col < MAX_GRID_WIDTH; col++){
+            /* la case est vide */
+            grille->cells[ligne][col].terrain = TERRAIN_EMPTY;
+            
+            /* Aucun bonus sur la case */
+            grille->cells[ligne][colonne].bonus = BONUS_NONE;
+
+            /* Aucun joueur sur la case */
+            grille->cells[ligne][colonne].joueur_id = -1;
+
+            /* Aucune explosion sur la case */
+            grille->cells[ligne][colonne].explosion_timer = 0;
         }
-        printf("\n");
     }
 }
+void init_grid(Grid *grid, int has_borders){
+    int ligne, col;
 
-void init_mat(int mat[MAX][MAX], int lar, int lon){
-    int i, j;
-    for(i = 0; i < lar; i++) {
-        for(j = 0; j < lon; j++) {
-            mat[i][j] = 0;
+    grille->width = 20;
+    grille->height = 20;
+
+    grille->has_borders = has_borders;
+
+    clear_grid(grille);
+
+    for (ligne = 0; ligne < grille->height; ligne++){
+        for (col = 0; col < grille->width; col++){
+            /* on met des murs indestructibles sur les bordures */
+            if (has_borders && (ligne == 0 || ligne == grille->height - 1
+                 || col == 0 || col == grille->width - 1)){
+                grille->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
+            }
         }
     }
+    /* mur destructible */
+
+    grille->cells[1][3].terrain = TERRAIN_WALL_CRACKED
+    
 }
 
-void init_joueur(int mat[MAX][MAX]){
-    mat[1][1] = 1;
-}
+                
+                
+    
 
-void place_joueur(int mat[MAX][MAX], int x, int y){
-    mat[x][y] = 1;
-}
 
-int main(){
-    int mat[MAX][MAX];
-    int lar = 10, lon = 5;
 
-    init_mat(mat, lar, lon);
-    place_joueur(mat, 1, 1);
-    affichage_matrice(mat, lar, lon);
+
+
+
+
+
+
+
+
+
+
+
+
+int main() {
+    MLV_Event event;
+    int sortir = 0;
+
+    MLV_create_window("Bomberman", "Test du Jeu", 800, 800);
+
+    MLV_clear_window(MLV_COLOR_FIREBRICK);
+    MLV_draw_filled_rectangle(400, 400, 50, 50, MLV_COLOR_RED);
+    MLV_actualise_window();
+
+    while (sortir != 1) {
+        event = MLV_wait_event(
+            NULL, NULL, NULL,
+            NULL, NULL, NULL,
+            NULL, NULL, NULL
+        );
+
+        if (event == MLV_NONE) {
+            sortir = 1;
+        }
+    }
+
+    MLV_free_window();
 
     exit(EXIT_SUCCESS);
 }
