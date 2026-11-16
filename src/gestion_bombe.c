@@ -1,10 +1,25 @@
 #include "../include/gestion_bombe.h"
 
-/*Si le joueur a une bombe posable dans l'inventaire + que l'endroit est vide + n'as pas de bombe sa renvoie 1 sinon 0 et vérifie */
-int verif_pose_bombe(Grid grid,  Joueur J, position p);
+/*Si le joueur a une bombe posable dans l'inventaire + n'as pas de bombe + que l'endroit est vide sa renvoie 1 sinon 0 et vérifie */
+int verif_pose_bombe(Grid grid,  Joueur j, position p){
+    int res = 0;
+    
+    if((j.nb_bombe_active < j.nb_bombe_max) ||
+       (grid.cells[p.x][p.y].bombe.etat == BOMBE_INACTIVE) ||
+       (grid.cells[p.x][p.y].terrain == TERRAIN_EMPTY)
+        )
+        res = 1;
+    return res;
+}
 
 /*Modifie la grille pour y mettre la bombe et retire une bombe au joueur */
-void pose_bombe(Grid grid,  Joueur J, position p);
+void pose_bombe(Grid grid,  Joueur j, position p){
+    if(verif_pose_bombe(grid, j, p)){
+        grid.cells[p.x][p.y].bombe.etat = BOMBE_ACTIVE;
+        grid.cells[p.x][p.y].bombe.heure = time(NULL);
+    }
+}
+
 
 /*Verifie si la bombe dois exploser, et renvoie 1 si oui 0 sinon*/
 int verif_explosion(Bombe b);
