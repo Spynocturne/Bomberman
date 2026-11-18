@@ -1,6 +1,6 @@
 #ifndef ajout_bonus_H
 #define ajout_bonus_H
-
+#define BONUS_PROBABILITY 30
 
 #include "joueur.h"
 #include "grille.h"
