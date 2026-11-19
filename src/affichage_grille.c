@@ -1,8 +1,8 @@
 
 #include <stdio.h>
 #include <MLV/MLV_all.h>
-#include "grille.h"
-#include "affichage_grille.h"
+#include "../include/grille.h"
+#include "../include/affichage_grille.h"
 
 void afficher_grille(Grid grille) {
     int ligne, col;

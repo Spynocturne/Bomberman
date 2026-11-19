@@ -9,7 +9,7 @@ typedef struct{
 
 Score tab[NB_SCORE];
 
-int score_save(Score tab[NB_SCORE], int n];
+int score_save(Score tab[NB_SCORE], int n);
 int score_classement(Score tab[NB_SCORE], int n, int score);
 
 #endif

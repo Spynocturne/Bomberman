@@ -3,6 +3,8 @@
 
 #include "position.h"
 #include "bombe.h"
+#include "grille.h"
+
 
 #define NB_JOUEUR_MAX 2 /* Nombre de joueur max*/
 
@@ -22,10 +24,9 @@ typedef struct{
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
 } Joueur;
 
-void init_joueur(Joueur j, position debut);
-int deplacement_libre(Grid grid, position j);
-int deplacer(Grid grid, Joueur j, int x, int y);
-int ramasser_bonus(Grid grid, Joueur j);
+void init_joueur(Joueur*j);
+int deplacement_valide(Grid*grid, position p);
+int avancer_joueur(Grid *grid, Joueur *j, int x, int y);
 
 
 #endif

@@ -58,7 +58,7 @@ typedef struct {
 
 /*Fonctions :*/
 
-void clear_grid(TerrainType *grid);                               /*  - Remplit de CELL_EMPTY */
+void clear_grid(Grid *grid);                               /*  - Remplit de CELL_EMPTY */
 void init_grid(Grid *grid, int has_borders);                      /*  - Initialise tableau */
 Cell get_cell(Grid grid, position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, position p, TerrainType type);  /*  - Écriture cellule Terrain */
