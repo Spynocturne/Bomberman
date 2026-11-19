@@ -1,7 +1,5 @@
-#ifndef affichage_grille_H
-#define affichage_grille_H
-#include "../src/grille_test.h"
-
+#ifndef AFFICHAGE_GRILLE_H
+#define AFFICHAGE_GRILLE_H
 
 
 void afficher_grille(Grid grille); /* affichage de 1er niveau */
