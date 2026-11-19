@@ -1,6 +1,6 @@
 #ifndef affichage_grille_H
 #define affichage_grille_H
-#include "grille.h"
+#include "../src/grille_test.h"
 
 
 
