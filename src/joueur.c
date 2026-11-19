@@ -11,8 +11,32 @@ void init_joueur(Joueur*j){
 }
 
 
-int deplacement_libre(Grid*grid, position j);
+int deplacement_valide(Grid*grid, position p){ /* verifie que le joueur ne depasse les limites du terrain */
+    int vide = 0; /* case pas vide */
+    if (p.x < 0 || p.x >= MAX_GRID_WIDTH || p.y < 0 || p.y >= MAX_GRID_HEIGHT){
+        vide = 0;
+    }
 
+    if (grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY){ /* case vide */
+        vide = 1;
+    }
+    return vide;
+}
 
+int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
+    position p;
+    int deplacement_possible = 0; /* Par defaut le deplacement est impossible */
 
-int deplacer(Grid*grid, Joueur*j, int x, int y);
+    /* Calcule la nouvelle position du joueur*/
+    p.x = j->p.x + x;
+    p.y = j->p.y + y;
+
+    /* Verifie si le déplacement est possible */
+    if (deplacement_valide(grid, p) == 1) {
+        j->p.x = p.x;
+        j->p.y = p.y;
+        deplacement_possible = 1;
+    }
+
+    return deplacement_possible;
+}
