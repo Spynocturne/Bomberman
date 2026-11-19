@@ -80,9 +80,22 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button key){
 void get_event_two_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
     MLV_Button_state bouton;
     MLV_Keyboard_button key;
-    MLV_Event evet;
+    MLV_Event event;
     *p1_key = NONE;
     *p2_key = NONE;
-
     
-    
+    event = MLV_get_event(
+        &key
+        NULL
+        NULL
+        NULL
+        NULL
+        NULL
+        &bouton
+        );
+    if(event == MLV_KEY && bouton == MLV_PRESSED){
+        *p1_key = convert_key_to_enum(key);
+        *p2_key = convert_key_to_enum2(key);
+    }
+}
+/*cette fonction permet de recupere les evenement des 2 joueurs silmultane*/
