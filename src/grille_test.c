@@ -1,6 +1,6 @@
 #include <MLV/MLV_all.h>
 #include <stdlib.h>
-#include "grille.h"
+#include "../include/grille.h"
 
 
 void clear_grid(Grid *grid){
@@ -11,13 +11,13 @@ void clear_grid(Grid *grid){
             grid->cells[ligne][col].terrain = TERRAIN_EMPTY;
             
             /* Aucun bonus sur la case */
-            grid->cells[ligne][colonne].bonus = BONUS_NONE;
+            grid->cells[ligne][col].bonus = BONUS_NONE;
 
             /* Aucun joueur sur la case */
-            grid->cells[ligne][colonne].joueur_id = -1;
+            grid->cells[ligne][col].joueur_id = -1;
 
             /* Aucune explosion sur la case */
-            grid->cells[ligne][colonne].explosion_timer = 0;
+            grid->cells[ligne][col].explosion_timer = 0;
         }
     }
 }
@@ -49,12 +49,12 @@ void init_grid(Grid *grid, int has_borders){
     
 }
 
-Cell get_cell(Grid grid, Position p){
+Cell get_cell(Grid grid, position p){
     return grid.cells[p.y][p.x];
 }
 
-void set_cell(Grid *grid, Position p, BonusType type){
-    grid->cells[p.y][p.x] = nouvelle_case;
+void set_cell(Grid *grid, position p, BonusType type){
+    grid->cells[p.y][p.x].bonus = type;
 }
 
 
