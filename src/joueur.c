@@ -1,7 +1,7 @@
 #include "../include/joueur.h"
 #include "../include/grille.h"
 
-void init_joueur(Joueur*j){
+void init_joueur(Grid*grid, Joueur*j){
     j->p.x = 0; /*on initi la position a x = 0 et y = 0*/
     j->p.y = 0;
     j->nb_bombe_active = 0; /*le joueur commence avec 0 bombe active*/
@@ -16,7 +16,7 @@ int deplacement_valide(Grid*grid, position p){ /* verifie que le joueur ne depas
     if (p.x < 0 || p.x >= MAX_GRID_WIDTH || p.y < 0 || p.y >= MAX_GRID_HEIGHT){
         vide = 0;
     }
-    else if (grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY){ /* case vide */
+    else if (grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY || grid->cells[p.y][p.x].terrain == TERRAIN_RUBBLE){ /* case vide */
         vide = 1;
     }
     return vide;
