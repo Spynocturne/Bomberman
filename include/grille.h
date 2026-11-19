@@ -41,7 +41,7 @@ typedef struct {
     BonusType bonus;            /* Bonus présent sur la case */
 
     int joueur_id;              /* Identifiant du joueur présent sur la case, -1 si aucun */
-    Bombe bombe;                /* */
+    Bombe bombe;                /* bombe sur la grille */
     
     int explosion_timer;        /* Temps restant avant disparition de l'explosion */
 } Cell;
