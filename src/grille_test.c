@@ -38,6 +38,11 @@ void init_grid(Grid *grid, int has_borders){
                  || col == 0 || col == grid->width - 1)){
                 grid->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
             }
+            /* murs indestructibles une case sur deux */
+            else if (ligne % 2 == 0 && col % 2 == 0 && ligne != grid->height - 1 && col != grid->width - 1) {
+
+                grid->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
+            }
         }
     }
     /* mur destructible */
