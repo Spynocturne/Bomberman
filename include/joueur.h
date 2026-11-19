@@ -3,6 +3,8 @@
 
 #include "position.h"
 #include "bombe.h"
+#include "grille.h"
+
 
 #define NB_JOUEUR_MAX 2 /* Nombre de joueur max*/
 

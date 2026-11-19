@@ -79,15 +79,10 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button key){
 
 void get_event_two_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
     MLV_Button_state bouton;
-    MLV_get_event(
-        &key
-        NULL
-        NULL
-        NULL
-        NULL
-        NULL
-        NULL
-        NULL
-        &bouton
-        )
-}
+    MLV_Keyboard_button key;
+    MLV_Event evet;
+    *p1_key = NONE;
+    *p2_key = NONE;
+
+    
+    
