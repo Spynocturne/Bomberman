@@ -6,6 +6,7 @@ typedef enum {
     JEU_TERMINE,
     JEU_GAGNE,
     JEU_PERDU,
+    JEU_PAUSE,
 } JeuEtat;
 
 /*ce qui se passe en temps réel dans le jeu */
