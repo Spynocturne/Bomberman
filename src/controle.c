@@ -31,26 +31,29 @@ MLV_Keyboard_button get_key_pressed(){
 ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
     ToucheClavier touche;
     switch(key){
-        case MLV_KEYBOARD_UP:
-            touche=UP;
-            break;
-        case MLV_KEYBOARD_DOWN:
-            touche=DOWN;
-            break;
-        case MLV_KEYBOARD_RIGHT:
-            touche=RIGHT;
-            break;
-        case MLV_KEYBOARD_LEFT:
-            touche=LEFT;
-            break;
-        case MLV_KEYBOARD_SPACE:
-            touche=ESCAPE;
-            break;
-        case MLV_KEYBOARD_KP_ENTER:
-            touche=ENTER;
-            break;
-        default:
-            touche=NONE;
+    case MLV_KEYBOARD_UP:
+        touche=UP;
+        break;
+    case MLV_KEYBOARD_DOWN:
+        touche=DOWN;
+        break;
+    case MLV_KEYBOARD_RIGHT:
+        touche=RIGHT;
+        break;
+    case MLV_KEYBOARD_LEFT:
+        touche=LEFT;
+        break;
+    case MLV_KEYBOARD_SPACE:
+        touche=SPACE;
+        break;
+    case MLV_KEYBOARD_KP_ENTER:
+        touche=ENTER;
+        break;
+    case MLV_KEYBOARD_b:
+        touche=B;
+        break;
+    default:
+        touche=NONE;
     } 
     return touche; 
 }
@@ -59,19 +62,22 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
 ToucheClavier convert_key_to_enum2(MLV_Keyboard_button key){
     ToucheClavier touche;
     switch(key){
-        case MLV_KEYBOARD_z:
-            touche=P2_UP;
-            break;
-        case MLV_KEYBOARD_s:
-            touche=P2_DOWN;
-            break;
-        case MLV_KEYBOARD_d:
-            touche=P2_RIGHT;
-            break;
-        case MLV_KEYBOARD_q:
-            touche=P2_LEFT;
+    case MLV_KEYBOARD_z:
+        touche=P2_UP;
         break;
-        default:
+    case MLV_KEYBOARD_s:
+        touche=P2_DOWN;
+        break;
+    case MLV_KEYBOARD_d:
+        touche=P2_RIGHT;
+        break;
+    case MLV_KEYBOARD_q:
+        touche=P2_LEFT;
+        break;
+    case MLV_KEYBOARD_p:
+        touche=P;
+        break;
+    default:
             touche=NONE;
     }
     return touche;
@@ -100,4 +106,6 @@ void get_event_two_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
         *p2_key = convert_key_to_enum2(key);
     }
 }
+
+
 /*cette fonction permet de recupere les evenement des 2 joueurs silmultane*/
