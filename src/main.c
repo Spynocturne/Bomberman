@@ -4,26 +4,36 @@
 #include "../include/grille.h"
 #include "../include/joueur.h"
 #include "../include/affichage_grille.h"
+#include "../include/menu.h"
 
 int main(){
     Grid grille;
+    int lancer_jeu = 0;
 
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
-    /* initialisation de la grille */
-    init_grid(&grille, 1);
+    /* menu */
+    if (afficher_menu()){
+        lancer_jeu = 1;
+    }
 
-    /* affichage de la grille */
-    afficher_grille(grille);
+    if (lancer_jeu){
+        
+        /* initialisation de la grille */
+        init_grid(&grille, 1);
 
-    /* actualisation de la fenetre */
-    MLV_actualise_window();
+        /* affichage de la grille */
+        afficher_grille(grille);
 
-    /* attendre que l'utilisateur ferme la fenetre */
-    MLV_wait_mouse(NULL, NULL);
+        /* actualisation de la fenetre */
+        MLV_actualise_window();
 
-    MLV_free_window();
+        /* attendre que l'utilisateur ferme la fenetre */
+        MLV_wait_mouse(NULL, NULL);
+
+        MLV_free_window();
+    }
 
     exit(EXIT_SUCCESS);
 }
