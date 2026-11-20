@@ -79,7 +79,7 @@ void explosion_direction(Grid grid, position p, short sens)
     }
 
     i = 0;
-    while (i <= portee && continuer)
+    while (i <= portee && continuer) /* Tant qu'il a de la portee et qu'il est pas arreter*/
     {
         x = p.x + dx * i;
         y = p.y + dy * i;
@@ -102,3 +102,11 @@ void explosion_direction(Grid grid, position p, short sens)
         i++;
     }
 }
+
+/* explose dans toutes les direction*/
+void explosion(Grid grid, position p){
+    explosion_direction(grid, p, 1);
+    explosion_direction(grid, p, 2);
+    explosion_direction(grid, p, 3);
+    explosion_direction(grid, p, 4);
+        }
