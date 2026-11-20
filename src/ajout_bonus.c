@@ -14,29 +14,28 @@ BonusType bonus_present(Grid*grid, position p){
     return bonus;
 }
 /*donne le bonus au joueur et supr le bonus du plateau*/
-void ajout_bonus(Grid*grid, Joueur j){
-    BonusType bonus = bonus_present(grid, j.p);
+void ajout_bonus(Grid*grid, Joueur*j){
+    BonusType bonus = bonus_present(grid, j->p);
     if(bonus != BONUS_NONE){
         switch(bonus){
         case BONUS_MORE_BOMBS:
-            j->nb_bombe_max += 10;
+            j->nb_bombe_max += 1;
             break;
         case BONUS_MORE_EXPLOSION :
-            j->explosion += 1;
-            break:
-        case BONUS_INVINCIBLE :
-            
-            break:
+            j->explosion.taille_explosion += 1;
+            break;
+        case BONUS_INVINCIBLE:
+            j->invincibilite += 1;
+            break;
         case BONUS_SPECIAL_DESTRUCTION :
-
-            break:
+            j->nb_special_destruction +=1;
+            break;
         case BONUS_SPECIAL_SQUARE:
-
-            break:
+            j->nb_special_square += 1;
+            break;
         default:
-            
-            
+                break;
         }
+        grid->cells[j->p.x][j->p.y].terrain = TERRAIN_EMPTY;
     }
-    grid->cells[j.p.x][j.p.y].terrain = TERRAIN_EMPTY;
 }
