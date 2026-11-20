@@ -9,7 +9,7 @@ int main(){
     Grid grille;
 
     /* cree la fenetre */
-    MLV_create_window("Bomberman", "Test affichage grille", 800, 800);
+    MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
     /* initialisation de la grille */
     init_grid(&grille, 1);

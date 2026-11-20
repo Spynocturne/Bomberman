@@ -13,19 +13,14 @@ void clear_grid(Grid *grid){
             /* Aucun bonus sur la case */
             grid->cells[ligne][col].bonus = BONUS_NONE;
 
-            /* Aucun joueur sur la case */
-            grid->cells[ligne][col].joueur_id = -1;
-
-            /* Aucune explosion sur la case */
-            grid->cells[ligne][col].explosion_timer = 0;
         }
     }
 }
 void init_grid(Grid *grid, int has_borders){
     int ligne, col;
 
-    grid->width = 20;
-    grid->height = 20;
+    grid->width = 19;
+    grid->height = 19;
 
     grid->has_borders = has_borders;
 
@@ -39,7 +34,7 @@ void init_grid(Grid *grid, int has_borders){
                 grid->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
             }
             /* murs indestructibles une case sur deux */
-            else if (ligne % 2 == 0 && col % 2 == 0 && ligne != grid->height - 1 && col != grid->width - 1) {
+            else if (ligne % 2 == 0 && col % 2 == 0){
 
                 grid->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
             }
@@ -47,7 +42,7 @@ void init_grid(Grid *grid, int has_borders){
     }
     /* mur destructible */
 
-    grid->cells[1][3].terrain = TERRAIN_WALL_CRACKED;
+    
 
     /* position joueur */
     grid->cells[1][1].terrain = TERRAIN_EMPTY;

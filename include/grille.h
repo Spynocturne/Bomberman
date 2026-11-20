@@ -6,7 +6,7 @@
 #include "bombe.h"
 #include "position.h"
 
-#define MAX_GRID_WIDTH 40   /* Largeur en cases */
+#define MAX_GRID_WIDTH 50   /* Largeur en cases */
 #define MAX_GRID_HEIGHT 30  /* Hauteur en cases */
 #define MIN_GRID_WIDTH 10   /* Largeur minimale en cases */
 #define MIN_GRID_HEIGHT 10  /* Hauteur minimale en cases */
