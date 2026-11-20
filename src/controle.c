@@ -4,11 +4,11 @@
 #include <MLV/MLV_all.h>
 
 MLV_Keyboard_button get_key_pressed(){
-    MLV_Keyboard_button touche;
-    MLV_Button_state bouton; /*renvoie l'etat de la touche*/
+    MLV_Keyboard_button keyboard;
+    MLV_Button_state state; /*renvoie l'etat de la touche*/
 
     MLV_get_event(
-        &touche,
+        &keyboard,
         NULL,
         NULL,
         NULL,
@@ -16,11 +16,11 @@ MLV_Keyboard_button get_key_pressed(){
         NULL,
         NULL,
         NULL,
-        &bouton  
+        &state
     );
     /*on recupere les actions fait dans la file mlv_get_event*/
-    if(bouton==MLV_PRESSED){
-        return touche;
+    if(state==MLV_PRESSED){
+        return keyboard;
     }
     else{
         return MLV_KEYBOARD_NONE;
@@ -59,9 +59,9 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
 }
 /*on compare les touches avec celle de mlv et on modifie la valeur de touche*/
 
-ToucheClavier convert_key_to_enum2(MLV_Keyboard_button key){
+ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
     ToucheClavier touche;
-    switch(key){
+    switch(keyboard){
     case MLV_KEYBOARD_z:
         touche=P2_UP;
         break;
@@ -84,14 +84,14 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button key){
 }
 
 void get_event_two_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
-    MLV_Button_state bouton;
-    MLV_Keyboard_button key;
+    MLV_Button_state state;
+    MLV_Keyboard_button keyboard;
     MLV_Event event;
     *p1_key = NONE;
     *p2_key = NONE;
     
     event = MLV_get_event(
-        &key,
+        &keyboard,
         NULL,
         NULL,
         NULL,
@@ -99,13 +99,38 @@ void get_event_two_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
         NULL,
         NULL,
         NULL,
-        &bouton
+        &state
         );
-    if(event == MLV_KEY && bouton == MLV_PRESSED){
-        *p1_key = convert_key_to_enum(key);
-        *p2_key = convert_key_to_enum2(key);
+    if(event == MLV_KEY && state == MLV_PRESSED){
+        *p1_key = convert_key_to_enum(keyboard);
+        *p2_key = convert_key_to_enum2(keyboard);
     }
 }
 
+ToucheClavier get_event(){
+    MLV_Keyboard_button keyboard;
+    MLV_Mouse_button mouse_button;
+    MLV_Button_state state;
+    MLV_Event event;
+
+    event = MLV_get_event(
+        &keyboard,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        &mouse_button,
+        &state
+        );
+    if (event == MLV_KEY && state == MLV_PRESSED) {
+        return convert_key_to_enum(keyboard);
+    }
+    else if(event == MLV_KEY && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT){
+        return MOUSE_LEFT_CLICK;
+    }
+    return NONE;
+}
 
 /*cette fonction permet de recupere les evenement des 2 joueurs silmultane*/
