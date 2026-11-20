@@ -88,7 +88,7 @@ void explosion_direction(Grid grid, position p, short sens)
             continuer = 0;
 
         else if (grid.cells[x][y].terrain != TERRAIN_RUBBLE        /* si terrain non vide */
-            && grid.cells[x][y].terrain != TERRAIN_EMPTY)
+                 && grid.cells[x][y].terrain != TERRAIN_EMPTY)
             continuer = 0;
 
         else
@@ -109,4 +109,4 @@ void explosion(Grid grid, position p){
     explosion_direction(grid, p, 2);
     explosion_direction(grid, p, 3);
     explosion_direction(grid, p, 4);
-        }
+}
