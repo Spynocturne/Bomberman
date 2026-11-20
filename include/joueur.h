@@ -18,7 +18,10 @@ typedef struct{
     position p;
  
     short nb_bombe_active; /* combien de bombes le joueur a poser */
-    short nb_bombe_max;     /* nombre max de bombes que le joueur peut avoir */
+    short nb_bombe_max;     /* nombre max de bombes que le joueur peut avoir */ short invincibilite; /*le temps d'invincibilite du joueur avec le bonus*/
+    short nb_special_destruction; /*le nb de bombe bonus pour les explosion non limite par les murs*/
+    short nb_special_square; /*le nb de bombe bonus d'explosion carre*/
+        
     Explosion explosion;  /* distance d'explosion des bombes du joueur */
     
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
