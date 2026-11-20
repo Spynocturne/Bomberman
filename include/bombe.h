@@ -22,6 +22,11 @@ typedef struct {
 } Explosion;
 
 
+typedef enum {
+    BOMBE_NON_TOUCHE, /* ne doit pas exploser de suite */
+    BOMBE_TOUCHE      /* doit exploser de suite*/
+} BombeEtat;
+
 typedef struct {
     short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
     time_t heure_placement;   /*Moment ou placer */
