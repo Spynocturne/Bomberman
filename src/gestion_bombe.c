@@ -36,16 +36,21 @@ TerrainType result_explosion(TerrainType terrain){
     TerrainType res;
     switch (terrain) {  
     case TERRAIN_WALL_REINFORCED :
-        res = TERRAIN_CRAKED;
+        res = TERRAIN_WALL_CRACKED;
         break;
     case TERRAIN_WALL_INDESTRUCTIBLE:
         res = TERRAIN_WALL_INDESTRUCTIBLE;
         break;
     case TERRAIN_WALL_EXPLOSIVE:
         res = TERRAIN_EMPTY;
+        break;
+    case TERRAIN_RUBBLE:
+        res = TERRAIN_RUBBLE;
+        break;
     default:
         res = TERRAIN_EMPTY;
     }
+    return res;
 }
 
 /*fait l'explosionn vers un sens 1 = Ouest; 2 = Est; 3 = Sud; 4 = Nord */
@@ -58,7 +63,7 @@ void explosion_direction(Grid grid, position p, short sens)
     int portee;
     int continuer = 1;
 
-    portee = grid.cells[p.x][p.y].bombe.niveau_explosion.taille_explosion;
+    portee = grid.cells[p.x][p.y].bombe.niv_explosion.taille_explosion;
 
     switch (sens)
     {
