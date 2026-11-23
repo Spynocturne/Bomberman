@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <stdlib.>
-#include <MLV/MLV_all.h>
-#include "coordonnee.h"
-#define CLAVIER_UP 
+#include "../include/ancien_mov.h"
 
 /* le mlv utilise est sense comprendre si le joueur joue avec les touches -><- up et down ou zqsd, et donc de rajouter +1 ou -1 dans la ligne x ou colonne y*/
 int clavier (MLV_Keyboard_button t, position *x, position *y){
