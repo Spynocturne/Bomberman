@@ -25,7 +25,7 @@ typedef struct {
 typedef enum {
     BOMBE_NON_TOUCHE, /* ne doit pas exploser de suite */
     BOMBE_TOUCHE      /* doit exploser de suite*/
-} BombeEtat;
+} BombeDeclanchement; /* J'ai corriger le nom y'avais une erreur de conflit en passant de bombeEtat a BombeDeclanchement */
 
 typedef struct {
     short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
