@@ -13,9 +13,9 @@ void set_cell(Grid *grid, Position p, CellType type)   - Écriture cellule
 
 void clear_grid(Grid *grid) {
     int i, j;
-    for (j=0; j<grid->height; j++) {
+    for (j=0; j<grid.height; j++) {
         for (i=0; i<grid->width; i++) {
-            grid->cells[j][i] = CELL_EMPTY;  /* cells[y][x] */
+            grid.cells[j][i].terrain = TERRAIN_EMPTY;  /* cells[y][x] */
         }
     }
 }
