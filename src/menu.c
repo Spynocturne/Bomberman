@@ -1,6 +1,9 @@
-
 #include <MLV/MLV_all.h>
 #include "../include/menu.h"
+#include "../include/btn_nv_partie.h"
+#include "../include/btn_chg_partie.h"
+#include "../include/btn_m_score.h"
+#include "../include/btn_quitter.h"
 
 int afficher_menu(){
 
@@ -28,43 +31,38 @@ int afficher_menu(){
 
     /* utilise la police bomb sound */
     MLV_Font* police_titre = MLV_load_font("../font/The_Bomb_Sound.ttf", 50);
-    MLV_Font* police_bouton = MLV_load_font("../font/The_Bomb_Sound.ttf", 20);
 
     /* Affichage du menu */
     MLV_clear_window(MLV_COLOR_BLACK);
 
     /* TITRE DU JEU  */
 
+    /* recupere la taille du titre du jeu */
     MLV_get_size_of_text_with_font("BOMBERMAN", &largeur_texte, &hauteur_texte, police_titre);
 
     /* Pour centrer le titre du jeu */
     int titre_x = centre_x - largeur_texte / 2;
-    int titre_y = bouton_y - 150;
+    int titre_y = bouton_y - 200;
 
     /* Affichage du titre du jeu */
     MLV_draw_text_with_font(titre_x, titre_y, "BOMBERMAN", police_titre, MLV_COLOR_GOLD);
 
     /* BOUTON NOUVELLE PARTIE  */
 
-    /* Dessine le bouton jouer en faisant un rectangle rouge */
-    MLV_draw_filled_rectangle(
-        bouton_x,
-        bouton_y,
-        longeur_bonton,
-        largeur_bouton,
-        MLV_COLOR_FIREBRICK
-    );
+    afficher_bouton_nv_partie();
 
-    /* On recupere la taille du texte nouvelle partie */
-    MLV_get_size_of_text_with_font("NOUVELLE PARTIE", &largeur_texte, &hauteur_texte, police_bouton);
+    /* BOUTON CHARGER PARTIE */
 
-    /* Pour centrer le texte */
-    int jouer_x = centre_x - largeur_texte / 2;
-    int jouer_y = centre_y - hauteur_texte / 2;
+    afficher_bouton_chg_partie();
 
-    /* Afficher le texte */
-    MLV_draw_text_with_font(jouer_x, jouer_y, "NOUVELLE PARTIE", police_bouton, MLV_COLOR_WHITE);
+    /* BOUTON MEILLEURS SCORES */
 
+    afficher_bouton_m_score();
+
+    /* BOUTON QUITTER */
+
+    afficher_bouton_quitter();
+        
     /* Actualise la fenetre */
     MLV_actualise_window();
 
@@ -72,7 +70,7 @@ int afficher_menu(){
     MLV_wait_mouse(&x, &y);
 
     /* Verifie si le clique est dans le bouton */
-    if (x >= bouton_x && x <= bouton_x + longeur_bonton && y >= bouton_y && y <= bouton_y + largeur_bouton ){
+    if (x >= bouton_x && x <= bouton_x + longeur_bonton && y >= bouton_y - 100 && y <= bouton_y + largeur_bouton){
         cliquer = 1;
     }
 
