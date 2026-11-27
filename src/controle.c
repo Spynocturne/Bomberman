@@ -61,7 +61,7 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
     return touche; 
 }
 /*on compare les touches avec celle de mlv et on modifie la valeur de touche*/
-/*
+
 ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
     ToucheClavier touche;
     switch(keyboard){
@@ -85,12 +85,13 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
     }
     return touche;
 }
-*/
+
 
 void get_event_one_player(ToucheClavier *p1_key){
     MLV_Button_state state;
     MLV_Keyboard_button keyboard;
     MLV_Event event;
+    *p1_key = NONE;
     *p1_key = NONE;
     
     event = MLV_get_event(
@@ -106,6 +107,7 @@ void get_event_one_player(ToucheClavier *p1_key){
         );
     if(event == MLV_KEY && state == MLV_PRESSED){
         *p1_key = convert_key_to_enum(keyboard);
+        *p1_key = convert_key_to_enum2(keyboard);
     }
 }
 
@@ -129,10 +131,10 @@ ToucheClavier get_event(){
     if (event == MLV_KEY && state == MLV_PRESSED) {
         return convert_key_to_enum(keyboard);
     }
-    else if(event == MLV_KEY && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT){
+    else if(event == MLV_MOUSE_BUTTON && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT){
         return MOUSE_LEFT_CLICK;
     }
     return NONE;
 }
 
-/*cette fonction permet de recupere les evenement des 2 joueurs silmultane*/
+/*cette fonction permet de recupere les evenement des 2 joueurs simultanement*/
