@@ -1,12 +1,13 @@
 #include <stdio.h>
+#include "../include/grille.h"
 #include "../include/score.h"
 
 
-void score_classement(Score tab[], int n){
+void init_classement(Score tab[], int n){
     int i;
     for(i=0; i < n; i++){
-        tab[i].nom_joueur = '\0';
-        tab[i].score_b = 0;
+        tab[i].nom_joueur[0] = '\0'; /*parcours le tableau des noms et le initialise a vide*/
+        tab[i].score_b = 0; /*initialise le score a 0 sur l'ensemble du tableau*/
     }
 }
 /*initialise le classement a 0;*/
@@ -14,7 +15,7 @@ void score_classement(Score tab[], int n){
 
 int score_bonus(int score, BonusType bonus){
     if(bonus != BONUS_NONE){
-        score += 10;
+        score += 100;
     }
     return score;
 }
