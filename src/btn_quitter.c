@@ -24,7 +24,7 @@ void afficher_bouton_quitter(){
     
     /* Dessiner le bouton quitter */
 
-    MLV_draw_filled_rectangle(bouton_x, bouton_y + 275, longeur_bonton, largeur_bouton, MLV_COLOR_FIREBRICK);
+    MLV_draw_filled_rectangle(bouton_x, bouton_y + 265, longeur_bonton, largeur_bouton, MLV_COLOR_FIREBRICK);
 
     /* recupere la taille du texte quitter */
 
@@ -37,7 +37,7 @@ void afficher_bouton_quitter(){
 
     /* Affiche le texte */
 
-    MLV_draw_text_with_font(quitter_x, quitter_y + 275, "QUITTER", police_bouton, MLV_COLOR_WHITE);
+    MLV_draw_text_with_font(quitter_x, quitter_y + 265, "QUITTER", police_bouton, MLV_COLOR_WHITE);
 
     MLV_free_font(police_bouton);
 }

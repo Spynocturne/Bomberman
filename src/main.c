@@ -8,41 +8,45 @@
 
 int main(){
     Grid grille;
-    int lancer_jeu = 0;
-
     Assets_Grille assets = {NULL, NULL, NULL};
+    int choix;
+    int quitter = 0; /* par defaut on ne quitte pas le jeu */
 
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
     /* menu */
-    if (afficher_menu()){
-        lancer_jeu = 1;
-    }
 
-    if (lancer_jeu){
-        
-        /* initialisation de la grille */
-        init_grid(&grille, 1);
+    while (quitter != 1){
+        choix = afficher_menu();
+        if (choix == MENU_NOUVELLE_PARTIE) {
 
-        MLV_clear_window(MLV_COLOR_BLACK);
+            init_grid(&grille, 1);
 
-        /* charge les assets */
-        charger_assets_grille(&assets);
+            charger_assets_grille(&assets);
 
-        /* affichage de la grille */
-        afficher_grille(grille, assets);
+            afficher_grille(grille, assets);
 
-        /* actualisation de la fenetre */
-        MLV_actualise_window();
+            MLV_actualise_window();
 
-        /* attendre que l'utilisateur ferme la fenetre */
-        MLV_wait_mouse(NULL, NULL);
+            MLV_wait_mouse(NULL, NULL);
 
-        liberer_assets_grille(&assets);
+            liberer_assets_grille(&assets);
+        }
+
+        else if (choix == MENU_MEILLEURS_SCORES) {
+            /* Rien pour le moment */
+        }
+
+        else if (choix == MENU_CHARGER_PARTIE) {
+            /* A faire plus tard */
+        }
+
+        else if (choix == MENU_QUITTER) {
+            quitter = 1;
+        }
     }
 
     MLV_free_window();
-
     exit(EXIT_SUCCESS);
 }
