@@ -8,7 +8,7 @@
 MLV_Image *img_mur_indestructible = NULL;
 MLV_Image *img_mur_destructible = NULL;
 
-void charger_images_grille() {
+void charger_assets_grille() {
 
     img_mur_indestructible =
         MLV_load_image("../assets/bloc_indestructible.png");
@@ -57,13 +57,14 @@ void afficher_grille(Grid grille) {
                     break;
 
                 case TERRAIN_WALL_INDESTRUCTIBLE:
-                    MLV_draw_filled_rectangle(
-                        col * TAILLE_CASE,
-                        ligne * TAILLE_CASE,
-                        TAILLE_CASE,
-                        TAILLE_CASE,
-                        MLV_COLOR_DARK_GRAY
-                    );
+
+                    if (img_mur_indestructible != NULL) {
+                        MLV_draw_image(
+                            img_mur_indestructible,
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE
+                        );
+                    }
                     break;
 
                 case TERRAIN_WALL_CRACKED:
@@ -117,6 +118,7 @@ void afficher_grille(Grid grille) {
             );
         }
     }
+}
 
     void liberer_assets_grille(){
         if (img_mur_indestructible != NULL) {
