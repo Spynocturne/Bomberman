@@ -12,16 +12,27 @@ void score_classement(Score tab[], int n){
 /*initialise le classement a 0;*/
 
 
+int score_bonus(int score, BonusType bonus){
+    if(bonus != BONUS_NONE){
+        score += 10;
+    }
+    return score;
+}
+
+
 void score_trier(Score tab[], int n){
     int i, j;
     Score points;
-    for(i=0; i < n; i++){
+
+    for(i = 1; i < n; i++){
         points = tab[i];
         j = i;
-        while(j > 0 && tab[i].score_b > points.score_b){
-            tab[j + 1] = tab[j];
-            j --;
+
+        while(j > 0 && tab[j - 1].score_b < points.score_b){
+            tab[j] = tab[j - 1];
+            j--;
         }
+
         tab[j] = points;
     }
 }
