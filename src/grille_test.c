@@ -38,11 +38,12 @@ void init_grid(Grid *grid, int has_borders){
 
                 grid->cells[ligne][col].terrain = TERRAIN_WALL_INDESTRUCTIBLE;
             }
+            else {
+                /* mur destructible */
+                grid->cells[ligne][col].terrain = TERRAIN_WALL_CRACKED;
+            }
         }
     }
-    /* mur destructible */
-
-    
 
     /* position joueur */
     grid->cells[1][1].terrain = TERRAIN_EMPTY;

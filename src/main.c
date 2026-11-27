@@ -23,6 +23,9 @@ int main(){
         /* initialisation de la grille */
         init_grid(&grille, 1);
 
+        /* charge les assets */
+        charger_assets_grille();
+
         /* affichage de la grille */
         afficher_grille(grille);
 
@@ -32,8 +35,10 @@ int main(){
         /* attendre que l'utilisateur ferme la fenetre */
         MLV_wait_mouse(NULL, NULL);
 
-        MLV_free_window();
+        liberer_assets_grille();
     }
+
+    MLV_free_window();
 
     exit(EXIT_SUCCESS);
 }

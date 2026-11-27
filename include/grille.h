@@ -46,8 +46,6 @@ typedef struct {
     int explosion_timer;        /* Temps restant avant disparition de l'explosion */
 } Cell;
 
-
-
 typedef struct {
     int width;
     int height;
