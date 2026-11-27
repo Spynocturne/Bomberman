@@ -13,13 +13,13 @@ typedef enum {
     ENTER,              /* Valide (pour le menu) */
     B,                  /* Mettre les bombes bonus pour le joueur 1*/
     ESCAPE,             /*mettre le jeu en pause*/
-    MOUSE_LEFT_CLICK,   /*souris pour le menu*/
+    MOUSE_LEFT_CLICK  /*souris pour le menu*/
     /* Touches Joueur 2 (ZQSD) */
-    P,                   /*touche bombe bonus pour le joueur 2*/
+    /*P,                   touche bombe bonus pour le joueur 2
     P2_UP,
     P2_DOWN,
     P2_RIGHT,
-    P2_LEFT
+    P2_LEFT */
 } ToucheClavier;
 
 
@@ -31,7 +31,7 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key);
 ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key);
 
 /* Récupère l'événement pour les 2 joueurs simultanément */
-void get_event_two_players(ToucheClavier *p1_key, ToucheClavier *p2_key);
+void get_event_one_players(ToucheClavier *p1_key);
 
 ToucheClavier get_event();
 
