@@ -23,6 +23,8 @@ int main(){
         /* initialisation de la grille */
         init_grid(&grille, 1);
 
+        MLV_clear_window(MLV_COLOR_BLACK);
+
         /* charge les assets */
         charger_assets_grille();
 

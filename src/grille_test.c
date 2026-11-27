@@ -58,7 +58,17 @@ void init_grid(Grid *grid, int has_borders){
     }
 
     /* Position du joueur */
+
+    /* Zone libre autour du joueur */
     grid->cells[1][1].terrain = TERRAIN_EMPTY;
+
+    /* 2 cases à droite */
+    grid->cells[1][2].terrain = TERRAIN_EMPTY;
+    grid->cells[1][3].terrain = TERRAIN_EMPTY;
+
+    /* 2 cases en bas */
+    grid->cells[2][1].terrain = TERRAIN_EMPTY;
+    grid->cells[3][1].terrain = TERRAIN_EMPTY;
 }
 
 Cell get_cell(Grid grid, position p){

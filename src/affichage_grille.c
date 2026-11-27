@@ -14,7 +14,7 @@ void charger_assets_grille() {
         MLV_load_image("../assets/bloc_indestructible.png");
 
     img_mur_destructible =
-        MLV_load_image("../assets/bloc_destructible.png");
+        MLV_load_image("../assets/H_bloc_destructible.png");
 
     /* Verifie si les images sont dans le bon repertoire et si = NULL alors on renvoie un message d'erreur */
     if (img_mur_indestructible == NULL) { 
@@ -22,7 +22,7 @@ void charger_assets_grille() {
     }
 
     if (img_mur_destructible == NULL) {
-        fprintf(stderr, "Erreur : impossible de charger bloc_destructible.png\n");
+        fprintf(stderr, "Erreur : impossible de charger H_bloc_destructible.png\n");
     }
 
     /* Si tout est bon on redimensionne les assets */
@@ -65,16 +65,40 @@ void afficher_grille(Grid grille) {
                             ligne * TAILLE_CASE
                         );
                     }
+                    else {
+
+                        /* Couleur par défaut */
+                        MLV_draw_filled_rectangle(
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE,
+                            TAILLE_CASE,
+                            TAILLE_CASE,
+                            MLV_COLOR_DARK_GRAY
+                        );
+                    }
                     break;
 
                 case TERRAIN_WALL_CRACKED:
-                    MLV_draw_filled_rectangle(
-                        col * TAILLE_CASE,
-                        ligne * TAILLE_CASE,
-                        TAILLE_CASE,
-                        TAILLE_CASE,
-                        MLV_COLOR_LIGHT_GRAY
-                    );
+
+                    if (img_mur_destructible != NULL) {
+                        MLV_draw_image(
+                            img_mur_destructible,
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE
+                        );
+                    }
+                    else {
+
+                        /* Couleur par défaut */
+                        MLV_draw_filled_rectangle(
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE,
+                            TAILLE_CASE,
+                            TAILLE_CASE,
+                            MLV_COLOR_LIGHT_GRAY
+                        );
+                    }
+
                     break;
 
                 case TERRAIN_WALL_REINFORCED:
