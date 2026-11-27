@@ -52,6 +52,9 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
     case MLV_KEYBOARD_b:
         touche=B;
         break;
+    case MLV_KEYBOARD_ESCAPE:
+        touche=ESCAPE;
+        break;
     default:
         touche=NONE;
     } 

@@ -5,12 +5,15 @@
 #include "../include/joueur.h"
 #include "../include/affichage_grille.h"
 #include "../include/menu.h"
+#include "../include/controls.h"
 
 int main(){
     Grid grille;
+    Joueur joueur;
     Assets_Grille assets = {NULL, NULL, NULL};
-    int choix;
+    int choix; /* l'utilisateur fait un choix par exemple il lance une nv partie */
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
+    int en_jeu;
 
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
@@ -18,20 +21,54 @@ int main(){
     /* menu */
 
     while (quitter != 1){
+
         choix = afficher_menu();
+        
         if (choix == MENU_NOUVELLE_PARTIE) {
 
             init_grid(&grille, 1);
-
+            init_joueur(&grille, &joueur);
             charger_assets_grille(&assets);
+            MLV_Keyboard_button key;
+            en_jeu = 1;
 
-            afficher_grille(grille, assets);
+            while (en_jeu){
+                MLV_clear_window(MLV_COLOR_BLACK);
+                afficher_grille(grille, assets); /* affiche le niveau */
+                afficher_joueur(joueur); /* affiche le joueur par defaut c'est un rectangle rouge */
+                MLV_actualise_window();
+                MLV_wait_keyboard(&key, NULL, NULL);
+                ToucheClavier touche = convert_key_to_enum(key);
 
-            MLV_actualise_window();
+                /* Deplacements */
+                switch (touche) {
 
-            MLV_wait_mouse(NULL, NULL);
+                    case UP:
+                        avancer_joueur(&grille, &joueur, 0, -1);
+                        break;
 
-            liberer_assets_grille(&assets);
+                    case DOWN:
+                        avancer_joueur(&grille, &joueur, 0, 1);
+                        break;
+
+                    case LEFT:
+                        avancer_joueur(&grille, &joueur, -1, 0);
+                        break;
+
+                    case RIGHT:
+                        avancer_joueur(&grille, &joueur, 1, 0);
+                        break;
+
+                    case ESCAPE:
+                        en_jeu = 0;
+                        break;
+
+                    default:
+                        break;
+                }
+            }   
+
+                liberer_assets_grille(&assets);
         }
 
         else if (choix == MENU_MEILLEURS_SCORES) {

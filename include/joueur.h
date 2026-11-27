@@ -6,7 +6,7 @@
 #include "grille.h"
 
 
-#define NB_JOUEUR_MAX 2 /* Nombre de joueur max*/
+#define NB_JOUEUR_MAX 1 /* Nombre de joueur max*/
 
 typedef enum {
     JOUEUR_MORT,
@@ -28,7 +28,7 @@ typedef struct{
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
 } Joueur;
 
-void init_joueur(Joueur*j);
+void init_joueur(Grid * grid, Joueur * j);
 int deplacement_valide(Grid*grid, position p);
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y);
 

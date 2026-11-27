@@ -1,7 +1,8 @@
 #ifndef AFFICHAGE_GRILLE_H
 #define AFFICHAGE_GRILLE_H
-#include "grille.h"
 #include <MLV/MLV_all.h>
+#include "grille.h"
+#include "joueur.h"
 
 typedef struct {
     MLV_Image *mur_indestructible;
@@ -12,5 +13,6 @@ typedef struct {
 void charger_assets_grille(Assets_Grille *assets); /* charge les assets */
 void afficher_grille(Grid grille, Assets_Grille assets); /* affichage de 1er niveau */
 void liberer_assets_grille(Assets_Grille *assets);
+void afficher_joueur(Joueur j);
 
 #endif

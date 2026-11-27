@@ -7,7 +7,7 @@
 void charger_assets_grille(Assets_Grille *assets) {
     
     assets->mur_indestructible =
-        MLV_load_image("../assets/bloc_indestructible.png");
+        MLV_load_image("../assets/H_bloc_indestructible.png");
 
     assets->mur_destructible =
         MLV_load_image("../assets/H_bloc_destructible.png");
@@ -141,7 +141,18 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
     }
 }
 
-    void liberer_assets_grille(Assets_Grille *assets) {
+void afficher_joueur(Joueur j) {
+
+    MLV_draw_filled_rectangle(
+        j.p.x * TAILLE_CASE + 5,
+        j.p.x * TAILLE_CASE + 5,
+        TAILLE_CASE - 10,
+        TAILLE_CASE - 10,
+        MLV_COLOR_RED
+    );
+}
+
+void liberer_assets_grille(Assets_Grille *assets) {
 
     if (assets->mur_indestructible != NULL)
         MLV_free_image(assets->mur_indestructible);
