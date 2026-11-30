@@ -30,7 +30,6 @@ typedef enum {
     BONUS_NONE,                 /* Aucun bonus */
     BONUS_MORE_BOMBS,           /* Augmente le nombre de bombes que le joueur peut poser */
     BONUS_MORE_EXPLOSION,       /* Augmente la portée des explosions du joueur */
-    BONUS_INVINCIBLE,           /* Invincibilité temporaire */
     BONUS_SPECIAL_DESTRUCTION,  /* Explosion non limitée par les murs */
     BONUS_SPECIAL_SQUARE        /* Explosion en carré */
 } BonusType;

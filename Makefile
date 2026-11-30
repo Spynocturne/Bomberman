@@ -7,7 +7,7 @@ MLV_LIBS = `pkg-config --libs-only-other --libs-only-L --libs-only-l MLV`
 
 COMPIL = $(CC) -c $(CFLAGS) $(INCLUDES) $(MLV_CFLAGS)
 
-OBJ = build/affichage_grille.o build/ajout_bonus.o build/ancien_mov.o build/controle.o build/gestion_bombe.o build/grille.o build/joueur.o build/main.o build/menu.o build/temp.o
+OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/grille.o build/joueur.o build/main.o build/menu.o build/temp.o build/niveau.o build/score.o
 
 Bomberman: $(OBJ)
 	$(CC) -o Bomberman $(OBJ) $(MLV_LIBS)
@@ -21,8 +21,17 @@ build/affichage_grille.o: src/affichage_grille.c
 build/ajout_bonus.o: src/ajout_bonus.c
 	$(COMPIL) src/ajout_bonus.c -o build/ajout_bonus.o
 
-build/ancien_mov.o: src/ancien_mov.c
-	$(COMPIL) src/ancien_mov.c -o build/ancien_mov.o
+build/btn_chg_partie.o:
+	$(COMPIL) src/btn_chg_partie.c -o build/btn_chg_partie.o
+
+build/btn_meilleur_score.o:
+	$(COMPIL) src/btn_meilleur_score.c -o build/btn_meilleur_score.o
+
+build/btn_nv_partie.o:
+	$(COMPIL) src/btn_nv_partie.c -o build/btn_nv_partie.o
+
+build/btn_quitter.o:
+	$(COMPIL) src/btn_quitter.c -o build/btn_quitter.o
 
 build/controle.o: src/controle.c
 	$(COMPIL) src/controle.c -o build/controle.o
@@ -42,7 +51,11 @@ build/menu.o: src/menu.c
 build/temp.o: src/temp.c
 	$(COMPIL) src/temp.c -o build/temp.o
 
+build/niveau.o:
+	$(COMPIL) src/niveau.c -o build/niveau.o
+
+build/score.o:
+	$(COMPLI) src/score.c -o build/score.o
+
 clean:
 	rm -rf build/*.o *~ Bomberman
-
-.PHONY: clean
