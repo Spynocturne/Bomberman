@@ -15,7 +15,7 @@ typedef enum {
 
 typedef struct{
     short id;
-    position p;
+    Position p;
  
     short nb_bombe_active; /* combien de bombes le joueur a poser */
     short nb_bombe_max;     /* nombre max de bombes que le joueur peut avoir */
