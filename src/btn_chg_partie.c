@@ -21,6 +21,10 @@ void afficher_bouton_chg_partie(){
 
     /* utilise la police bomb sound */
     MLV_Font* police_bouton = MLV_load_font("../font/The_Bomb_Sound.ttf", 20);
+
+    /* Pour centrer le texte */
+    int chg_partie_x = centre_x - largeur_texte / 2;
+    int chg_partie_y = centre_y - hauteur_texte / 2;
     
     /* BOUTON CHARGER PARTIE  */
 
@@ -29,10 +33,6 @@ void afficher_bouton_chg_partie(){
 
     /* recupere la taille du texte charger partie */
     MLV_get_size_of_text_with_font("CHARGER PARTIE", &largeur_texte, &hauteur_texte, police_bouton);
-
-    /* Pour centrer le texte */
-    int chg_partie_x = centre_x - largeur_texte / 2;
-    int chg_partie_y = centre_y - hauteur_texte / 2;
 
     /* Affiche le texte */
     MLV_draw_text_with_font(chg_partie_x, chg_partie_y + 150, "CHARGER PARTIE", police_bouton, MLV_COLOR_WHITE);

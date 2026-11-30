@@ -32,58 +32,70 @@ int main(){
             init_grid(&grille, 1);
             init_joueur(&grille, &joueur);
             charger_assets_grille(&assets);
+
             en_jeu = 1;
 
             while (en_jeu){
+
                 MLV_clear_window(MLV_COLOR_BLACK);
                 afficher_grille(grille, assets); /* affiche le niveau */
                 afficher_joueur(joueur, assets); /* affiche le joueur par defaut c'est un rectangle rouge */
                 MLV_actualise_window();
-                get_event_one_player(&touche_p1, &touche_p2);
 
                 /* Deplacements */
+                /* Recuperation des touches */
+                get_event_one_player(&touche_p1, &touche_p2);
+
+
+                /* Deplacement avec les fleches */
                 switch (touche_p1) {
 
-                   case UP:
-                       avancer_joueur(&grille, &joueur, 0, -1);
-                       break;
+                    case UP:
+                        avancer_joueur(&grille, &joueur, 0, -1);
+                        break;
 
-                   case DOWN:
-                       avancer_joueur(&grille, &joueur, 0, 1);
-                       break;
+                    case DOWN:
+                        avancer_joueur(&grille, &joueur, 0, 1);
+                        break;
 
-                   case LEFT:
-                       avancer_joueur(&grille, &joueur, -1, 0);
-                       break;
+                    case LEFT:
+                        avancer_joueur(&grille, &joueur, -1, 0);
+                        break;
 
-                   case RIGHT:
-                       avancer_joueur(&grille, &joueur, 1, 0);
-                       break;
+                    case RIGHT:
+                        avancer_joueur(&grille, &joueur, 1, 0);
+                        break;
 
-                   case ESCAPE:
-                       en_jeu = 0;
-                       break;
+                    case ESCAPE:
+                        en_jeu = 0;
+                        break;
 
-                   default:
-                       break;
+                    default:
+                        break;
                 }
 
-                switch (touche_p2) {
-                case P2_UP:
-                    avancer_joueur(&grille, &joueur, 0, -1);
-                    break;
+                 switch (touche_p2) {
 
-                case P2_DOWN:
-                    avancer_joueur(&grille, &joueur, 0, 1);
-                    break;
+                    case P2_UP:
+                        avancer_joueur(&grille, &joueur, 0, -1);
+                        break;
 
-                case P2_LEFT:
-                    avancer_joueur(&grille, &joueur, 1, 0);
-                    break;
+                    case P2_DOWN:
+                        avancer_joueur(&grille, &joueur, 0, 1);
+                        break;
 
-                default:
-                    break;
+                    case P2_LEFT:
+                        avancer_joueur(&grille, &joueur, -1, 0);
+                        break;
+
+                    case P2_RIGHT:
+                        avancer_joueur(&grille, &joueur, 1, 0);
+                        break;
+
+                    default:
+                        break;
                 }
+
                 MLV_wait_milliseconds(16);
             }
 
