@@ -45,7 +45,7 @@ int deplacement_valide(Grid*grid, position p){ /* verifie que le joueur ne depas
 }
 
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
-    position p;
+    Position p;
     int deplacement_possible = 0; /* Par defaut le deplacement est impossible */
 
     /* Calcule la nouvelle position du joueur*/
