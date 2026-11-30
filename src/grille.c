@@ -1,45 +1,82 @@
-#include "grille.h"
-
-/*Fonctions :*/
-/*
-void clear_grid(Grid *grid)                            - Remplit de CELL_EMPTY
-void init_grid(Grid *grid, int has_borders)            - Initialise tableau
-void update_grid_with_snake(Grid *grid, Snake snake)   - Marque cellules serpent
-void update_grid_with_food(Grid *grid, Position food)  - Marque cellule nourriture
-CellType get_cell(Grid grid, Position p)               - Lecture cellule
-void set_cell(Grid *grid, Position p, CellType type)   - Écriture cellule
-*/
+#include <MLV/MLV_all.h>
+#include <stdlib.h>
+#include "../include/grille.h"
 
 
-void clear_grid(Grid *grid) {
-    int i, j;
-    for (j=0; j<grid->height; j++) {
-        for (i=0; i<grid->width; i++) {
-            grid->cells[j][i].terrain = TERRAIN_EMPTY;  /* cells[y][x] */
+void clear_grid(Grid *grid){
+    int ligne, col;
+    for (ligne = 0; ligne < MAX_GRID_HEIGHT; ligne++){
+        for(col = 0; col < MAX_GRID_WIDTH; col++){
+            /* la case est vide */
+            grid->cells[ligne][col].terrain = TERRAIN_EMPTY;
+            
+            /* Aucun bonus sur la case */
+            grid->cells[ligne][col].bonus = BONUS_NONE;
+
         }
     }
 }
 
-Grid init_grid(int width, int height, int has_borders) {
-    /* initialisation de la grille */
-    Grid grid;
+void init_grid(Grid *grid, int has_borders){
 
-    grid.width = width;
-    grid.height = height;
+    int ligne, col;
 
-    /* remplie la grille de cellule vide */ 
-    clear_grid(&grid);
+    grid->width = 19;
+    grid->height = 19;
 
-    /* défini si la grille à des murs */
-    grid.has_borders = has_borders;
+    grid->has_borders = has_borders;
 
-    return grid;
+    clear_grid(grid);
+
+    for (ligne = 0; ligne < grid->height; ligne++){
+
+        for (col = 0; col < grid->width; col++){
+
+            /* Murs indestructibles sur les bordures */
+            if (has_borders &&
+                (ligne == 0 || ligne == grid->height - 1 ||
+                 col == 0 || col == grid->width - 1)){
+
+                grid->cells[ligne][col].terrain =
+                    TERRAIN_WALL_INDESTRUCTIBLE;
+            }
+
+            /* Murs indestructibles une case sur deux */
+            else if (ligne % 2 == 0 && col % 2 == 0){
+
+                grid->cells[ligne][col].terrain =
+                    TERRAIN_WALL_INDESTRUCTIBLE;
+            }
+
+            /* Quelques murs destructibles pour tester */
+            else if ((ligne + col) % 3 == 0){
+
+                grid->cells[ligne][col].terrain =
+                    TERRAIN_WALL_CRACKED;
+            }
+        }
+    }
+
+    /* Position du joueur */
+
+    /* Zone libre autour du joueur */
+    grid->cells[1][1].terrain = TERRAIN_EMPTY;
+
+    /* 2 cases à droite */
+    grid->cells[1][2].terrain = TERRAIN_EMPTY;
+    grid->cells[1][3].terrain = TERRAIN_EMPTY;
+
+    /* 2 cases en bas */
+    grid->cells[2][1].terrain = TERRAIN_EMPTY;
+    grid->cells[3][1].terrain = TERRAIN_EMPTY;
 }
 
-Cell get_cell(Grid *grid, Position *p) {
-    return grid->cells[p->y][p->x];  /* cells[y][x] */
+Cell get_cell(Grid grid, Position p){
+    return grid.cells[p.y][p.x];
 }
 
-void set_cell(Grid *grid, Position *p, CellType type){
-    grid->cells[p->y][p->x] = type;  /* cells[y][x] */
+void set_cell(Grid *grid, Position p, BonusType type){
+    grid->cells[p.y][p.x].bonus = type;
 }
+
+
