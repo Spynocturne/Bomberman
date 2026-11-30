@@ -37,38 +37,44 @@ int main(){
                 afficher_grille(grille, assets); /* affiche le niveau */
                 afficher_joueur(joueur); /* affiche le joueur par defaut c'est un rectangle rouge */
                 MLV_actualise_window();
-                MLV_wait_keyboard(&key, NULL, NULL);
-                ToucheClavier touche = convert_key_to_enum(key);
+                ToucheClavier touche;
+                get_event_one_player(&touche);
 
                 /* Deplacements */
                 switch (touche) {
 
-                    case UP:
-                        avancer_joueur(&grille, &joueur, 0, -1);
-                        break;
+                   case UP:
+                   case P2_UP:
+                       avancer_joueur(&grille, &joueur, 0, -1);
+                       break;
 
-                    case DOWN:
-                        avancer_joueur(&grille, &joueur, 0, 1);
-                        break;
+                   case DOWN:
+                   case P2_DOWN:
+                       avancer_joueur(&grille, &joueur, 0, 1);
+                       break;
 
-                    case LEFT:
-                        avancer_joueur(&grille, &joueur, -1, 0);
-                        break;
+                   case LEFT:
+                   case P2_LEFT:
+                       avancer_joueur(&grille, &joueur, -1, 0);
+                       break;
 
-                    case RIGHT:
-                        avancer_joueur(&grille, &joueur, 1, 0);
-                        break;
+                   case RIGHT:
+                   case P2_RIGHT:
+                       avancer_joueur(&grille, &joueur, 1, 0);
+                       break;
 
-                    case ESCAPE:
-                        en_jeu = 0;
-                        break;
+                   case ESCAPE:
+                       en_jeu = 0;
+                       break;
 
-                    default:
-                        break;
+                   default:
+                       break;
                 }
+                
             }   
 
                 liberer_assets_grille(&assets);
+                MLV_wait_milliseconds(16);
         }
 
         else if (choix == MENU_MEILLEURS_SCORES) {

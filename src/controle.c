@@ -92,7 +92,7 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
     MLV_Keyboard_button keyboard;
     MLV_Event event;
     *p1_key = NONE;
-    *p1_key = NONE;
+    *p2_key = NONE;
     
     event = MLV_get_event(
         &keyboard,
