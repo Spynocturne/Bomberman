@@ -10,7 +10,7 @@
 int main(){
     Grid grille;
     Joueur joueur;
-    Assets_Grille assets = {NULL, NULL, NULL};
+    Assets_Grille assets = {NULL, NULL, NULL, NULL};
     int choix; /* l'utilisateur fait un choix par exemple il lance une nv partie */
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
     int en_jeu;
@@ -37,7 +37,7 @@ int main(){
             while (en_jeu){
                 MLV_clear_window(MLV_COLOR_BLACK);
                 afficher_grille(grille, assets); /* affiche le niveau */
-                afficher_joueur(joueur); /* affiche le joueur par defaut c'est un rectangle rouge */
+                afficher_joueur(joueur, assets); /* affiche le joueur par defaut c'est un rectangle rouge */
                 MLV_actualise_window();
                 get_event_one_player(&touche_p1, &touche_p2);
 

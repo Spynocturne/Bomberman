@@ -16,8 +16,30 @@ int deplacement_valide(Grid*grid, position p){ /* verifie que le joueur ne depas
     if (p.x < 0 || p.x >= grid->width || p.y < 0 || p.y >= grid->height){
         vide = 0;
     }
-    else if (grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY || grid->cells[p.y][p.x].terrain == TERRAIN_RUBBLE){ /* case vide */
-        vide = 1;
+    switch (grid->cells[p.y][p.x].terrain) {
+
+        case TERRAIN_EMPTY:
+            vide = 1;
+            break;
+        case TERRAIN_RUBBLE:
+            vide = 1;
+            break;
+            
+        case TERRAIN_WALL_INDESTRUCTIBLE:
+            vide = 0;
+            break;
+        case TERRAIN_WALL_CRACKED:
+            vide = 0;
+            break;
+        case TERRAIN_WALL_REINFORCED:
+            vide = 0;
+            break;
+        case TERRAIN_WALL_EXPLOSIVE:
+            vide = 0;
+            break;
+        default:
+            vide = 0;
+            break;
     }
     return vide;
 }

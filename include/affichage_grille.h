@@ -8,11 +8,12 @@ typedef struct {
     MLV_Image *mur_indestructible;
     MLV_Image *mur_destructible;
     MLV_Image *sol;
+    MLV_Image *personnage;
 } Assets_Grille;
 
 void charger_assets_grille(Assets_Grille *assets); /* charge les assets */
 void afficher_grille(Grid grille, Assets_Grille assets); /* affichage de 1er niveau */
 void liberer_assets_grille(Assets_Grille *assets);
-void afficher_joueur(Joueur j);
+void afficher_joueur(Joueur j, Assets_Grille);
 
 #endif

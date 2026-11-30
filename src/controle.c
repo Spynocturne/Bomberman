@@ -74,7 +74,7 @@ ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key) {
     return touche;
 }
 
-void get_event_two_players(ToucheClavier *p1_key, ToucheClavier *p2_key) {
+void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key) {
     MLV_Keyboard_button key;
     MLV_Button_state state;
     MLV_Event event;

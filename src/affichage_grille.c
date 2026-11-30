@@ -15,6 +15,9 @@ void charger_assets_grille(Assets_Grille *assets) {
     assets->sol =
         MLV_load_image("../assets/H_bloc_sol.png");
 
+    assets->personnage =
+        MLV_load_image("../assets/Personnage.png");
+
     if (assets->mur_indestructible != NULL)
         MLV_resize_image(assets->mur_indestructible, TAILLE_CASE, TAILLE_CASE);
 
@@ -23,6 +26,9 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     if (assets->sol != NULL)
         MLV_resize_image(assets->sol, TAILLE_CASE, TAILLE_CASE);
+
+    if (assets->personnage != NULL)
+        MLV_resize_image(assets->personnage, TAILLE_CASE, TAILLE_CASE);
 }
 
 void afficher_grille(Grid grille, Assets_Grille assets) {
@@ -141,15 +147,27 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
     }
 }
 
-void afficher_joueur(Joueur j) {
+void afficher_joueur(Joueur j, Assets_Grille assets) {
 
-    MLV_draw_filled_rectangle(
-        j.p.x * TAILLE_CASE + 5,
-        j.p.x * TAILLE_CASE + 5,
-        TAILLE_CASE - 10,
-        TAILLE_CASE - 10,
-        MLV_COLOR_RED
-    );
+    if (assets.personnage != NULL) {
+
+        MLV_draw_image(
+            assets.personnage,
+            j.p.x * TAILLE_CASE,
+            j.p.y * TAILLE_CASE
+        );
+
+    }
+    else {
+
+        MLV_draw_filled_rectangle(
+            j.p.x * TAILLE_CASE + 5,
+            j.p.y * TAILLE_CASE + 5,
+            TAILLE_CASE - 10,
+            TAILLE_CASE - 10,
+            MLV_COLOR_RED
+        );
+    }
 }
 
 void liberer_assets_grille(Assets_Grille *assets) {
@@ -163,7 +181,11 @@ void liberer_assets_grille(Assets_Grille *assets) {
     if (assets->sol != NULL)
         MLV_free_image(assets->sol);
 
+    if (assets->personnage != NULL)
+        MLV_free_image(assets->personnage);
+
     assets->mur_indestructible = NULL;
     assets->mur_destructible = NULL;
     assets->sol = NULL;
+    assets->personnage = NULL;
 }
