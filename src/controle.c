@@ -29,8 +29,8 @@ MLV_Keyboard_button get_key_pressed(){
 }
 
 ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
-    ToucheClavier touche;
-    switch(key){
+    ToucheClavier touche = NONE;
+    switch (key) {
     case MLV_KEYBOARD_UP:
         touche=UP;
         break;
@@ -56,14 +56,14 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key){
         touche=ESCAPE;
         break;
     default:
-        touche=NONE;
+        break;
     } 
     return touche; 
 }
 /*on compare les touches avec celle de mlv et on modifie la valeur de touche*/
 
 ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
-    ToucheClavier touche;
+    ToucheClavier touche = NONE;
     switch(keyboard){
     case MLV_KEYBOARD_z:
         touche=P2_UP;
@@ -81,13 +81,13 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
         touche=P;
         break;
     default:
-            touche=NONE;
+        break;
     }
     return touche;
 }
 
 
-void get_event_one_player(ToucheClavier *p1_key){
+void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
     MLV_Button_state state;
     MLV_Keyboard_button keyboard;
     MLV_Event event;
