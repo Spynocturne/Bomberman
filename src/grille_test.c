@@ -71,11 +71,11 @@ void init_grid(Grid *grid, int has_borders){
     grid->cells[3][1].terrain = TERRAIN_EMPTY;
 }
 
-Cell get_cell(Grid grid, position p){
+Cell get_cell(Grid grid, Position p){
     return grid.cells[p.y][p.x];
 }
 
-void set_cell(Grid *grid, position p, BonusType type){
+void set_cell(Grid *grid, Position p, BonusType type){
     grid->cells[p.y][p.x].bonus = type;
 }
 
