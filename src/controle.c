@@ -43,9 +43,6 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key) {
         case MLV_KEYBOARD_ESCAPE:
             touche = ESCAPE;
             break;
-        case MLV_KEYBOARD_RETURN:
-            touche = ENTER;
-            break;
         default:
             break;
     }
