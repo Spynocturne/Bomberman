@@ -60,7 +60,7 @@ Grid init_grid(Grid *grid, int has_borders);                      /*  - Initiali
 Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */
 void set_cell_Bonus(Grid *grid, Position p, BonusType type);      /*  - Écriture cellule Bonus */
-Cell get_cell(Grid grid, position p);                             /*  - Lecture cellule */
+Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */
 
 #endif
