@@ -57,7 +57,6 @@ typedef struct {
 
 void clear_grid(Grid *grid);                               /*  - Remplit de CELL_EMPTY */
 Grid init_grid(Grid *grid, int has_borders);                      /*  - Initialise tableau */
-<<<<<<< HEAD
 Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */
 void set_cell_Bonus(Grid *grid, Position p, BonusType type);      /*  - Écriture cellule Bonus */
@@ -65,6 +64,5 @@ void set_cell_Bonus(Grid *grid, Position p, BonusType type);      /*  - Écritur
 Cell get_cell(Grid grid, position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, position p, TerrainType type);  /*  - Écriture cellule Terrain */
 void set_cell_Bonus(Grid *grid, position p, BonusType type);      /*  - Écriture cellule Bonus */
->>>>>>> 7781db0dd9c29d98e79885e6b7e0d0c65083b4a3
 
 #endif

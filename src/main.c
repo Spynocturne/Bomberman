@@ -69,7 +69,10 @@ int main(){
                     case ESCAPE:
                         en_jeu = 0;
                         break;
-
+                    /* Poser une bombe pour le joueur 1 */
+                    case SPACE:
+                        poser_bombe(&grille, &joueur);
+                        break;
                     default:
                         break;
                 }
