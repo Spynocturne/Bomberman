@@ -28,7 +28,7 @@ typedef struct{
 } Joueur;
 
 void init_joueur(Grid * grid, Joueur * j);
-int deplacement_valide(Grid*grid, position p);
+int deplacement_valide(Grid*grid, Position p);
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y);
 
 
