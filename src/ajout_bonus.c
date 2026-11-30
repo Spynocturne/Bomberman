@@ -24,9 +24,6 @@ void ajout_bonus(Grid*grid, Joueur*j){
         case BONUS_MORE_EXPLOSION :
             j->explosion.taille_explosion += 1;
             break;
-        case BONUS_INVINCIBLE:
-            j->invincibilite += 1;
-            break;
         case BONUS_SPECIAL_DESTRUCTION :
             j->nb_special_destruction +=1;
             break;
