@@ -31,7 +31,7 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key);
 ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key);
 
 /* Récupère l'événement pour les 2 joueurs simultanément */
-void get_event_two_players(ToucheClavier *p1_key, ToucheClavier *p2_key);
+void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key);
 
 ToucheClavier get_event();
 

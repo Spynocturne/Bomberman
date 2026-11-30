@@ -87,7 +87,7 @@ ToucheClavier convert_key_to_enum2(MLV_Keyboard_button keyboard){
 }
 
 
-void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
+void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key){ /* p1 touche zqsd et p2 touche fleches */
     MLV_Button_state state;
     MLV_Keyboard_button keyboard;
     MLV_Event event;
@@ -107,7 +107,7 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key){
         );
     if(event == MLV_KEY && state == MLV_PRESSED){
         *p1_key = convert_key_to_enum(keyboard);
-        *p1_key = convert_key_to_enum2(keyboard);
+        *p2_key = convert_key_to_enum2(keyboard);
     }
 }
 

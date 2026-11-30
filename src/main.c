@@ -15,6 +15,9 @@ int main(){
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
     int en_jeu;
 
+    ToucheClavier touche_p1;
+    ToucheClavier touche_p2;
+
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
@@ -29,7 +32,6 @@ int main(){
             init_grid(&grille, 1);
             init_joueur(&grille, &joueur);
             charger_assets_grille(&assets);
-            MLV_Keyboard_button key;
             en_jeu = 1;
 
             while (en_jeu){
@@ -37,29 +39,24 @@ int main(){
                 afficher_grille(grille, assets); /* affiche le niveau */
                 afficher_joueur(joueur); /* affiche le joueur par defaut c'est un rectangle rouge */
                 MLV_actualise_window();
-                ToucheClavier touche;
-                get_event_one_player(&touche);
+                get_event_one_player(&touche_p1, &touche_p2);
 
                 /* Deplacements */
-                switch (touche) {
+                switch (touche_p1) {
 
                    case UP:
-                   case P2_UP:
                        avancer_joueur(&grille, &joueur, 0, -1);
                        break;
 
                    case DOWN:
-                   case P2_DOWN:
                        avancer_joueur(&grille, &joueur, 0, 1);
                        break;
 
                    case LEFT:
-                   case P2_LEFT:
                        avancer_joueur(&grille, &joueur, -1, 0);
                        break;
 
                    case RIGHT:
-                   case P2_RIGHT:
                        avancer_joueur(&grille, &joueur, 1, 0);
                        break;
 
@@ -70,11 +67,27 @@ int main(){
                    default:
                        break;
                 }
-                
-            }   
 
-                liberer_assets_grille(&assets);
+                switch (touche_p2) {
+                case P2_UP:
+                    avancer_joueur(&grille, &joueur, 0, -1);
+                    break;
+
+                case P2_DOWN:
+                    avancer_joueur(&grille, &joueur, 0, 1);
+                    break;
+
+                case P2_LEFT:
+                    avancer_joueur(&grille, &joueur, 1, 0);
+                    break;
+
+                default:
+                    break;
+                }
                 MLV_wait_milliseconds(16);
+            }
+
+            liberer_assets_grille(&assets);      
         }
 
         else if (choix == MENU_MEILLEURS_SCORES) {
