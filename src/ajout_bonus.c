@@ -2,7 +2,7 @@
 #include <stdlib.h>
 /*je suppose qu'on a 3 type de bouus*/
 /* renvoie le bonus de la case*/
-BonusType bonus_present(Grid*grid, position p){
+BonusType bonus_present(Grid*grid, Position p){
     BonusType bonus;
     if (grid->cells[p.x][p.y].terrain == TERRAIN_EMPTY && rand() % 100 < BONUS_PROBABILITY){
         bonus = (BonusType)(rand() % 5); /*la variable prend un bonus aleatoire de du enum BonusType*/

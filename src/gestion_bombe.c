@@ -1,7 +1,7 @@
 #include "../include/gestion_bombe.h"
 
 /*Si le joueur a une bombe posable dans l'inventaire + n'as pas de bombe + que l'endroit est vide sa renvoie 1 sinon 0 et vérifie */
-int verif_pose_bombe(Grid grid,  Joueur j, position p){
+int verif_pose_bombe(Grid grid,  Joueur j, Position p){
     int res = 0;
     
     if((j.nb_bombe_active < j.nb_bombe_max) ||
@@ -14,7 +14,7 @@ int verif_pose_bombe(Grid grid,  Joueur j, position p){
 
 /*Modifie la grille pour y mettre la bombe et retire une bombe au joueur
   gcc -W -Wall -std=c89 -pedantic -O2 src/gestion_bombe.c -o test */
-void pose_bombe(Grid grid,  Joueur j, position p){
+void pose_bombe(Grid grid,  Joueur j, Position p){
     if(verif_pose_bombe(grid, j, p)){
         grid.cells[p.x][p.y].bombe.etat = BOMBE_ACTIVE;
         grid.cells[p.x][p.y].bombe.heure_placement = time(NULL);
@@ -55,7 +55,7 @@ TerrainType result_explosion(TerrainType terrain){
 
 /*fait l'explosionn vers un sens 1 = Ouest; 2 = Est; 3 = Sud; 4 = Nord */
 
-void explosion_direction(Grid grid, position p, short sens)
+void explosion_direction(Grid grid, Position p, short sens)
 {
     int dx = 0, dy = 0;
     int i;
@@ -109,7 +109,7 @@ void explosion_direction(Grid grid, position p, short sens)
 }
 
 /* explose dans toutes les direction*/
-void explosion(Grid grid, position p){
+void explosion(Grid grid, Position p){
     explosion_direction(grid, p, 1);
     explosion_direction(grid, p, 2);
     explosion_direction(grid, p, 3);
