@@ -137,4 +137,23 @@ ToucheClavier get_event(){
     return NONE;
 }
 
+void clear_event() {
+    MLV_Keyboard_button key;
+
+    while (
+        MLV_get_event (
+        &key, 
+        NULL, 
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL
+    ) != MLV_NONE) {
+        ;
+    }
+}
+
 /*cette fonction permet de recupere les evenement des 2 joueurs simultanement*/
