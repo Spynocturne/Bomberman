@@ -27,8 +27,8 @@ typedef struct{
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
 } Joueur;
 
-void init_joueur(Grid * grid, Joueur * j);
-int deplacement_valide(Grid*grid, Position p);
+void init_joueur(Grid *grid, Joueur * j);
+int deplacement_valide(Grid *grid, Position p);
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y);
 
 
