@@ -19,7 +19,7 @@ void afficher_bouton_m_score(){
     int hauteur_texte;
 
     /* utilise la police bomb sound */
-    MLV_Font* police_bouton = MLV_load_font("../font/The_Bomb_Sound.ttf", 20);
+    MLV_Font* police_bouton = MLV_load_font("font/The_Bomb_Sound.ttf", 20);
 
     /* centre le texte */
     int m_scores_x = centre_x - largeur_texte / 2;

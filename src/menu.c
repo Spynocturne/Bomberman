@@ -19,6 +19,10 @@ choix_menu afficher_menu(){
 
     /* utilise la police bomb sound */
     MLV_Font* police_titre = MLV_load_font("font/The_Bomb_Sound.ttf", 50);
+    if (police_titre == NULL) {
+        printf("Erreur lors du chargement de la police\n");
+        return MENU_RIEN;
+    }
 
     /* Affichage du menu */
     MLV_clear_window(MLV_COLOR_BLACK); /* couleur de fond du menu */

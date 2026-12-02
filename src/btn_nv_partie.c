@@ -20,7 +20,7 @@ void afficher_bouton_nv_partie(){
     int hauteur_texte;
 
     /* utilise la police bomb sound */
-    MLV_Font* police_bouton = MLV_load_font("../font/The_Bomb_Sound.ttf", 20);
+    MLV_Font* police_bouton = MLV_load_font("font/The_Bomb_Sound.ttf", 20);
 
     /* BOUTON NOUVELLE PARTIE  */
 

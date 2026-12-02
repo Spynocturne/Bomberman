@@ -20,7 +20,7 @@ void afficher_bouton_chg_partie(){
     int hauteur_texte;
 
     /* utilise la police bomb sound */
-    MLV_Font* police_bouton = MLV_load_font("../font/The_Bomb_Sound.ttf", 20);
+    MLV_Font* police_bouton = MLV_load_font("font/The_Bomb_Sound.ttf", 20);
 
     /* Pour centrer le texte */
     int chg_partie_x = centre_x - largeur_texte / 2;
