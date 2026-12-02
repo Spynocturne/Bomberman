@@ -10,8 +10,17 @@ choix_menu afficher_menu(){
     /* Recuperer les coordonnees du clic de la souris */
     int x, y;
 
+    /* dimensions des boutons */
+    int longueur_bouton = 200;
+    int largeur_bouton = 100;
+
     /* 760 c'est la dimensions de la fenetre et on divise par deux pour avoir le centre en x et y */
     int centre_x = 760 / 2;
+    int centre_y = 760 / 2;
+
+    /* coordonnee des boutons */
+    int bouton_x;
+    int bouton_y;
 
     /* taille des textes */
     int largeur_texte;
@@ -57,25 +66,47 @@ choix_menu afficher_menu(){
     /* Recupere les coordonnees du clique de la souris */
     MLV_wait_mouse(&x, &y);
 
-    /* Nouvelle partie */
-    if (x >= 280 && x <= 480 && y >= 230 && y <= 330) {
+    /* coordonnee du centre */
+    bouton_x = centre_x - longueur_bouton / 2;
+
+    bouton_y = centre_y - largeur_bouton / 2 - 100;
+
+    /* nouvelle partie */
+
+    if (x >= bouton_x && x <= bouton_x + longueur_bouton &&
+        y >= bouton_y && y <= bouton_y + largeur_bouton) {
+
         return MENU_NOUVELLE_PARTIE;
     }
 
-    /* Meilleurs scores */
-    if (x >= 280 && x <= 480 && y >= 405 && y <= 505) {
+    /* meilleurs scores */
+    bouton_y = centre_y - largeur_bouton / 2 + 25;
+
+    if (x >= bouton_x && x <= bouton_x + longueur_bouton &&
+        y >= bouton_y && y <= bouton_y + largeur_bouton) {
+
         return MENU_MEILLEURS_SCORES;
     }
 
     /* Charger partie */
-    if (x >= 280 && x <= 480 && y >= 530 && y <= 630) {
+    bouton_y = centre_y - largeur_bouton / 2 + 150;
+
+    if (x >= bouton_x && x <= bouton_x + longueur_bouton &&
+        y >= bouton_y && y <= bouton_y + largeur_bouton) {
+
         return MENU_CHARGER_PARTIE;
     }
 
     /* Quitter */
-    if (x >= 280 && x <= 480 && y >= 645 && y <= 745) {
+    bouton_y = centre_y - largeur_bouton / 2 + 265;
+
+     if (x >= bouton_x && x <= bouton_x + longueur_bouton &&
+        y >= bouton_y && y <= bouton_y + largeur_bouton) {
+
         return MENU_QUITTER;
     }
 
     return MENU_RIEN;
 }
+
+
