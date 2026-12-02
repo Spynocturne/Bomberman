@@ -2,7 +2,7 @@
 #include "../include/grille.h"
 #include "../include/position.h"
 
-void init_joueur(Grid *grid, Joueur*j){
+void init_joueur(Joueur*j){
     j->p.x = 1; /*on initi la position a x = 0 et y = 0*/
     j->p.y = 1;
     j->nb_bombe_active = 0; /*le joueur commence avec 0 bombe active*/
