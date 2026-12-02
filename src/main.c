@@ -60,21 +60,19 @@ int main(){
                 }
 
                 /* Deplacement avec les fleches */
-
                 if (MLV_get_keyboard_state(MLV_KEYBOARD_UP) == MLV_PRESSED)
-                    avancer_joueur(&grille, &joueur, 0, -1);
-
+                        avancer_joueur(&grille, &joueur, 0, -1);
+                    
                 if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN) == MLV_PRESSED)
                     avancer_joueur(&grille, &joueur, 0, 1);
-
+                    
                 if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT) == MLV_PRESSED)
                     avancer_joueur(&grille, &joueur, -1, 0);
 
                 if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT) == MLV_PRESSED)
-                    avancer_joueur(&grille, &joueur, 1, 0);
-
+                        avancer_joueur(&grille, &joueur, 1, 0);
                 /* Deplacement avec ZQSD */
-
+                
                 if (MLV_get_keyboard_state(MLV_KEYBOARD_z) == MLV_PRESSED)
                     avancer_joueur(&grille, &joueur, 0, -1);
 
