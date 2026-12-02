@@ -31,7 +31,7 @@ int main(){
         if (choix == MENU_NOUVELLE_PARTIE) {
 
             init_grid(&grille, 1);
-            init_joueur(&grille, &joueur);
+            init_joueur(&joueur);
             charger_assets_grille(&assets);
 
             en_jeu = 1;
