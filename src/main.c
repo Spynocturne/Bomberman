@@ -6,6 +6,7 @@
 #include "../include/affichage_grille.h"
 #include "../include/menu.h"
 #include "../include/controls.h"
+#include "../include/bombe.h"
 
 int main(){
     Grid grille;

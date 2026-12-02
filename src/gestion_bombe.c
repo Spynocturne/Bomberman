@@ -14,7 +14,7 @@ int verif_pose_bombe(Grid grid,  Joueur j, Position p){
 
 /*Modifie la grille pour y mettre la bombe et retire une bombe au joueur
   gcc -W -Wall -std=c89 -pedantic -O2 src/gestion_bombe.c -o test */
-void pose_bombe(Grid grid,  Joueur j, Position p){
+void poser_bombe(Grid grid,  Joueur j, Position p){
     if(verif_pose_bombe(grid, j, p)){
         grid.cells[p.x][p.y].bombe.etat = BOMBE_ACTIVE;
         grid.cells[p.x][p.y].bombe.heure_placement = time(NULL);
