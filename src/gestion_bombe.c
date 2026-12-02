@@ -1,11 +1,15 @@
 #include "../include/gestion_bombe.h"
+#include <time.h>
 
 /*Si le joueur a une bombe posable dans l'inventaire + n'as pas de bombe + que l'endroit est vide sa renvoie 1 sinon 0 et vérifie */
 int verif_pose_bombe(Grid grid,  Joueur j, Position p){
     int res = 0;
+
+    if (p.x >= 0 && p.x < grid.height &&
+        p.y >= 0 && p.y < grid.width) {
     
-    if((j.nb_bombe_active < j.nb_bombe_max) ||
-       (grid.cells[p.x][p.y].bombe.etat == BOMBE_INACTIVE) ||
+    if((j.nb_bombe_active < j.nb_bombe_max) &&
+       (grid.cells[p.x][p.y].bombe.etat == BOMBE_INACTIVE) &&
        (grid.cells[p.x][p.y].terrain == TERRAIN_EMPTY)
         )
         res = 1;
@@ -14,11 +18,13 @@ int verif_pose_bombe(Grid grid,  Joueur j, Position p){
 
 /*Modifie la grille pour y mettre la bombe et retire une bombe au joueur
   gcc -W -Wall -std=c89 -pedantic -O2 src/gestion_bombe.c -o test */
-void poser_bombe(Grid grid,  Joueur j, Position p){
-    if(verif_pose_bombe(grid, j, p)){
-        grid.cells[p.x][p.y].bombe.etat = BOMBE_ACTIVE;
-        grid.cells[p.x][p.y].bombe.heure_placement = time(NULL);
-        grid.cells[p.x][p.y].bombe.touche = BOMBE_NON_TOUCHE;
+void poser_bombe(Grid *grid,  Joueur *j, Position p){
+    if(verif_pose_bombe(*grid, *j, p)){
+        grid->cells[p.x][p.y].bombe.etat = BOMBE_ACTIVE;
+        grid->cells[p.x][p.y].bombe.heure_placement = time(NULL);
+        grid->cells[p.x][p.y].bombe.touche = BOMBE_NON_TOUCHE;
+        grid->cells[p.x][p.y].bombe.niv_explosion = j->explosion;
+        j->nb_bombe_active++;
     }
 }
 
@@ -114,4 +120,36 @@ void explosion(Grid grid, Position p){
     explosion_direction(grid, p, 2);
     explosion_direction(grid, p, 3);
     explosion_direction(grid, p, 4);
+}
+
+/* gestion des bombes */
+
+void gerer_bombes(Grid *grid, Joueur *j) {
+
+    int x;
+    int y;
+    Position p;
+
+    for (x = 0; x < grid->height; x++) {
+
+        for (y = 0; y < grid->width; y++) {
+
+            if (grid->cells[x][y].bombe.etat == BOMBE_ACTIVE) {
+
+                if (verif_explosion(grid->cells[x][y].bombe)) {
+
+                    p.x = x;
+                    p.y = y;
+
+                    explosion(*grid, p);
+
+                    grid->cells[x][y].bombe.etat = BOMBE_INACTIVE;
+
+                    if (j->nb_bombe_active > 0) {
+                        j->nb_bombe_active--;
+                    }
+                }
+            }
+        }
+    }
 }

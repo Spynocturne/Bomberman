@@ -6,7 +6,7 @@
 #include "../include/affichage_grille.h"
 #include "../include/menu.h"
 #include "../include/controls.h"
-#include "../include/bombe.h"
+#include "../include/gestion_bombe.h"
 
 int main(){
     Grid grille;
@@ -72,7 +72,7 @@ int main(){
                         break;
                     /* Poser une bombe pour le joueur 1 */
                     case SPACE:
-                        poser_bombe(&grille, &joueur);
+                        poser_bombe(&grille, &joueur, joueur.p);
                         break;
                     default:
                         break;
@@ -99,7 +99,8 @@ int main(){
                     default:
                         break;
                 }
-
+                
+                gerer_bombes(&grille, &joueur);
                 MLV_wait_milliseconds(16);
             }
 
