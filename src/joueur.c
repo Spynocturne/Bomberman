@@ -17,7 +17,7 @@ int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depas
     if (p.x < 0 || p.x >= grid->height || p.y < 0 || p.y >= grid->width){
         vide = 0;
     }
-    switch (grid->cells[p.y][p.x].terrain) {
+    switch (grid->cells[p.x][p.y].terrain) {
 
         case TERRAIN_EMPTY:
             vide = 1;

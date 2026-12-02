@@ -1,10 +1,8 @@
 #include "../include/controls.h"
 #include <MLV/MLV_all.h>
 
-MLV_Keyboard_button get_key_pressed() {
+MLV_Keyboard_button get_key_pressed(MLV_Button_state *state) {
     MLV_Keyboard_button touche;
-    MLV_Button_state state;
-
     MLV_get_event (
         &touche, 
         NULL, 
@@ -14,14 +12,10 @@ MLV_Keyboard_button get_key_pressed() {
         NULL,
         NULL,
         NULL,
-        &state
+        state
     ); 
-    
-    if (state == MLV_PRESSED) {
-        return touche;
-    } else {
-        return MLV_KEYBOARD_NONE;
-    }
+
+    return touche;
 }
 
 ToucheClavier convert_key_to_enum(MLV_Keyboard_button key) {
@@ -71,9 +65,8 @@ ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key) {
     return touche;
 }
 
-void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key) {
+void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key, MLV_Button_state *state) {
     MLV_Keyboard_button key;
-    MLV_Button_state state;
     MLV_Event event;
 
     *p1_key = NONE;
@@ -88,10 +81,10 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key) {
         NULL,
         NULL,
         NULL,
-        &state
+        state
     );
 
-    if (event == MLV_KEY && state == MLV_PRESSED) {
+    if (event == MLV_KEY) {
         /* Vérifie si c'est une touche joueur 1 */
         *p1_key = convert_key_to_enum(key);
         /* Vérifie si c'est une touche joueur 2 */

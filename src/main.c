@@ -17,8 +17,6 @@ int main(){
     int en_jeu;
 
     ToucheClavier touche_p1;
-    ToucheClavier touche_p2;
-
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
@@ -33,7 +31,7 @@ int main(){
             init_grid(&grille, 1);
             init_joueur(&joueur);
             charger_assets_grille(&assets);
-
+            
             en_jeu = 1;
 
             while (en_jeu){
@@ -45,62 +43,53 @@ int main(){
 
                 /* Deplacements */
                 /* Recuperation des touches */
-                get_event_one_player(&touche_p1, &touche_p2);
+                touche_p1 = get_event();
 
-
-                /* Deplacement avec les fleches */
                 switch (touche_p1) {
-
-                    case UP:
-                        avancer_joueur(&grille, &joueur, 0, -1);
-                        break;
-
-                    case DOWN:
-                        avancer_joueur(&grille, &joueur, 0, 1);
-                        break;
-
-                    case LEFT:
-                        avancer_joueur(&grille, &joueur, -1, 0);
-                        break;
-
-                    case RIGHT:
-                        avancer_joueur(&grille, &joueur, 1, 0);
-                        break;
 
                     case ESCAPE:
                         en_jeu = 0;
                         break;
-                    /* Poser une bombe pour le joueur 1 */
+
                     case SPACE:
                         poser_bombe(&grille, &joueur, joueur.p);
                         break;
-                    default:
-                        break;
-                }
-
-                 switch (touche_p2) {
-
-                    case P2_UP:
-                        avancer_joueur(&grille, &joueur, 0, -1);
-                        break;
-
-                    case P2_DOWN:
-                        avancer_joueur(&grille, &joueur, 0, 1);
-                        break;
-
-                    case P2_LEFT:
-                        avancer_joueur(&grille, &joueur, -1, 0);
-                        break;
-
-                    case P2_RIGHT:
-                        avancer_joueur(&grille, &joueur, 1, 0);
-                        break;
 
                     default:
                         break;
                 }
-                
+
+                /* Deplacement avec les fleches */
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_UP) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 0, -1);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 0, 1);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, -1, 0);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 1, 0);
+
+                /* Deplacement avec ZQSD */
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_z) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 0, -1);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_s) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 0, 1);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_q) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, -1, 0);
+
+                if (MLV_get_keyboard_state(MLV_KEYBOARD_d) == MLV_PRESSED)
+                    avancer_joueur(&grille, &joueur, 1, 0);
+
+                /* Gestion des bombes */
                 gerer_bombes(&grille, &joueur);
+
                 MLV_wait_milliseconds(16);
             }
 
