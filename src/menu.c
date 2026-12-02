@@ -18,7 +18,7 @@ choix_menu afficher_menu(){
     int hauteur_texte;
 
     /* utilise la police bomb sound */
-    MLV_Font* police_titre = MLV_load_font("../font/The_Bomb_Sound.ttf", 50);
+    MLV_Font* police_titre = MLV_load_font("font/The_Bomb_Sound.ttf", 50);
 
     /* Affichage du menu */
     MLV_clear_window(MLV_COLOR_BLACK); /* couleur de fond du menu */

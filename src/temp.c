@@ -1,6 +1,6 @@
-
 #include <stdio.h>
 #include <time.h>
+#include "../include/temp.h"
 
 void display_time(void)
 {
@@ -19,14 +19,6 @@ void display_time(void)
             (double)(current_time - start_time) / CLOCKS_PER_SEC);
         last_time = current_time;
     }
-}
-
-int main(void)
-{
-    while (1)
-        display_time();
-
-    return (0);
 }
 
 /*

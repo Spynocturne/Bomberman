@@ -15,7 +15,7 @@
 int verif_pose_bombe(Grid grid,  Joueur J, Position p);
 
 /*Modifie la grille pour y mettre la bombe et retire une bombe au joueur */
-void pose_bombe(Grid grid,  Joueur J, Position p);
+void pose_bombe(Grid grid,  Joueur J);
 
 /*Verifie si la bombe dois exploser, et renvoie 1 si oui 0 sinon*/
 int verif_explosion(Bombe b);
