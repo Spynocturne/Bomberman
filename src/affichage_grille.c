@@ -7,16 +7,16 @@
 void charger_assets_grille(Assets_Grille *assets) {
     
     assets->mur_indestructible =
-        MLV_load_image("../assets/H_bloc_indestructible.png");
+        MLV_load_image("assets/H_bloc_indestructible.png");
 
     assets->mur_destructible =
-        MLV_load_image("../assets/H_bloc_destructible.png");
+        MLV_load_image("assets/H_bloc_destructible.png");
 
     assets->sol =
-        MLV_load_image("../assets/H_bloc_sol.png");
+        MLV_load_image("assets/H_bloc_sol.png");
 
     assets->personnage =
-        MLV_load_image("../assets/Personnage.png");
+        MLV_load_image("assets/Personnage.png");
 
     if (assets->mur_indestructible != NULL)
         MLV_resize_image(assets->mur_indestructible, TAILLE_CASE, TAILLE_CASE);
