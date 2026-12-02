@@ -1,4 +1,7 @@
 #include "../include/gestion_bombe.h"
+#include "../include/grille.h"
+#include "../include/joueur.h"
+#include "../include/position.h"
 #include <time.h>
 
 /*Si le joueur a une bombe posable dans l'inventaire + n'as pas de bombe + que l'endroit est vide sa renvoie 1 sinon 0 et vérifie */
