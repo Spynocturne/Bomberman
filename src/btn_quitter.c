@@ -21,6 +21,11 @@ void afficher_bouton_quitter(){
 
     /* utilise la police bomb sound */
     MLV_Font* police_bouton = MLV_load_font("font/The_Bomb_Sound.ttf", 20);
+
+    /* pour centrer le texte */
+
+    int quitter_x = centre_x - largeur_texte / 2;
+    int quitter_y = centre_y - hauteur_texte / 2;
     
     /* Dessiner le bouton quitter */
 
@@ -30,10 +35,6 @@ void afficher_bouton_quitter(){
 
     MLV_get_size_of_text_with_font("QUITTER", &largeur_texte, &hauteur_texte, police_bouton);
 
-    /* pour centrer le texte */
-
-    int quitter_x = centre_x - largeur_texte / 2;
-    int quitter_y = centre_y - hauteur_texte / 2;
 
     /* Affiche le texte */
 
