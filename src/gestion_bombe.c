@@ -11,11 +11,13 @@ int verif_pose_bombe(Grid grid,  Joueur j, Position p){
     if (p.x >= 0 && p.x < grid.height &&
         p.y >= 0 && p.y < grid.width) {
     
-    if((j.nb_bombe_active < j.nb_bombe_max) &&
-       (grid.cells[p.x][p.y].bombe.etat == BOMBE_INACTIVE) &&
-       (grid.cells[p.x][p.y].terrain == TERRAIN_EMPTY)
-        )
-        res = 1;
+        if((j.nb_bombe_active < j.nb_bombe_max) &&
+           (grid.cells[p.x][p.y].bombe.etat == BOMBE_INACTIVE) &&
+           (grid.cells[p.x][p.y].terrain == TERRAIN_EMPTY))
+
+            res = 1;
+    }
+       
     return res;
 }
 
