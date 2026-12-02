@@ -1,5 +1,5 @@
 #include "niveau.h"
-#include "grille.h"
+#include "../include/grille.h"
 #include <stdlib.h>
 
 void generer_platform_aleatoire(Grid*grid){

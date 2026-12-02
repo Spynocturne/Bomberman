@@ -55,7 +55,7 @@ build/niveau.o:
 	$(COMPIL) src/niveau.c -o build/niveau.o
 
 build/score.o:
-	$(COMPLI) src/score.c -o build/score.o
+	$(COMPIL) src/score.c -o build/score.o
 
 clean:
 	rm -rf build/*.o *~ Bomberman

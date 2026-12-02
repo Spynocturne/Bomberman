@@ -29,7 +29,7 @@ int main(void)
     return (0);
 }
 
-
+/*
 2. Explication
 
     clock() récupère le temps CPU utilisé par ton programme.
@@ -56,3 +56,5 @@ C'est beaucoup plus adapté pour :
     Gérer un chronomètre de partie.
 
 Mon conseil : utilise gettimeofday() pour ton Bomberman si tu travailles sous Linux. C'est une meilleure base pour gérer les événements temporels du jeu.
+
+*/

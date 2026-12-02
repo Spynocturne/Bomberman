@@ -1,7 +1,8 @@
 #ifndef NIVEAU_H
 #define NIVEAU_H
+#include "grille.h"
 
-void generer_niveau_aleatoire(Grid*grid, int niveau, int has_borders);
+void generer_niveau_aleatoire(Grid*grid);
 
 
 #endif
