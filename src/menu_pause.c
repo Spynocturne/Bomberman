@@ -28,7 +28,19 @@ choix_pause afficher_menu_pause(const char *message)
     police = MLV_load_font("font/The_Bomb_Sound.ttf", 28);
     while (!clic_valide) {
         MLV_clear_window(MLV_COLOR_BLACK);
-        MLV_draw_text(LARGEUR_FENETRE / 2 - 70, 125, "PAUSE", MLV_COLOR_GOLD);
+        if (police != NULL) {
+            MLV_get_size_of_text_with_font(
+                "PAUSE", &largeur_texte, &hauteur_texte, police
+            );
+            MLV_draw_text_with_font(
+                (LARGEUR_FENETRE - largeur_texte) / 2, 125,
+                "PAUSE", police, MLV_COLOR_GOLD
+            );
+        } else {
+            MLV_draw_text(
+                LARGEUR_FENETRE / 2 - 70, 125, "PAUSE", MLV_COLOR_GOLD
+            );
+        }
 
         for (i = 0; i < 4; i++) {
             int position_y = bouton_y + i * 100;
