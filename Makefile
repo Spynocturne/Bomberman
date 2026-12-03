@@ -7,7 +7,7 @@ MLV_LIBS = `pkg-config --libs-only-other --libs-only-L --libs-only-l MLV`
 
 COMPIL = $(CC) -c $(CFLAGS) $(INCLUDES) $(MLV_CFLAGS)
 
-OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/grille.o build/joueur.o build/main.o build/menu.o build/temp.o build/niveau.o build/score.o
+OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/gestion_bombe_special.o build/grille.o build/joueur.o build/main.o build/menu.o build/temp.o build/niveau.o build/score.o
 
 Bomberman: $(OBJ)
 	$(CC) -o Bomberman $(OBJ) $(MLV_LIBS)
@@ -38,6 +38,9 @@ build/controle.o: src/controle.c
 
 build/gestion_bombe.o: src/gestion_bombe.c
 	$(COMPIL) src/gestion_bombe.c -o build/gestion_bombe.o
+
+build/gestion_bombe_special.o: src/gestion_bombe_special.c
+	$(COMPIL) src/gestion_bombe_special.c -o build/gestion_bombe_special.o
 
 build/grille.o: src/grille.c
 	$(COMPIL) src/grille.c -o build/grille.o

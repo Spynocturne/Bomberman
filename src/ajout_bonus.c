@@ -1,38 +1,57 @@
 #include "../include/ajout_bonus.h"
 #include <stdlib.h>
-/*je suppose qu'on a 3 type de bouus*/
-/* renvoie le bonus de la case*/
-BonusType bonus_present(Grid*grid, Position p){
-    BonusType bonus;
-    if (grid->cells[p.x][p.y].terrain == TERRAIN_EMPTY && rand() % 100 < BONUS_PROBABILITY){
-        bonus = (BonusType)(rand() % 5); /*la variable prend un bonus aleatoire de du enum BonusType*/
-    }
-    else{
-        bonus = BONUS_NONE; /*si la probabilite n'est pas vrai alors bonus prend BONUS_NONE*/
-    }
-    grid->cells[p.x][p.y].bonus = bonus; /*permet d'attribue a la case le bonus  */
+
+BonusType bonus_present(const Grid *grid, Position p)
+{
+    BonusType bonus = BONUS_NONE;
+
+    if (p.x >= 0 && p.x < grid->width &&
+        p.y >= 0 && p.y < grid->height)
+        bonus = grid->cells[p.y][p.x].bonus;
+
     return bonus;
 }
-/*donne le bonus au joueur et supr le bonus du plateau*/
-void ajout_bonus(Grid*grid, Joueur*j){
+
+void faire_apparaitre_bonus(Grid *grid, Position p)
+{
+    if (p.x >= 0 && p.x < grid->width &&
+        p.y >= 0 && p.y < grid->height &&
+        grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY &&
+        grid->cells[p.y][p.x].bonus == BONUS_NONE &&
+        rand() % 100 < BONUS_PROBABILITY) {
+        grid->cells[p.y][p.x].bonus =
+            (BonusType)(BONUS_MORE_BOMBS + rand() % 4);
+    }
+}
+
+void ajout_bonus(Grid *grid, Joueur *j)
+{
     BonusType bonus = bonus_present(grid, j->p);
-    if(bonus != BONUS_NONE){
-        switch(bonus){
+
+    if (bonus != BONUS_NONE) {
+        switch (bonus) {
         case BONUS_MORE_BOMBS:
-            j->nb_bombe_max += 1;
+            if (j->nb_bombe_max < MAX_BOMBS)
+                j->nb_bombe_max++;
             break;
-        case BONUS_MORE_EXPLOSION :
-            j->explosion.taille_explosion += 1;
+        case BONUS_MORE_EXPLOSION:
+            if (j->explosion.taille_explosion < MAX_EXPLOSION)
+                j->explosion.taille_explosion++;
             break;
-        case BONUS_SPECIAL_DESTRUCTION :
-            j->nb_special_destruction +=1;
+        case BONUS_SPECIAL_DESTRUCTION:
+            if (j->nb_special_destruction < MAX_BOMBS)
+                j->nb_special_destruction++;
             break;
         case BONUS_SPECIAL_SQUARE:
-            j->nb_special_square += 1;
+            if (j->nb_special_square < MAX_BOMBS)
+                j->nb_special_square++;
             break;
-        default:
-                break;
+        case BONUS_NONE:
+            break;
         }
-        grid->cells[j->p.x][j->p.y].terrain = TERRAIN_EMPTY;
+
+        if (j->p.x >= 0 && j->p.x < grid->width &&
+            j->p.y >= 0 && j->p.y < grid->height)
+            grid->cells[j->p.y][j->p.x].bonus = BONUS_NONE;
     }
 }

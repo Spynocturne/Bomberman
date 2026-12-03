@@ -1,6 +1,7 @@
 #include <MLV/MLV_all.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "../include/grille.h"
 #include "../include/joueur.h"
 #include "../include/affichage_grille.h"
@@ -14,7 +15,8 @@ int main(){
     Grid grille;
     Joueur joueur;
     Assets_Grille assets = {
-        NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL
     };
     int choix; /* l'utilisateur fait un choix par exemple il lance une nv partie */
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
@@ -22,6 +24,8 @@ int main(){
     int delai_deplacement;
 
     ToucheClavier touche_p1;
+    srand((unsigned int)time(NULL));
+
     /* cree la fenetre */
     MLV_create_window("Bomberman", "Test affichage grille", 760, 760);
 
@@ -59,6 +63,14 @@ int main(){
 
                     case SPACE:
                         poser_bombe(&grille, &joueur, joueur.p);
+                        break;
+
+                    case B:
+                        poser_bombe_puissante(&grille, &joueur, joueur.p);
+                        break;
+
+                    case N:
+                        poser_bombe_carre(&grille, &joueur, joueur.p);
                         break;
 
                     default:

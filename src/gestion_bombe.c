@@ -1,6 +1,8 @@
 #include "../include/gestion_bombe.h"
+#include "../include/gestion_bombe_special.h"
 #include "../include/grille.h"
 #include "../include/joueur.h"
+#include "../include/ajout_bonus.h"
 #include <time.h>
 
 #define EXPLOSION_DURATION_FRAMES 12
@@ -20,16 +22,46 @@ int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p)
     return valide;
 }
 
-void poser_bombe(Grid *grid, Joueur *j, Position p)
+static void poser_bombe_type(
+    Grid *grid, Joueur *j, Position p, BombeType type)
 {
-    if (verif_pose_bombe(grid, j, p)) {
+    int disponible = verif_pose_bombe(grid, j, p);
+
+    if (type == BOMBE_TYPE_PUISSANTE &&
+        j->nb_special_destruction <= 0)
+        disponible = 0;
+    if (type == BOMBE_TYPE_CARREE && j->nb_special_square <= 0)
+        disponible = 0;
+
+    if (disponible) {
         grid->cells[p.y][p.x].bombe.etat = BOMBE_ACTIVE;
         grid->cells[p.y][p.x].bombe.joueur_id = j->id;
         grid->cells[p.y][p.x].bombe.heure_placement = time(NULL);
+        grid->cells[p.y][p.x].bombe.type = type;
         grid->cells[p.y][p.x].bombe.touche = BOMBE_NON_TOUCHE;
         grid->cells[p.y][p.x].bombe.niv_explosion = j->explosion;
         j->nb_bombe_active++;
+
+        if (type == BOMBE_TYPE_PUISSANTE)
+            j->nb_special_destruction--;
+        else if (type == BOMBE_TYPE_CARREE)
+            j->nb_special_square--;
     }
+}
+
+void poser_bombe(Grid *grid, Joueur *j, Position p)
+{
+    poser_bombe_type(grid, j, p, BOMBE_TYPE_NORMALE);
+}
+
+void poser_bombe_puissante(Grid *grid, Joueur *j, Position p)
+{
+    poser_bombe_type(grid, j, p, BOMBE_TYPE_PUISSANTE);
+}
+
+void poser_bombe_carre(Grid *grid, Joueur *j, Position p)
+{
+    poser_bombe_type(grid, j, p, BOMBE_TYPE_CARREE);
 }
 
 int verif_explosion(Bombe b)
@@ -127,8 +159,17 @@ static void explosion_direction_portee(
                 continuer = 0;
             } else if (grid->cells[y][x].terrain != TERRAIN_EMPTY &&
                        grid->cells[y][x].terrain != TERRAIN_RUBBLE) {
+                TerrainType terrain = grid->cells[y][x].terrain;
+
                 grid->cells[y][x].terrain =
-                    result_explosion(grid->cells[y][x].terrain);
+                    result_explosion(terrain);
+                if (terrain == TERRAIN_WALL_CRACKED) {
+                    Position cible;
+
+                    cible.x = x;
+                    cible.y = y;
+                    faire_apparaitre_bonus(grid, cible);
+                }
                 continuer = 0;
             }
         }
@@ -174,10 +215,18 @@ void gerer_bombes(Grid *grid, Joueur *j)
             if (grid->cells[y][x].bombe.etat == BOMBE_ACTIVE &&
                 verif_explosion(grid->cells[y][x].bombe)) {
                 Position p;
+                int portee;
 
                 p.x = x;
                 p.y = y;
-                explosion(grid, p);
+                portee =
+                    grid->cells[y][x].bombe.niv_explosion.taille_explosion;
+                if (grid->cells[y][x].bombe.type == BOMBE_TYPE_PUISSANTE)
+                    explosion_puissante(grid, p, portee);
+                else if (grid->cells[y][x].bombe.type == BOMBE_TYPE_CARREE)
+                    explosion_carre(grid, p, portee);
+                else
+                    explosion(grid, p);
                 grid->cells[y][x].bombe.etat = BOMBE_INACTIVE;
 
                 if (grid->cells[y][x].bombe.joueur_id == j->id &&

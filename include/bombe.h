@@ -27,10 +27,17 @@ typedef enum {
     BOMBE_TOUCHE      /* doit exploser de suite*/
 } BombeTouche;
 
+typedef enum {
+    BOMBE_TYPE_NORMALE,
+    BOMBE_TYPE_PUISSANTE,
+    BOMBE_TYPE_CARREE
+} BombeType;
+
 typedef struct {
     short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
     time_t heure_placement;   /*Moment ou placer */
     BombeEtat etat;
+    BombeType type;
     Explosion niv_explosion;  /* Portée de l'explosion de cette bombe */
     BombeTouche touche;
 } Bombe;

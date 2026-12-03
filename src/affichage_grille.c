@@ -30,6 +30,24 @@ void charger_assets_grille(Assets_Grille *assets) {
     assets->explosion =
         MLV_load_image("assets/H_explosion.gif");
 
+    assets->bombe_puissante =
+        MLV_load_image("assets/H_bombe_puissante.png");
+
+    assets->bombe_carre =
+        MLV_load_image("assets/H_bombe_carre.png");
+
+    assets->bonus_bombes =
+        MLV_load_image("assets/H_bonus_bombe.gif");
+
+    assets->bonus_portee =
+        MLV_load_image("assets/H_bonus_explosion.gif");
+
+    assets->bonus_puissante =
+        MLV_load_image("assets/H_bonus_bombe_puissante.gif");
+
+    assets->bonus_carre =
+        MLV_load_image("assets/H_bonus_bombe_carre.gif");
+
     if (assets->mur_indestructible != NULL)
         MLV_resize_image(assets->mur_indestructible, TAILLE_CASE, TAILLE_CASE);
 
@@ -53,6 +71,27 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     if (assets->explosion != NULL)
         MLV_resize_image(assets->explosion, TAILLE_CASE - 10, TAILLE_CASE - 10);
+
+    if (assets->bombe_puissante != NULL)
+        MLV_resize_image(assets->bombe_puissante,
+                         TAILLE_CASE - 10, TAILLE_CASE - 10);
+
+    if (assets->bombe_carre != NULL)
+        MLV_resize_image(assets->bombe_carre,
+                         TAILLE_CASE - 10, TAILLE_CASE - 10);
+
+    if (assets->bonus_bombes != NULL)
+        MLV_resize_image(assets->bonus_bombes, TAILLE_CASE / 2, TAILLE_CASE / 2);
+
+    if (assets->bonus_portee != NULL)
+        MLV_resize_image(assets->bonus_portee, TAILLE_CASE / 2, TAILLE_CASE / 2);
+
+    if (assets->bonus_puissante != NULL)
+        MLV_resize_image(assets->bonus_puissante,
+                         TAILLE_CASE / 2, TAILLE_CASE / 2);
+
+    if (assets->bonus_carre != NULL)
+        MLV_resize_image(assets->bonus_carre, TAILLE_CASE / 2, TAILLE_CASE / 2);
 }
 
 void afficher_grille(Grid grille, Assets_Grille assets) {
@@ -175,6 +214,46 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     break;
             }
 
+            if (grille.cells[ligne][col].bonus == BONUS_MORE_BOMBS &&
+                assets.bonus_bombes != NULL) {
+                MLV_draw_image(
+                    assets.bonus_bombes,
+                    col * TAILLE_CASE + TAILLE_CASE / 4,
+                    ligne * TAILLE_CASE + TAILLE_CASE / 4
+                );
+            } else if (grille.cells[ligne][col].bonus == BONUS_MORE_EXPLOSION &&
+                       assets.bonus_portee != NULL) {
+                MLV_draw_image(
+                    assets.bonus_portee,
+                    col * TAILLE_CASE + TAILLE_CASE / 4,
+                    ligne * TAILLE_CASE + TAILLE_CASE / 4
+                );
+            } else if (grille.cells[ligne][col].bonus ==
+                           BONUS_SPECIAL_DESTRUCTION &&
+                       assets.bonus_puissante != NULL) {
+                MLV_draw_image(
+                    assets.bonus_puissante,
+                    col * TAILLE_CASE + TAILLE_CASE / 4,
+                    ligne * TAILLE_CASE + TAILLE_CASE / 4
+                );
+            } else if (grille.cells[ligne][col].bonus ==
+                           BONUS_SPECIAL_SQUARE &&
+                       assets.bonus_carre != NULL) {
+                MLV_draw_image(
+                    assets.bonus_carre,
+                    col * TAILLE_CASE + TAILLE_CASE / 4,
+                    ligne * TAILLE_CASE + TAILLE_CASE / 4
+                );
+            } else if (grille.cells[ligne][col].bonus != BONUS_NONE) {
+                MLV_draw_filled_rectangle(
+                    col * TAILLE_CASE + TAILLE_CASE / 4,
+                    ligne * TAILLE_CASE + TAILLE_CASE / 4,
+                    TAILLE_CASE / 2,
+                    TAILLE_CASE / 2,
+                    MLV_COLOR_GOLD
+                );
+            }
+
             if (grille.cells[ligne][col].explosion_timer > 0) {
                 if (assets.explosion != NULL) {
                     MLV_draw_image(
@@ -194,7 +273,25 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
             }
 
             if (grille.cells[ligne][col].bombe.etat == BOMBE_ACTIVE) {
-                if (assets.bombe != NULL) {
+                if (grille.cells[ligne][col].bombe.type ==
+                        BOMBE_TYPE_PUISSANTE &&
+                    assets.bombe_puissante != NULL) {
+                    MLV_draw_image(
+                        assets.bombe_puissante,
+                        col * TAILLE_CASE + 5,
+                        ligne * TAILLE_CASE + 5
+                    );
+                } else if (grille.cells[ligne][col].bombe.type ==
+                               BOMBE_TYPE_CARREE &&
+                           assets.bombe_carre != NULL) {
+                    MLV_draw_image(
+                        assets.bombe_carre,
+                        col * TAILLE_CASE + 5,
+                        ligne * TAILLE_CASE + 5
+                    );
+                } else if (grille.cells[ligne][col].bombe.type ==
+                               BOMBE_TYPE_NORMALE &&
+                           assets.bombe != NULL) {
                     MLV_draw_image(
                         assets.bombe,
                         col * TAILLE_CASE + 5,
@@ -272,6 +369,24 @@ void liberer_assets_grille(Assets_Grille *assets) {
     if (assets->explosion != NULL)
         MLV_free_image(assets->explosion);
 
+    if (assets->bombe_puissante != NULL)
+        MLV_free_image(assets->bombe_puissante);
+
+    if (assets->bombe_carre != NULL)
+        MLV_free_image(assets->bombe_carre);
+
+    if (assets->bonus_bombes != NULL)
+        MLV_free_image(assets->bonus_bombes);
+
+    if (assets->bonus_portee != NULL)
+        MLV_free_image(assets->bonus_portee);
+
+    if (assets->bonus_puissante != NULL)
+        MLV_free_image(assets->bonus_puissante);
+
+    if (assets->bonus_carre != NULL)
+        MLV_free_image(assets->bonus_carre);
+
     assets->mur_indestructible = NULL;
     assets->mur_destructible = NULL;
     assets->sol = NULL;
@@ -280,4 +395,10 @@ void liberer_assets_grille(Assets_Grille *assets) {
     assets->mur_renforce = NULL;
     assets->debris = NULL;
     assets->explosion = NULL;
+    assets->bombe_puissante = NULL;
+    assets->bombe_carre = NULL;
+    assets->bonus_bombes = NULL;
+    assets->bonus_portee = NULL;
+    assets->bonus_puissante = NULL;
+    assets->bonus_carre = NULL;
 }

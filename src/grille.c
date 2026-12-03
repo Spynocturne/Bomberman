@@ -17,6 +17,7 @@ void clear_grid(Grid *grid){
             grid->cells[ligne][col].bombe.etat = BOMBE_INACTIVE;
             grid->cells[ligne][col].bombe.joueur_id = -1;
             grid->cells[ligne][col].bombe.heure_placement = 0;
+            grid->cells[ligne][col].bombe.type = BOMBE_TYPE_NORMALE;
             grid->cells[ligne][col].bombe.niv_explosion.taille_explosion = 0;
             grid->cells[ligne][col].bombe.touche = BOMBE_NON_TOUCHE;
             grid->cells[ligne][col].explosion_timer = 0;

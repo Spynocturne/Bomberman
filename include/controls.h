@@ -10,7 +10,8 @@ typedef enum {
     RIGHT,              /* Touche droite */
     LEFT,               /* Touche gauche */
     SPACE,             /* Pose bombe ou valider */
-    B,                  /* Mettre les bombes bonus pour le joueur*/
+    B,                  /* Poser une bombe puissante */
+    N,                  /* Poser une bombe carrée */
     ESCAPE,             /*mettre le jeu en pause*/
     MOUSE_LEFT_CLICK,  /*souris pour le menu*/
     /* 2eme facon de bouger (ZQSD) */
