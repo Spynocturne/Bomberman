@@ -34,6 +34,9 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key) {
         case MLV_KEYBOARD_LEFT:
             touche = LEFT;
             break;
+        case MLV_KEYBOARD_SPACE:
+            touche = SPACE;
+            break;
         case MLV_KEYBOARD_ESCAPE:
             touche = ESCAPE;
             break;
@@ -97,6 +100,7 @@ ToucheClavier get_event() {
     MLV_Mouse_button    mouse_button;
     MLV_Button_state    state;
     MLV_Event           event;
+    ToucheClavier       touche = NONE;
 
     event = MLV_get_event(
         &key,
@@ -111,12 +115,12 @@ ToucheClavier get_event() {
     );
 
     if (event == MLV_KEY && state == MLV_PRESSED) {
-        return convert_key_to_enum(key);
+        touche = convert_key_to_enum(key);
     } else if (event == MLV_MOUSE_BUTTON && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT) {
-        return MOUSE_LEFT_CLICK;
+        touche = MOUSE_LEFT_CLICK;
     }
 
-    return NONE;
+    return touche;
 }
 
 
