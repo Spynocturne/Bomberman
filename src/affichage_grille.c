@@ -135,6 +135,26 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     break;
             }
 
+            if (grille.cells[ligne][col].explosion_timer > 0) {
+                MLV_draw_filled_rectangle(
+                    col * TAILLE_CASE + 5,
+                    ligne * TAILLE_CASE + 5,
+                    TAILLE_CASE - 10,
+                    TAILLE_CASE - 10,
+                    MLV_COLOR_RED
+                );
+            }
+
+            if (grille.cells[ligne][col].bombe.etat == BOMBE_ACTIVE) {
+                MLV_draw_filled_rectangle(
+                    col * TAILLE_CASE + 10,
+                    ligne * TAILLE_CASE + 10,
+                    TAILLE_CASE - 20,
+                    TAILLE_CASE - 20,
+                    MLV_COLOR_BLACK
+                );
+            }
+
             /* Contour des cases */
             MLV_draw_rectangle(
                 col * TAILLE_CASE,

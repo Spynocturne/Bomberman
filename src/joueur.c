@@ -3,6 +3,7 @@
 #include "../include/position.h"
 
 void init_joueur(Joueur*j){
+    j->id = 0;
     j->p.x = 1; /*on initi la position a x = 0 et y = 0*/
     j->p.y = 1;
     j->nb_bombe_active = 0; /*le joueur commence avec 0 bombe active*/
@@ -13,36 +14,27 @@ void init_joueur(Joueur*j){
 
 
 int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depasse les limites du terrain */
-    int vide = 0; /* case pas vide */
-    if (p.x < 0 || p.x >= grid->height || p.y < 0 || p.y >= grid->width){
-        vide = 0;
-    }
-    switch (grid->cells[p.x][p.y].terrain) {
+    if (p.x < 0 || p.x >= grid->width ||
+        p.y < 0 || p.y >= grid->height)
+        return 0;
+
+    if (grid->cells[p.y][p.x].bombe.etat == BOMBE_ACTIVE)
+        return 0;
+
+    switch (grid->cells[p.y][p.x].terrain) {
 
         case TERRAIN_EMPTY:
-            vide = 1;
-            break;
+            return 1;
         case TERRAIN_RUBBLE:
-            vide = 1;
-            break;
-            
+            return 1;
         case TERRAIN_WALL_INDESTRUCTIBLE:
-            vide = 0;
-            break;
         case TERRAIN_WALL_CRACKED:
-            vide = 0;
-            break;
         case TERRAIN_WALL_REINFORCED:
-            vide = 0;
-            break;
         case TERRAIN_WALL_EXPLOSIVE:
-            vide = 0;
-            break;
+            return 0;
         default:
-            vide = 0;
-            break;
+            return 0;
     }
-    return vide;
 }
 
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {

@@ -87,6 +87,8 @@ int main(){
 
                 /* Gestion des bombes */
                 gerer_bombes(&grille, &joueur);
+                if (joueur.etat == JOUEUR_MORT)
+                    en_jeu = 0;
 
                 MLV_wait_milliseconds(16);
             }
