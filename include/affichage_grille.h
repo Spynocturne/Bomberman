@@ -10,6 +10,9 @@ typedef struct {
     MLV_Image *sol;
     MLV_Image *personnage;
     MLV_Image *bombe;
+    MLV_Image *mur_renforce;
+    MLV_Image *debris;
+    MLV_Image *explosion;
 } Assets_Grille;
 
 void charger_assets_grille(Assets_Grille *assets); /* charge les assets */

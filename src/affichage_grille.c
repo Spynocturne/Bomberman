@@ -21,6 +21,15 @@ void charger_assets_grille(Assets_Grille *assets) {
     assets->bombe =
         MLV_load_image("assets/H_bombe.png");
 
+    assets->mur_renforce =
+        MLV_load_image("assets/H_bloc_renforcee.png");
+
+    assets->debris =
+        MLV_load_image("assets/H_bloc_debris.png");
+
+    assets->explosion =
+        MLV_load_image("assets/H_explosion.gif");
+
     if (assets->mur_indestructible != NULL)
         MLV_resize_image(assets->mur_indestructible, TAILLE_CASE, TAILLE_CASE);
 
@@ -35,6 +44,15 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     if (assets->bombe != NULL)
         MLV_resize_image(assets->bombe, TAILLE_CASE - 10, TAILLE_CASE - 10);
+
+    if (assets->mur_renforce != NULL)
+        MLV_resize_image(assets->mur_renforce, TAILLE_CASE, TAILLE_CASE);
+
+    if (assets->debris != NULL)
+        MLV_resize_image(assets->debris, TAILLE_CASE, TAILLE_CASE);
+
+    if (assets->explosion != NULL)
+        MLV_resize_image(assets->explosion, TAILLE_CASE - 10, TAILLE_CASE - 10);
 }
 
 void afficher_grille(Grid grille, Assets_Grille assets) {
@@ -111,13 +129,21 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     break;
 
                 case TERRAIN_WALL_REINFORCED:
-                    MLV_draw_filled_rectangle(
-                        col * TAILLE_CASE,
-                        ligne * TAILLE_CASE,
-                        TAILLE_CASE,
-                        TAILLE_CASE,
-                        MLV_COLOR_BLACK
-                    );
+                    if (assets.mur_renforce != NULL) {
+                        MLV_draw_image(
+                            assets.mur_renforce,
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE
+                        );
+                    } else {
+                        MLV_draw_filled_rectangle(
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE,
+                            TAILLE_CASE,
+                            TAILLE_CASE,
+                            MLV_COLOR_BLACK
+                        );
+                    }
                     break;
 
                 case TERRAIN_WALL_EXPLOSIVE:
@@ -131,24 +157,40 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     break;
 
                 case TERRAIN_RUBBLE:
-                    MLV_draw_filled_rectangle(
-                        col * TAILLE_CASE,
-                        ligne * TAILLE_CASE,
-                        TAILLE_CASE,
-                        TAILLE_CASE,
-                        MLV_COLOR_GRAY
-                    );
+                    if (assets.debris != NULL) {
+                        MLV_draw_image(
+                            assets.debris,
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE
+                        );
+                    } else {
+                        MLV_draw_filled_rectangle(
+                            col * TAILLE_CASE,
+                            ligne * TAILLE_CASE,
+                            TAILLE_CASE,
+                            TAILLE_CASE,
+                            MLV_COLOR_GRAY
+                        );
+                    }
                     break;
             }
 
             if (grille.cells[ligne][col].explosion_timer > 0) {
-                MLV_draw_filled_rectangle(
-                    col * TAILLE_CASE + 5,
-                    ligne * TAILLE_CASE + 5,
-                    TAILLE_CASE - 10,
-                    TAILLE_CASE - 10,
-                    MLV_COLOR_RED
-                );
+                if (assets.explosion != NULL) {
+                    MLV_draw_image(
+                        assets.explosion,
+                        col * TAILLE_CASE + 5,
+                        ligne * TAILLE_CASE + 5
+                    );
+                } else {
+                    MLV_draw_filled_rectangle(
+                        col * TAILLE_CASE + 5,
+                        ligne * TAILLE_CASE + 5,
+                        TAILLE_CASE - 10,
+                        TAILLE_CASE - 10,
+                        MLV_COLOR_RED
+                    );
+                }
             }
 
             if (grille.cells[ligne][col].bombe.etat == BOMBE_ACTIVE) {
@@ -221,9 +263,21 @@ void liberer_assets_grille(Assets_Grille *assets) {
     if (assets->bombe != NULL)
         MLV_free_image(assets->bombe);
 
+    if (assets->mur_renforce != NULL)
+        MLV_free_image(assets->mur_renforce);
+
+    if (assets->debris != NULL)
+        MLV_free_image(assets->debris);
+
+    if (assets->explosion != NULL)
+        MLV_free_image(assets->explosion);
+
     assets->mur_indestructible = NULL;
     assets->mur_destructible = NULL;
     assets->sol = NULL;
     assets->personnage = NULL;
     assets->bombe = NULL;
+    assets->mur_renforce = NULL;
+    assets->debris = NULL;
+    assets->explosion = NULL;
 }
