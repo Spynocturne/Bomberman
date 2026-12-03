@@ -13,7 +13,7 @@
 int main(){
     Grid grille;
     Joueur joueur;
-    Assets_Grille assets = {NULL, NULL, NULL, NULL};
+    Assets_Grille assets = {NULL, NULL, NULL, NULL, NULL};
     int choix; /* l'utilisateur fait un choix par exemple il lance une nv partie */
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
     int en_jeu;

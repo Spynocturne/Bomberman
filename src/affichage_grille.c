@@ -18,6 +18,9 @@ void charger_assets_grille(Assets_Grille *assets) {
     assets->personnage =
         MLV_load_image("assets/Personnage.png");
 
+    assets->bombe =
+        MLV_load_image("assets/H_bombe.png");
+
     if (assets->mur_indestructible != NULL)
         MLV_resize_image(assets->mur_indestructible, TAILLE_CASE, TAILLE_CASE);
 
@@ -29,6 +32,9 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     if (assets->personnage != NULL)
         MLV_resize_image(assets->personnage, TAILLE_CASE, TAILLE_CASE);
+
+    if (assets->bombe != NULL)
+        MLV_resize_image(assets->bombe, TAILLE_CASE - 10, TAILLE_CASE - 10);
 }
 
 void afficher_grille(Grid grille, Assets_Grille assets) {
@@ -146,13 +152,21 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
             }
 
             if (grille.cells[ligne][col].bombe.etat == BOMBE_ACTIVE) {
-                MLV_draw_filled_rectangle(
-                    col * TAILLE_CASE + 10,
-                    ligne * TAILLE_CASE + 10,
-                    TAILLE_CASE - 20,
-                    TAILLE_CASE - 20,
-                    MLV_COLOR_BLACK
-                );
+                if (assets.bombe != NULL) {
+                    MLV_draw_image(
+                        assets.bombe,
+                        col * TAILLE_CASE + 5,
+                        ligne * TAILLE_CASE + 5
+                    );
+                } else {
+                    MLV_draw_filled_rectangle(
+                        col * TAILLE_CASE + 10,
+                        ligne * TAILLE_CASE + 10,
+                        TAILLE_CASE - 20,
+                        TAILLE_CASE - 20,
+                        MLV_COLOR_BLACK
+                    );
+                }
             }
 
             /* Contour des cases */
@@ -204,8 +218,12 @@ void liberer_assets_grille(Assets_Grille *assets) {
     if (assets->personnage != NULL)
         MLV_free_image(assets->personnage);
 
+    if (assets->bombe != NULL)
+        MLV_free_image(assets->bombe);
+
     assets->mur_indestructible = NULL;
     assets->mur_destructible = NULL;
     assets->sol = NULL;
     assets->personnage = NULL;
+    assets->bombe = NULL;
 }
