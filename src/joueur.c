@@ -14,27 +14,27 @@ void init_joueur(Joueur*j){
 
 
 int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depasse les limites du terrain */
-    if (p.x < 0 || p.x >= grid->width ||
-        p.y < 0 || p.y >= grid->height)
-        return 0;
+    int valide = 0;
 
-    if (grid->cells[p.y][p.x].bombe.etat == BOMBE_ACTIVE)
-        return 0;
-
-    switch (grid->cells[p.y][p.x].terrain) {
-
-        case TERRAIN_EMPTY:
-            return 1;
-        case TERRAIN_RUBBLE:
-            return 1;
-        case TERRAIN_WALL_INDESTRUCTIBLE:
-        case TERRAIN_WALL_CRACKED:
-        case TERRAIN_WALL_REINFORCED:
-        case TERRAIN_WALL_EXPLOSIVE:
-            return 0;
-        default:
-            return 0;
+    if (p.x >= 0 && p.x < grid->width &&
+        p.y >= 0 && p.y < grid->height &&
+        grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE) {
+        switch (grid->cells[p.y][p.x].terrain) {
+            case TERRAIN_EMPTY:
+            case TERRAIN_RUBBLE:
+                valide = 1;
+                break;
+            case TERRAIN_WALL_INDESTRUCTIBLE:
+            case TERRAIN_WALL_CRACKED:
+            case TERRAIN_WALL_REINFORCED:
+            case TERRAIN_WALL_EXPLOSIVE:
+            default:
+                valide = 0;
+                break;
+        }
     }
+
+    return valide;
 }
 
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
