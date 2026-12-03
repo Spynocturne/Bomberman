@@ -8,6 +8,7 @@
 #include "../include/menu.h"
 #include "../include/controls.h"
 #include "../include/gestion_bombe.h"
+#include "../include/score.h"
 
 #define DELAI_DEPLACEMENT_FRAMES 10
 
@@ -117,7 +118,7 @@ int main(){
         }
 
         else if (choix == MENU_MEILLEURS_SCORES) {
-            /* Rien pour le moment */
+            afficher_meilleurs_scores();
         }
 
         else if (choix == MENU_CHARGER_PARTIE) {
