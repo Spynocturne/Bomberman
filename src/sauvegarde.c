@@ -3,17 +3,6 @@
 #include <time.h>
 #include "../include/sauvegarde.h"
 
-#define FICHIER_SAUVEGARDE "sauvegarde.dat"
-#define VERSION_SAUVEGARDE 1
-
-typedef struct {
-    char signature[8];
-    unsigned int version;
-    time_t date_sauvegarde;
-    Grid grille;
-    Joueur joueur;
-} DonneesSauvegarde;
-
 static int donnees_valides(const DonneesSauvegarde *donnees)
 {
     int valide = 0;
