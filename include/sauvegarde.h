@@ -1,19 +1,21 @@
 #ifndef SAUVEGARDE_H
 #define SAUVEGARDE_H
-#define FICHIER_SAUVEGARDE "sauvegarde.dat"
-#define VERSION_SAUVEGARDE 1
+
 #include "grille.h"
 #include "joueur.h"
 
-typedef struct {
-    char signature[8];
-    unsigned int version;
-    time_t date_sauvegarde;
-    Grid grille;
-    Joueur joueur;
-} DonneesSauvegarde;
+/* Nombre max d'emplacements de sauvegarde */
+#define NB_SAUVEGARDES 4
 
-int sauvegarder_partie(const Grid *grille, const Joueur *joueur);
-int charger_partie(Grid *grille, Joueur *joueur);
+/* Noms des fichiers de sauvegarde */
+#define FICHIER_SAUVEGARDE_1 "sauvegarde1.txt"
+#define FICHIER_SAUVEGARDE_2 "sauvegarde2.txt"
+#define FICHIER_SAUVEGARDE_3 "sauvegarde3.txt"
+#define FICHIER_SAUVEGARDE_4 "sauvegarde4.txt"
+
+/* Fonctions de sauvegarde et de chargement */
+int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement);
+
+int charger_partie(Grid *grille, Joueur *joueur, int emplacement);
 
 #endif

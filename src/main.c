@@ -85,12 +85,12 @@ int main(){
                         action_pause = afficher_menu_pause(message);
 
                         if (action_pause == PAUSE_SAUVEGARDER) {
-                            if (sauvegarder_partie(&grille, &joueur))
+                            if (sauvegarder_partie(&grille, &joueur, 1))
                                 message = "Partie sauvegardee.";
                             else
                                 message = "Erreur: sauvegarde impossible.";
                         } else if (action_pause == PAUSE_CHARGER) {
-                            if (charger_partie(&grille, &joueur)) {
+                            if (charger_partie(&grille, &joueur, 1)) {
                                 message = "Partie chargee.";
                                 debut_pause = time(NULL);
                             } else {
