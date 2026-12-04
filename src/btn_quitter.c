@@ -1,4 +1,3 @@
-
 #include <MLV/MLV_all.h>
 #include "../include/btn_quitter.h"
 

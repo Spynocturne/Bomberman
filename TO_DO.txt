@@ -18,4 +18,5 @@ Quand projet finie:
     vider tout les fichier git
     enlever les fichier caché
 
+Regler les probleme de sauvegardes en ajoutant les slots, probleme quand on reste un certain temps dans le jeu sa nous fait revenir dans le menu.
 
