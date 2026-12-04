@@ -74,7 +74,7 @@ int main(){
 
                 if (touche_p1 == ESCAPE) {
                     choix_pause action_pause;
-                    const char *message = NULL;
+                    char *message = NULL;
                     time_t debut_pause = time(NULL);
                     int menu_pause_actif = 1;
 
