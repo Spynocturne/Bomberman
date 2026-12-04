@@ -7,8 +7,6 @@ typedef struct{
     int score_b;
 } Score;
 
-Score tab[NB_SCORE];
-
 void init_classement(Score tab[], int n); /*on initialise le classement a 0 pour le debut*/
 void score_trier(Score tab[], int n); /*on fait le trie du tableau*/
 
