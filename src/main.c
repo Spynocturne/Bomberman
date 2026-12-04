@@ -10,6 +10,8 @@
 #include "../include/controls.h"
 #include "../include/gestion_bombe.h"
 #include "../include/sauvegarde.h"
+#include "../include/affiche_score.h"
+#include "../include/score.h"
 
 #define DELAI_DEPLACEMENT_FRAMES 10
 
@@ -39,6 +41,7 @@ int main(){
     int quitter = 0; /* par defaut on ne quitte pas le jeu */
     int en_jeu;
     int delai_deplacement;
+    int x, y;
 
     ToucheClavier touche_p1;
     srand((unsigned int)time(NULL));
@@ -167,7 +170,10 @@ int main(){
         }
 
         else if (choix == MENU_MEILLEURS_SCORES) {
-            /* Rien pour le moment */
+            MLV_clear_window(MLV_COLOR_BLACK);
+            afficher_score(tab, NB_SCORE);
+            MLV_actualise_window();
+            MLV_wait_mouse(&x, &y);
         }
 
         else if (choix == MENU_CHARGER_PARTIE) {

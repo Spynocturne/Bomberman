@@ -1,5 +1,5 @@
-#ifndef AFFICHIER_SCORE_H
-#define AFFICHER_SCORE_H
+#ifndef AFFICHIE_SCORE_H
+#define AFFICHE_SCORE_H
 #include "score.h"
 
 void afficher_score(Score tab[], int n);

@@ -2,7 +2,6 @@
 #include "../include/grille.h"
 #include "../include/score.h"
 
-
 void init_classement(Score tab[], int n){
     int i;
     for(i=0; i < n; i++){
