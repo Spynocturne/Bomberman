@@ -24,13 +24,23 @@ int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depas
         grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE) {
         switch (grid->cells[p.y][p.x].terrain) {
             case TERRAIN_EMPTY:
+                valide = 1;
+                break;
             case TERRAIN_RUBBLE:
                 valide = 1;
                 break;
             case TERRAIN_WALL_INDESTRUCTIBLE:
+                valide = 0;
+                break;
             case TERRAIN_WALL_CRACKED:
+                valide = 0;
+                break;
             case TERRAIN_WALL_REINFORCED:
+                valide = 0;
+                break;
             case TERRAIN_WALL_EXPLOSIVE:
+                valide = 0;
+                break;
             default:
                 valide = 0;
                 break;
