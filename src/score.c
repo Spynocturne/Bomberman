@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "../include/grille.h"
 #include "../include/score.h"
 
@@ -44,7 +45,7 @@ int score_charger(Score tab[], int n) {
         init_classement(tab, n);
 
         for (i = 0; i < n; i++) {
-            if (fscanf(fichier, "%s %d",tab[i].nom_joueur,tab[i].score_b) == 2) {
+            if (fscanf(fichier, "%49s %d",tab[i].nom_joueur,&tab[i].score_b) == 2) {
                 resultat = 1;
             } else {
                 i = n;
