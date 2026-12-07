@@ -14,14 +14,6 @@ void init_classement(Score tab[], int n){
 /*initialise le classement a 0;*/
 
 
-int score_bonus(int score, BonusType bonus){
-    if(bonus != BONUS_NONE){
-        score += 100;
-    }
-    return score;
-}
-
-
 void score_trier(Score tab[], int n){
     int i, j;
     Score points;
@@ -39,3 +31,82 @@ void score_trier(Score tab[], int n){
     }
 }
 /*tri par insertion, on regarde le score si < ou > et on l'echange*/
+
+
+int score_charger(Score tab[], int n) {
+    FILE *fichier;
+    int i;
+    int resultat = 0;
+
+    fichier = fopen("scores.txt", "r");
+
+    if (fichier != NULL) {
+        init_classement(tab, n);
+
+        for (i = 0; i < n; i++) {
+            if (fscanf(fichier, "%s %d",tab[i].nom_joueur,tab[i].score_b) == 2) {
+                resultat = 1;
+            } else {
+                i = n;
+            }
+        }
+
+        fclose(fichier);
+        score_trier(tab, n);
+    }
+
+    return resultat;
+}
+
+int score_sauvegarder(Score tab[], int n) {
+    FILE *fichier;
+    int i;
+    int resultat = 0;
+
+    fichier = fopen("scores.txt", "w");
+
+    if (fichier != NULL) {
+        resultat = 1;
+
+        for (i = 0; i < n; i++) {
+            if (tab[i].nom_joueur[0] != '\0') {
+                if (fprintf(fichier, "%s %d\n",tab[i].nom_joueur,tab[i].score_b) < 0) {
+                    resultat = 0;
+                }
+            }
+        }
+
+        if (fclose(fichier) != 0) {
+            resultat = 0;
+        }
+    }
+
+    return resultat;
+}
+
+int ajouter_score(Score tab[], int n, char nom[], int score) {
+    int i, j;
+    int resultat = 0;
+
+    i = 0;
+
+    while (i < n && resultat == 0) {
+        if (tab[i].nom_joueur[0] == '\0' ||
+            score > tab[i].score_b) {
+
+            for (j = n - 1; j > i; j--) {
+                tab[j] = tab[j - 1];
+            }
+
+            strncpy(tab[i].nom_joueur, nom, 49);
+            tab[i].nom_joueur[49] = '\0';
+            tab[i].score_b = score;
+
+            resultat = 1;
+        }
+
+        i++;
+    }
+
+    return resultat;
+}

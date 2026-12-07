@@ -25,6 +25,7 @@ typedef struct{
     Explosion explosion;  /* distance d'explosion des bombes du joueur */
     
     JoueurEtat etat;             /* 0 lorsque le joueur est mort 1 lorsque le joueur est vivant */
+    int score;
 } Joueur;
 
 void init_joueur(Joueur * j);

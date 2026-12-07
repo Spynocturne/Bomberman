@@ -268,7 +268,7 @@ int main()
     int x;
     int y;
 
-    Score tab[NB_SCORE];
+    Score tab[NB_SCORE] = {0};
 
     srand((unsigned int)time(NULL));
 

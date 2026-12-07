@@ -27,10 +27,10 @@ int verif_explosion(Bombe b);
 TerrainType result_explosion(TerrainType terrain);
 
 /*fait l'explosionn vers un sens 1 = Ouest; 2 = Est; 3 = Sud; 4 = Nord */
-void explosion_direction(Grid *grid, Position p, short sens);
+void explosion_direction(Grid *grid, Joueur *j, Position p, short sens);
 
 /*Crée l'explosion de la bombe et agis les destruction en consequence */
-void explosion(Grid *grid, Position p);
+void explosion(Grid *grid, Joueur *j, Position p);
 
 void gerer_bombes(Grid *grid, Joueur *j);
 
