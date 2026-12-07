@@ -13,6 +13,7 @@
 #include "../include/sauvegarde.h"
 #include "../include/affiche_score.h"
 #include "../include/score.h"
+#include "../include/menu_sauvegarder_partie.h"
 
 #define DELAI_DEPLACEMENT_FRAMES 10
 
@@ -37,8 +38,7 @@ static void decaler_horloges_bombes(Grid *grille, time_t decalage)
 
 
 /* Gerer une partie */
-static void jouer_partie(Grid *grille, Joueur *joueur,
-                         Assets_Grille *assets, int *emplacement)
+static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, int *emplacement)
 {
     int en_jeu = 1;
     int delai_deplacement = 0;
@@ -81,6 +81,7 @@ static void jouer_partie(Grid *grille, Joueur *joueur,
             int menu_pause_actif = 1;
 
             while (menu_pause_actif) {
+                int nouvel_emplacement;
 
                 action_pause = afficher_menu_pause(message);
 
@@ -90,18 +91,31 @@ static void jouer_partie(Grid *grille, Joueur *joueur,
                 }
 
                 /* SAUVEGARDER */
+                
                 else if (action_pause == PAUSE_SAUVEGARDER) {
 
-                    if (sauvegarder_partie(
-                            grille, joueur, *emplacement)) {
+                    nouvel_emplacement = afficher_menu_sauvegarder_partie();
 
-                        message = "Partie sauvegardee.";
+                    if (nouvel_emplacement != 0) {
+
+                        if (sauvegarder_partie(
+                                grille, joueur, nouvel_emplacement)) {
+
+                            *emplacement = nouvel_emplacement;
+
+                            message = "Partie sauvegardee.";
+
+                        } else {
+
+                            message = "Erreur: sauvegarde impossible.";
+                        }
 
                     } else {
 
-                        message = "Erreur: sauvegarde impossible.";
+                        message = "Sauvegarde annulee.";
                     }
                 }
+
 
                 /* CHARGER UNE PARTIE */
                 else if (action_pause == PAUSE_CHARGER) {
