@@ -37,8 +37,101 @@ static void decaler_horloges_bombes(Grid *grille, time_t decalage)
 }
 
 
+/* Enregistrer le score du joueur */
+static void enregistrer_score(Joueur *joueur)
+{
+    char *nom = NULL;
+    Score tab[NB_SCORE];
+
+    init_classement(tab, NB_SCORE);
+    score_charger(tab, NB_SCORE);
+
+    MLV_clear_window(MLV_COLOR_BLACK);
+
+    MLV_draw_text(200, 200, "PARTIE TERMINEE !",
+                  MLV_COLOR_GOLD);
+
+    MLV_draw_text(200, 250, "Entrez votre pseudo :",
+                  MLV_COLOR_WHITE);
+
+    MLV_actualise_window();
+
+    MLV_wait_input_box(
+        200, 300, 360, 50,
+        MLV_COLOR_WHITE,
+        MLV_COLOR_BLACK,
+        MLV_COLOR_WHITE,
+        "Votre pseudo : ",
+        &nom
+    );
+
+    if (nom != NULL && nom[0] != '\0') {
+
+        ajouter_score(tab, NB_SCORE, nom, joueur->score);
+
+        score_trier(tab, NB_SCORE);
+
+        score_sauvegarder(tab, NB_SCORE);
+    }
+
+    if (nom != NULL) {
+        free(nom);
+    }
+}
+
+
+/* Afficher le score du joueur sans sprintf */
+static void afficher_score_joueur(int score)
+{
+    char texte[20];
+    int i;
+    int nombre;
+    int chiffre;
+    int debut;
+    int fin;
+    char temporaire;
+
+    i = 0;
+    nombre = score;
+
+    if (nombre == 0) {
+        texte[i] = '0';
+        i++;
+    }
+
+    while (nombre > 0) {
+        chiffre = nombre % 10;
+        texte[i] = '0' + chiffre;
+        i++;
+        nombre = nombre / 10;
+    }
+
+    texte[i] = '\0';
+
+    debut = 0;
+    fin = i - 1;
+
+    while (debut < fin) {
+        temporaire = texte[debut];
+        texte[debut] = texte[fin];
+        texte[fin] = temporaire;
+
+        debut++;
+        fin--;
+    }
+
+    MLV_draw_text(20, 15, "SCORE :", MLV_COLOR_GOLD);
+
+    MLV_draw_text(110, 15, texte, MLV_COLOR_WHITE);
+}
+
+
 /* Gerer une partie */
-static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, int *emplacement)
+static void jouer_partie(
+    Grid *grille,
+    Joueur *joueur,
+    Assets_Grille *assets,
+    int *emplacement)
 {
     int en_jeu = 1;
     int delai_deplacement = 0;
@@ -63,7 +156,11 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
         MLV_clear_window(MLV_COLOR_BLACK);
 
         afficher_grille(*grille, *assets);
+
         afficher_joueur(*joueur, *assets);
+
+        /* Affichage du score */
+        afficher_score_joueur(joueur->score);
 
         MLV_actualise_window();
 
@@ -81,25 +178,29 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
             int menu_pause_actif = 1;
 
             while (menu_pause_actif) {
+
                 int nouvel_emplacement;
 
                 action_pause = afficher_menu_pause(message);
 
                 /* REPRENDRE */
                 if (action_pause == PAUSE_REPRENDRE) {
+
                     menu_pause_actif = 0;
                 }
 
                 /* SAUVEGARDER */
-                
                 else if (action_pause == PAUSE_SAUVEGARDER) {
 
-                    nouvel_emplacement = afficher_menu_sauvegarder_partie();
+                    nouvel_emplacement =
+                        afficher_menu_sauvegarder_partie();
 
                     if (nouvel_emplacement != 0) {
 
                         if (sauvegarder_partie(
-                                grille, joueur, nouvel_emplacement)) {
+                                grille,
+                                joueur,
+                                nouvel_emplacement)) {
 
                             *emplacement = nouvel_emplacement;
 
@@ -115,7 +216,6 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
                         message = "Sauvegarde annulee.";
                     }
                 }
-
 
                 /* CHARGER UNE PARTIE */
                 else if (action_pause == PAUSE_CHARGER) {
@@ -145,6 +245,7 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
                 else if (action_pause == PAUSE_MENU_PRINCIPAL) {
 
                     menu_pause_actif = 0;
+
                     en_jeu = 0;
                 }
             }
@@ -190,48 +291,56 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_z)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_s)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_q)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_d)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
             }
 
@@ -254,12 +363,19 @@ static void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, in
 
         /* Attente si l'image a ete trop rapide */
         if (temps_ecoule < 16) {
+
             MLV_wait_milliseconds((int)(16 - temps_ecoule));
         }
     }
 
     /* Liberation des images */
     liberer_assets_grille(assets);
+
+    /* Enregistrement du score si le joueur est mort */
+    if (joueur->etat == JOUEUR_MORT) {
+
+        enregistrer_score(joueur);
+    }
 }
 
 
@@ -303,6 +419,7 @@ int main()
         if (choix == MENU_NOUVELLE_PARTIE) {
 
             init_grid(&grille, 1);
+
             init_joueur(&joueur);
 
             emplacement = 1;
@@ -317,6 +434,10 @@ int main()
 
         /* MEILLEURS SCORES */
         else if (choix == MENU_MEILLEURS_SCORES) {
+
+            init_classement(tab, NB_SCORE);
+
+            score_charger(tab, NB_SCORE);
 
             MLV_clear_window(MLV_COLOR_BLACK);
 
