@@ -11,8 +11,9 @@ void init_joueur(Joueur*j){
     j->nb_bombe_max = MIN_BOMBS;
     j->nb_special_destruction = 0;
     j->nb_special_square = 0;
-    j-> explosion.taille_explosion = 2; /*dans le jeu la distance etait de 2 */
+    j->explosion.taille_explosion = 2; /*dans le jeu la distance etait de 2 */
     j->etat = JOUEUR_VIVANT; /*evidemment le joueur commence vivant*/
+    j->score = 0;
 }
 
 

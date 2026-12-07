@@ -43,7 +43,7 @@ int main(){
     int delai_deplacement;
     int x, y;
 
-    Score tab[NB_SCORE];
+    Score tab[NB_SCORE] = {0};
 
     ToucheClavier touche_p1;
     srand((unsigned int)time(NULL));
