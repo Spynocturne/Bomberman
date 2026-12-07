@@ -436,7 +436,6 @@ int main()
         else if (choix == MENU_MEILLEURS_SCORES) {
 
             init_classement(tab, NB_SCORE);
-
             score_charger(tab, NB_SCORE);
 
             MLV_clear_window(MLV_COLOR_BLACK);
