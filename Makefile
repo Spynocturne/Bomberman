@@ -1,4 +1,3 @@
-
 CC = gcc
 CFLAGS = -Wall -W -std=c89 -pedantic -O2
 INCLUDES = -Iinclude
@@ -7,7 +6,7 @@ MLV_LIBS = `pkg-config --libs-only-other --libs-only-L --libs-only-l MLV`
 
 COMPIL = $(CC) -c $(CFLAGS) $(INCLUDES) $(MLV_CFLAGS)
 
-OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/gestion_bombe_special.o build/grille.o build/joueur.o build/main.o build/menu.o build/menu_pause.o build/sauvegarde.o build/temp.o build/niveau.o build/score.o build/affiche_score.o
+OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/gestion_bombe_special.o build/grille.o build/joueur.o build/main.o build/menu.o build/menu_pause.o build/menu_charger_partie.o build/sauvegarde.o build/temp.o build/niveau.o build/score.o build/affiche_score.o
 
 Bomberman: $(OBJ)
 	$(CC) -o Bomberman $(OBJ) $(MLV_LIBS)
@@ -53,6 +52,9 @@ build/menu.o: src/menu.c
 
 build/menu_pause.o: src/menu_pause.c
 	$(COMPIL) src/menu_pause.c -o build/menu_pause.o
+
+build/menu_charger_partie.o: src/menu_charger_partie.c
+	$(COMPIL) src/menu_charger_partie.c -o build/menu_charger_partie.o
 
 build/sauvegarde.o: src/sauvegarde.c
 	$(COMPIL) src/sauvegarde.c -o build/sauvegarde.o
