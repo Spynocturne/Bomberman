@@ -38,3 +38,16 @@ void generer_platform_aleatoire(Grid*grid){
     }
 }
 /*a voir comment les probabilités sont réparties bien/mal*/
+
+int compte_bloc(Grid*grid){
+    int i, j;
+    int compter = 0;
+    for(i=0; i < grid->height; i++){
+        for(j=0; j < grid->width; j++){
+            if(grid->cells[i][j].terrain==TERRAIN_WALL || grid->cells[i][j].terrain == TERRAIN_WALL_REINFORCED || grid->cells[i][j].terrain == TERRAIN_WALL_EXPLOSIVE){
+                compter++;
+            }
+        }
+    }
+    return compter;
+}
