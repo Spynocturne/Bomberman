@@ -95,18 +95,18 @@ TerrainType result_explosion(TerrainType terrain)
 }
 
 static void explosion_direction_portee(
-    Grid *grid, Position p, short sens, int portee);
+    Grid *grid, Joueur *j ,Position p, short sens, int portee);
 
-static void explosion_portee(Grid *grid, Position p, int portee)
+static void explosion_portee(Grid *grid, Joueur *j, Position p, int portee)
 {
     short sens;
 
     for (sens = 1; sens <= 4; sens++)
-        explosion_direction_portee(grid, p, sens, portee);
+        explosion_direction_portee(grid, j, p, sens, portee);
 }
 
 static void explosion_direction_portee(
-    Grid *grid, Position p, short sens, int portee)
+    Grid *grid, Joueur *j,  Position p, short sens, int portee)
 {
     int dx = 0;
     int dy = 0;
@@ -153,9 +153,10 @@ static void explosion_direction_portee(
                 Position centre;
 
                 grid->cells[y][x].terrain = TERRAIN_EMPTY;
+                j->score += 100;
                 centre.x = x;
                 centre.y = y;
-                explosion_portee(grid, centre, portee);
+                explosion_portee(grid, j, centre, portee);
                 continuer = 0;
             } else if (grid->cells[y][x].terrain != TERRAIN_EMPTY &&
                        grid->cells[y][x].terrain != TERRAIN_RUBBLE) {
@@ -169,6 +170,7 @@ static void explosion_direction_portee(
                     cible.x = x;
                     cible.y = y;
                     faire_apparaitre_bonus(grid, cible);
+                    j->score += 100;
                 }
                 continuer = 0;
             }
@@ -176,25 +178,25 @@ static void explosion_direction_portee(
     }
 }
 
-void explosion_direction(Grid *grid, Position p, short sens)
+void explosion_direction(Grid *grid, Joueur *j,  Position p, short sens)
 {
     int portee;
 
     if (p.x >= 0 && p.x < grid->width &&
         p.y >= 0 && p.y < grid->height) {
         portee = grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
-        explosion_direction_portee(grid, p, sens, portee);
+        explosion_direction_portee(grid, j,  p, sens, portee);
     }
 }
 
-void explosion(Grid *grid, Position p)
+void explosion(Grid *grid, Joueur *j, Position p)
 {
     int portee;
 
     if (p.x >= 0 && p.x < grid->width &&
         p.y >= 0 && p.y < grid->height) {
         portee = grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
-        explosion_portee(grid, p, portee);
+        explosion_portee(grid, j, p, portee);
     }
 }
 
@@ -226,7 +228,7 @@ void gerer_bombes(Grid *grid, Joueur *j)
                 else if (grid->cells[y][x].bombe.type == BOMBE_TYPE_CARREE)
                     explosion_carre(grid, p, portee);
                 else
-                    explosion(grid, p);
+                    explosion(grid, j, p);
                 grid->cells[y][x].bombe.etat = BOMBE_INACTIVE;
 
                 if (grid->cells[y][x].bombe.joueur_id == j->id &&
