@@ -44,7 +44,7 @@ int compte_bloc(Grid*grid){
     int compter = 0;
     for(i=0; i < grid->height; i++){
         for(j=0; j < grid->width; j++){
-            if(grid->cells[i][j].terrain==TERRAIN_WALL || grid->cells[i][j].terrain == TERRAIN_WALL_REINFORCED || grid->cells[i][j].terrain == TERRAIN_WALL_EXPLOSIVE){
+            if(grid->cells[i][j].terrain==TERRAIN_WALL_CRACKED || grid->cells[i][j].terrain == TERRAIN_WALL_REINFORCED || grid->cells[i][j].terrain == TERRAIN_WALL_EXPLOSIVE){
                 compter++;
             }
         }
