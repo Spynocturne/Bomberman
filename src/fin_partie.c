@@ -2,12 +2,26 @@
 #include <MLV/MLV_all.h>
 #include "../include/fin_partie.h"
 
-void afficher_victoire(int niveau)
+int afficher_victoire(int niveau)
 {
     MLV_Font *police_titre;
     MLV_Font *police_texte;
     int largeur;
     int hauteur;
+    int x;
+    int y;
+    int resultat;
+    int bouton_x;
+    int bouton_y;
+    int bouton_largeur;
+    int bouton_hauteur;
+
+    resultat = 0;
+
+    bouton_x = 280;
+    bouton_y = 500;
+    bouton_largeur = 200;
+    bouton_hauteur = 60;
 
     police_titre = MLV_load_font("font/The_Bomb_Sound.ttf", 55);
     police_texte = MLV_load_font("font/The_Bomb_Sound.ttf", 30);
@@ -22,59 +36,55 @@ void afficher_victoire(int niveau)
 
         MLV_draw_text_with_font(
             380 - largeur / 2, 200,
-            "VICTOIRE !",
-            police_titre,
-            MLV_COLOR_GOLD
-        );
-
-        MLV_get_size_of_text_with_font(
-            "Niveau termine !", &largeur, &hauteur, police_texte
+            "VICTOIRE !", police_titre, MLV_COLOR_GOLD
         );
 
         MLV_draw_text_with_font(
-            380 - largeur / 2, 330,
-            "Niveau termine !",
-            police_texte,
-            MLV_COLOR_WHITE
+            250, 330,
+            "Niveau termine !", police_texte, MLV_COLOR_WHITE
         );
 
-        {
-            char texte[50];
-
-            sprintf(texte, "Niveau : %d", niveau);
-
-            MLV_get_size_of_text_with_font(
-                texte, &largeur, &hauteur, police_texte
-            );
-
-            MLV_draw_text_with_font(
-                380 - largeur / 2, 400,
-                texte,
-                police_texte,
-                MLV_COLOR_GREEN
-            );
-        }
+        MLV_draw_filled_rectangle(
+            bouton_x, bouton_y,
+            bouton_largeur, bouton_hauteur,
+            MLV_COLOR_GREEN
+        );
 
         MLV_get_size_of_text_with_font(
-            "Cliquez pour continuer", &largeur, &hauteur, police_texte
+            "NIVEAU SUIVANT", &largeur, &hauteur, police_texte
         );
 
         MLV_draw_text_with_font(
-            380 - largeur / 2, 550,
-            "Cliquez pour continuer",
+            bouton_x + (bouton_largeur - largeur) / 2,
+            bouton_y + (bouton_hauteur - hauteur) / 2,
+            "NIVEAU SUIVANT",
             police_texte,
-            MLV_COLOR_WHITE
+            MLV_COLOR_BLACK
         );
     }
 
     MLV_actualise_window();
-    MLV_wait_mouse(NULL, NULL);
 
-    if (police_titre != NULL)
+    while (resultat == 0) {
+
+        MLV_wait_mouse(&x, &y);
+
+        if (x >= bouton_x && x <= bouton_x + bouton_largeur &&
+            y >= bouton_y && y <= bouton_y + bouton_hauteur) {
+
+            resultat = 1;
+        }
+    }
+
+    if (police_titre != NULL) {
         MLV_free_font(police_titre);
+    }
 
-    if (police_texte != NULL)
+    if (police_texte != NULL) {
         MLV_free_font(police_texte);
+    }
+
+    return resultat;
 }
 
 
@@ -84,7 +94,6 @@ void afficher_defaite(int score)
     MLV_Font *police_texte;
     int largeur;
     int hauteur;
-    char texte[50];
 
     police_titre = MLV_load_font("font/The_Bomb_Sound.ttf", 55);
     police_texte = MLV_load_font("font/The_Bomb_Sound.ttf", 30);
@@ -104,26 +113,15 @@ void afficher_defaite(int score)
             MLV_COLOR_RED
         );
 
-        sprintf(texte, "Score final : %d", score);
-
-        MLV_get_size_of_text_with_font(
-            texte, &largeur, &hauteur, police_texte
-        );
-
         MLV_draw_text_with_font(
-            380 - largeur / 2, 330,
-            texte,
+            250, 330,
+            "Votre partie est terminee !",
             police_texte,
             MLV_COLOR_WHITE
         );
 
-        MLV_get_size_of_text_with_font(
-            "Cliquez pour revenir au menu", &largeur, &hauteur,
-            police_texte
-        );
-
         MLV_draw_text_with_font(
-            380 - largeur / 2, 500,
+            250, 400,
             "Cliquez pour revenir au menu",
             police_texte,
             MLV_COLOR_WHITE
@@ -131,11 +129,14 @@ void afficher_defaite(int score)
     }
 
     MLV_actualise_window();
+
     MLV_wait_mouse(NULL, NULL);
 
-    if (police_titre != NULL)
+    if (police_titre != NULL) {
         MLV_free_font(police_titre);
+    }
 
-    if (police_texte != NULL)
+    if (police_texte != NULL) {
         MLV_free_font(police_texte);
+    }
 }
