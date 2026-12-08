@@ -33,6 +33,7 @@ void jouer_partie(
     Temps fin;
 
     long temps_ecoule;
+    int temps_jeu = 0;
 
     /* Chargement des images */
     charger_assets_grille(assets);
@@ -54,6 +55,8 @@ void jouer_partie(
 
         afficher_score_joueur(joueur->score);
 
+        afficher_timer(temps_jeu);
+        
         MLV_actualise_window();
 
 
