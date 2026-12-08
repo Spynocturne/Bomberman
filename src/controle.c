@@ -3,7 +3,7 @@
 
 /**
  * @file controle.c
- * @brief Lecture des evenements et conversion en commandes de jeu.
+ * @brief Lecture des evenements/touches et conversion en commandes de jeu.
  */
 
 /** @brief Lit un evenement MLV et renvoie la touche associee.
@@ -27,7 +27,7 @@ MLV_Keyboard_button get_key_pressed(MLV_Button_state *state) {
     return touche;
 }
 
-/** @brief Convertit les touches de commande du joueur principal.
+/** @brief Convertit les touches de commande du joueur.
  *  @param key Touche clavier MLV.
  *  @return Action correspondante, ou NONE.
  */

@@ -132,10 +132,11 @@ void charger_assets_grille(Assets_Grille *assets) {
  * - une explosion active et une bombe active sont ajoutees dans cet ordre ;
  * - un contour noir delimite enfin chaque case.
  *
- * @param grille Etat de la grille, lu ligne par ligne puis colonne par colonne.
+ * Si les images ne sont pas trouvee les cree avec MLV
+ *
+ * @param grille Etat de la grille, lu ligne par ligne.
  * @param assets Images disponibles pour dessiner les terrains et les objets.
  *
- * @colonne * TAILnote Une case est positionnee a (LE_CASE, ligne * TAILLE_CASE).
  * @warning La fonction suppose que grille.cells est initialise avec les bonnes
  *          dimensions de largeur et hauteur.
  */
@@ -146,7 +147,7 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
         for (col = 0; col < grille.width; col++) {
 
             switch (grille.cells[ligne][col].terrain) {
-
+                
                 case TERRAIN_EMPTY:
                     if (assets.sol != NULL) {
                         MLV_draw_image(
@@ -258,7 +259,7 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     }
                     break;
             }
-
+                        
             if (grille.cells[ligne][col].bonus == BONUS_MORE_BOMBS &&
                 assets.bonus_bombes != NULL) {
                 MLV_draw_image(
@@ -403,8 +404,7 @@ void afficher_joueur(Joueur j, Assets_Grille assets) {
  * @brief Libere les ressources graphiques chargees pour la grille.
  *
  * Cette fonction verifie chaque pointeur avant d'appeler MLV_free_image().
- * Apres la liberation, tous les champs sont remis a NULL pour garantir que
- * la structure ne conserve pas de pointeurs vers des objets detruits.
+ * Apres la liberation, tous les champs sont remis a NULL
  *
  * @param[in,out] assets Structure dont les images doivent etre liberees.
  *

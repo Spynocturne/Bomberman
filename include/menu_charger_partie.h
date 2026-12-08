@@ -3,7 +3,7 @@
 
 /**
  * @file menu_charger_partie.h
- * @brief Interface du menu de chargement d'une sauvegarde.
+ * @brief Interface du menu de chargement de sauvegarde.
  */
 
 #include "sauvegarde.h"

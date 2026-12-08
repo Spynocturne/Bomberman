@@ -6,8 +6,8 @@
  * @brief Interface d'affichage de la grille, des objets et des joueurs.
  *
  * Ce module charge les images utilisees par l'interface graphique, affiche
- * les cases de la grille avec la bibliotheque MLV, puis libere les ressources
- * chargees en memoire.
+ * les cases de la grille avec la bibliotheque MLV, et termine en liberent 
+ * les ressources chargees en memoire.
  */
 
 #include <MLV/MLV_all.h>
@@ -18,8 +18,7 @@
  * @brief Ensemble des images necessaires a l'affichage de la grille.
  *
  * Chaque pointeur peut valoir NULL si une image n'a pas pu etre chargee.
- * Les fonctions d'affichage utilisent alors une forme geometrique de couleur
- * comme solution de repli.
+ * A ce moment la des image simple MLV prennent le relais
  */
 typedef struct {
     MLV_Image *mur_indestructible; /**< Image des murs indestructibles. */
@@ -41,9 +40,7 @@ typedef struct {
 /**
  * @brief Charge et redimensionne toutes les images de la grille.
  *
- * Les chemins sont resolus depuis le repertoire de lancement du programme.
  * Chaque image est chargee independamment et peut rester NULL en cas d'echec.
- *
  * @param[out] assets Structure dans laquelle les pointeurs d'images sont stockes.
  *
  * @see liberer_assets_grille()
@@ -53,7 +50,7 @@ void charger_assets_grille(Assets_Grille *assets);
 /**
  * @brief Affiche l'ensemble de la grille sur la fenetre MLV.
  *
- * Parcourt les lignes et les colonnes, puis dessine le terrain, les bonus,
+ * Parcourt les lignes et les colonnes pour dessiner le terrain, les bonus,
  * les explosions, les bombes et le contour de chaque case. Une case mesure
  * TAILLE_CASE pixels de cote.
  *
@@ -65,8 +62,7 @@ void afficher_grille(Grid grille, Assets_Grille assets);
 /**
  * @brief Libere toutes les images chargees par charger_assets_grille().
  *
- * Les pointeurs de @p assets sont remis a NULL apres chaque liberation afin
- * d'eviter qu'une seconde liberation utilise une adresse invalide.
+ * Libere les pointeru des images
  *
  * @param[in,out] assets Structure contenant les images a liberer.
  *

@@ -10,7 +10,7 @@
 #include "joueur.h"
 #include "grille.h"
 
-/** @brief Lit le bonus situe a une position valide.
+/** @brief Lit le bonus d'une case.
  *  @param grid Grille consultee.
  *  @param p Position de la case.
  *  @return Bonus de la case, ou BONUS_NONE si la position est hors grille.
@@ -24,7 +24,6 @@ BonusType bonus_present(const Grid *grid, Position p);
 void faire_apparaitre_bonus(Grid *grid, Position p);
 
 /** @brief Applique au joueur le bonus de sa case et le retire du plateau.
- *  @param grid Grille dont le bonus est retire.
  *  @param j Joueur recevant l'effet du bonus.
  */
 void ajout_bonus(Grid *grid, Joueur *j);

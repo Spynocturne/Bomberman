@@ -26,7 +26,7 @@ TerrainType result_explosion_puissante(TerrainType terrain)
     return resultat;
 }
 
-/** @brief Propage une branche d'explosion puissante.
+/** @brief Fais les explosion d'une bombe puissante.
  *  @param grid Grille modifiee.
  *  @param j Joueur credite des destructions.
  *  @param p Centre de la branche.

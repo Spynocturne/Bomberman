@@ -2,7 +2,7 @@
 #define AFFICHE_SCORE_H
 /**
  * @file affiche_score.h
- * @brief Interface graphique du classement des scores.
+ * @brief Interface graphique du classement avec scores.
  */
 
 #include "score.h"

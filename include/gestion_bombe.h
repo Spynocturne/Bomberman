@@ -25,12 +25,14 @@ int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p);
  *  @param p Position de pose.
  */
 void poser_bombe(Grid *grid,  Joueur *j, Position p);
+
 /** @brief Pose une bombe puissante si le joueur en possede une.
  *  @param grid Grille modifiee.
  *  @param j Joueur dont l'inventaire est modifie.
  *  @param p Position de pose.
  */
 void poser_bombe_puissante(Grid *grid, Joueur *j, Position p);
+
 /** @brief Pose une bombe carree si le joueur en possede une.
  *  @param grid Grille modifiee.
  *  @param j Joueur dont l'inventaire est modifie.
@@ -38,7 +40,7 @@ void poser_bombe_puissante(Grid *grid, Joueur *j, Position p);
  */
 void poser_bombe_carre(Grid *grid, Joueur *j, Position p);
 
-/** @brief Verifie si la fusee est ecoulee ou si la bombe a ete touchee.
+/** @brief Verifie si le temp accordee est ecoulee ou si la bombe a ete touchee.
  *  @param b Bombe a verifier.
  *  @return 1 si elle doit exploser, 0 sinon.
  */

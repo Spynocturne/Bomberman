@@ -5,8 +5,7 @@
  * @file ancien_mov.h
  * @brief Ancienne interface de gestion des mouvements du joueur.
  *
- * Ce fichier est conserve comme prototype historique et n'est pas utilise
- * par les modules principaux du jeu.
+ * 
  */
 
 #include <stdio.h>

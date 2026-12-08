@@ -21,13 +21,13 @@ typedef enum {
 
 /** @brief Donnees de jeu associees au joueur. */
 typedef struct{
-    short id; /**< Identifiant du joueur. */
+    short id;   /**< Identifiant du joueur. */
     Position p; /**< Position courante en coordonnees de grille. */
  
-    short nb_bombe_active; /**< Nombre de bombes actives posees par le joueur. */
-    short nb_bombe_max; /**< Nombre maximal de bombes actives autorisees. */
-    short nb_special_destruction; /**< Nombre de bombes speciales puissantes disponibles. */
-    short nb_special_square; /**< Nombre de bombes speciales carrees disponibles. */
+    short nb_bombe_active;         /**< Nombre de bombes actives posees par le joueur. */
+    short nb_bombe_max;            /**< Nombre max de bombes actives autorisees. */
+    short nb_special_destruction;  /**< Nombre de bombes speciales puissantes dispo. */
+    short nb_special_square;       /**< Nombre de bombes speciales carrees dispo. */
         
     Explosion explosion; /**< Portee des bombes du joueur. */
     

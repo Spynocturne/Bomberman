@@ -8,13 +8,13 @@
 
 #include <time.h>
 
-#define BOMB_FUSE_SECONDS 3  /**< Delai avant explosion, en secondes. */
+#define BOMB_FUSE_SECONDS 3  /**< Temp avant explosion, en secondes. */
 #define MAX_BOMBS 10         /**< Nombre maximal de bombes ou bonus de bombe. */
 #define MIN_BOMBS 1          /**< Nombre initial minimal de bombes posables. */
-#define MAX_EXPLOSION 10     /**< Portee maximale d'une explosion, en cases. */
-#define MIN_EXPLOSION 1      /**< Portee minimale d'une explosion, en cases. */
+#define MAX_EXPLOSION 10     /**< Portee max d'une explosion, en cases. */
+#define MIN_EXPLOSION 1      /**< Portee min d'une explosion, en cases. */
 
-/** @brief Presence ou absence d'une bombe active. */
+/** @brief Presence ou absence d'une bombe. */
 typedef enum {
     BOMBE_INACTIVE, /**< Aucune bombe active sur la case. */
     BOMBE_ACTIVE    /**< Bombe en attente de son explosion. */
@@ -29,25 +29,25 @@ typedef struct {
 
 /** @brief Indique si une bombe a ete touchee par une explosion. */
 typedef enum {
-    BOMBE_NON_TOUCHE, /**< La bombe attend son delai normal. */
+    BOMBE_NON_TOUCHE, /**< La bombe attend son delai prévue. */
     BOMBE_TOUCHE      /**< La bombe doit exploser immediatement. */
 } BombeTouche;
 
-/** @brief Formes de bombes disponibles dans le jeu. */
+/** @brief Bombes disponible dans le jeu. */
 typedef enum {
-    BOMBE_TYPE_NORMALE, /**< Explosion dans les quatre directions, arretee par les murs. */
-    BOMBE_TYPE_PUISSANTE, /**< Explosion speciale qui traverse les murs destructibles. */
-    BOMBE_TYPE_CARREE /**< Explosion couvrant une zone carree. */
+    BOMBE_TYPE_NORMALE,   /**< Explosion dans les quatre directions, arretee par les murs. */
+    BOMBE_TYPE_PUISSANTE, /**< Explosion speciale qui traverse les murs destructibles et renforcee. */
+    BOMBE_TYPE_CARREE     /**< Explosion couvrant une zone carree. */
 } BombeType;
 
 /** @brief Etat complet d'une bombe posee sur la grille. */
 typedef struct {
-    short joueur_id; /**< Identifiant du joueur proprietaire de la bombe. */
-    time_t heure_placement; /**< Heure de pose utilisee pour calculer le delai. */
-    BombeEtat etat; /**< Indique si la bombe est active. */
-    BombeType type; /**< Type d'explosion declenchee. */
+    short joueur_id;         /**< Identifiant du joueur proprietaire de la bombe. Pour lui rendre. */
+    time_t heure_placement;  /**< Heure de pose utilisee pour calculer le delai. */
+    BombeEtat etat;          /**< Indique si la bombe est active. */
+    BombeType type;          /**< Type d'explosion declenchee. */
     Explosion niv_explosion; /**< Portee memorisee a la pose de la bombe. */
-    BombeTouche touche; /**< Indique si une reaction en chaine est requise. */
+    BombeTouche touche;      /**< Indique si une reaction en chaine est requise. */
 } Bombe;
 
 

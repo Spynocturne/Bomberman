@@ -29,7 +29,7 @@ typedef enum {
 } TerrainType;
 
 
-/** @brief Bonus susceptibles d'etre presents sur une cellule. */
+/** @brief Bonus possible pour chaque case */
 typedef enum {
     BONUS_NONE,                 /**< Aucun bonus. */
     BONUS_MORE_BOMBS,           /**< Augmente le nombre de bombes posables. */
@@ -44,10 +44,10 @@ typedef struct {
     TerrainType terrain;        /**< Type de terrain. */
     BonusType bonus;            /**< Bonus present, ou BONUS_NONE. */
 
-    int joueur_id;              /**< Identifiant du joueur, ou -1 si la case est inoccupee. */
-    Bombe bombe;                /**< Etat de la bombe associee a la case. */
+    int joueur_id;              /**< Identifiant du joueur, ou -1 si la case est personne. */
+    Bombe bombe;                /**< Bombe associee a la case. */
     
-    int explosion_timer;        /**< Duree restante d'affichage de l'explosion. */
+    int explosion_timer;        /**< Temp restant de l'affichage de l'explosion. */
 } Cell;
 
 /** @brief Grille rectangulaire contenant les cases du niveau. */
@@ -64,24 +64,27 @@ typedef struct {
 /** @brief Remet a l'etat vide toutes les cases de la capacite maximale.
  *  @param[out] grid Grille a reinitialiser.
  */
-void clear_grid(Grid *grid);                               /*  - Remplit de CELL_EMPTY */
+void clear_grid(Grid *grid);                               /*  - Remplit de TERRAIN_EMPTY */
+
 /** @brief Initialise une grille de jeu et construit son terrain de depart.
  *  @param[out] grid Grille a initialiser.
  *  @param has_borders Active ou non les murs de bordure.
  */
 void init_grid(Grid *grid, int has_borders);                      /*  - Initialise tableau */
 /** @brief Retourne la case situee a la position indiquee.
- *  @param grid Grille consultee.
+ *  @param grid Grille a initialise.
  *  @param p Coordonnees de la case.
  *  @return Copie de la cellule a cette position.
  */
 Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
+
 /** @brief Modifie le terrain d'une case.
  *  @param grid Grille a modifier.
  *  @param p Coordonnees de la case.
  *  @param type Nouveau type de terrain.
  */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */
+
 /** @brief Modifie le bonus d'une case.
  *  @param grid Grille a modifier.
  *  @param p Coordonnees de la case.

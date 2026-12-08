@@ -2,7 +2,7 @@
 #define NIVEAU_H
 /**
  * @file niveau.h
- * @brief Generation et comptage des blocs d'un niveau.
+ * @brief Generation des blocs d'un niveau.
  */
 
 #include "grille.h"
@@ -11,7 +11,8 @@
  *  @param grid Grille dont les cases sont modifiees.
  */
 void generer_niveau_aleatoire(Grid*grid);
-/** @brief Compte les blocs destructibles, renforces et explosifs.
+
+/** @brief Genere le niveau avec un patern aleatoire
  *  @param grid Grille a parcourir.
  *  @return Nombre de blocs comptabilises.
  */

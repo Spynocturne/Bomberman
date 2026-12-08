@@ -8,9 +8,9 @@
 
 /** @brief Action selectionnee dans le menu de pause. */
 typedef enum {
-    PAUSE_REPRENDRE, /**< Reprendre la partie en cours. */
-    PAUSE_SAUVEGARDER, /**< Ouvrir le choix d'emplacement de sauvegarde. */
-    PAUSE_CHARGER, /**< Charger une autre partie. */
+    PAUSE_REPRENDRE,     /**< Reprendre la partie en cours. */
+    PAUSE_SAUVEGARDER,   /**< Ouvrir le choix d'emplacement de sauvegarde. */
+    PAUSE_CHARGER,       /**< Charger une autre partie. */
     PAUSE_MENU_PRINCIPAL /**< Quitter la partie vers le menu principal. */
 } choix_pause;
 

@@ -7,10 +7,10 @@
 
 /**
  * @file gestion_bombe.c
- * @brief Pose des bombes et calcul des explosions normales.
+ * @brief Pose des bombes et calcul des explosions.
  */
 
-/** @brief Duree d'affichage d'une explosion, exprimee en images. */
+/** @brief Duree d'affichage d'une explosion, exprimee en images/Frames. */
 #define EXPLOSION_DURATION_FRAMES 12
 
 /** @brief Verifie les conditions de pose d'une bombe sur la case cible.

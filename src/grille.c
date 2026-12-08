@@ -7,7 +7,7 @@
  * @brief Implementation des initialisations et acces aux cellules.
  */
 
-/** @brief Remet a l'etat vide logique les cases de la capacite maximale.
+/** @brief Remet a l'etat vide les case du jeu.
  *  @param grid Grille dont les cellules sont reinitialisees.
  */
 void clear_grid(Grid *grid){
@@ -93,7 +93,6 @@ void init_grid(Grid *grid, int has_borders){
 /** @brief Lit la cellule situee aux coordonnees indiquees.
  *  @param grid Grille consultee.
  *  @param p Coordonnees de la cellule.
- *  @return Copie de la cellule.
  */
 Cell get_cell(Grid grid, Position p){
     return grid.cells[p.y][p.x];
