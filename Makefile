@@ -6,7 +6,7 @@ MLV_LIBS = `pkg-config --libs-only-other --libs-only-L --libs-only-l MLV`
 
 COMPIL = $(CC) -c $(CFLAGS) $(INCLUDES) $(MLV_CFLAGS)
 
-OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/gestion_bombe_special.o build/gestion_pause.o build/gestion_score.o build/grille.o build/joueur.o build/main.o build/menu.o build/menu_pause.o build/menu_charger_partie.o build/menu_sauvegarder_partie.o build/sauvegarde.o build/temp.o build/niveau.o build/score.o build/affiche_score.o build/partie.o
+OBJ = build/affichage_grille.o build/ajout_bonus.o build/btn_chg_partie.o build/btn_meilleur_score.o build/btn_nv_partie.o build/btn_quitter.o build/controle.o build/gestion_bombe.o build/gestion_bombe_special.o build/gestion_pause.o build/gestion_score.o build/grille.o build/joueur.o build/main.o build/menu.o build/menu_pause.o build/menu_charger_partie.o build/menu_sauvegarder_partie.o build/sauvegarde.o build/temp.o build/niveau.o build/score.o build/affiche_score.o build/partie.o build/fin_partie.o
 
 Bomberman: $(OBJ)
 	$(CC) -o Bomberman $(OBJ) $(MLV_LIBS)
@@ -82,6 +82,9 @@ build/affiche_score.o:
 
 build/partie.o: src/partie.c
 	$(COMPIL) src/partie.c -o build/partie.o
+
+build/fin_partie.o: src/fin_partie.c
+	$(COMPIL) src/fin_partie.c -o build/fin_partie.o
 
 clean:
 	rm -rf build/*.o *~ Bomberman
