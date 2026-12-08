@@ -4,7 +4,7 @@
 #include "joueur.h"
 #include "affichage_grille.h"
 
-void jouer_partie(
+int jouer_partie(
     Grid *grille,
     Joueur *joueur,
     Assets_Grille *assets,

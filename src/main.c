@@ -15,6 +15,8 @@
 #include "../include/score.h"
 #include "../include/menu_sauvegarder_partie.h"
 #include "../include/partie.h"
+#include "../include/niveau.h"
+#include "../include/fin_partie.h"
 
 
 /* Programme principal */
@@ -22,6 +24,10 @@ int main()
 {
     Grid grille;
     Joueur joueur;
+    
+    int niveau;
+    int res;
+    int score_conserve;
 
     Assets_Grille assets = {
         NULL, NULL, NULL, NULL, NULL, NULL, NULL,
@@ -57,18 +63,32 @@ int main()
         /* NOUVELLE PARTIE */
         if (choix == MENU_NOUVELLE_PARTIE) {
 
-            init_grid(&grille, 1);
-
+            niveau = 1;
+            init_grid(&grille, niveau);
             init_joueur(&joueur);
-
             emplacement = 1;
+            res =0;
 
-            jouer_partie(
-                &grille,
-                &joueur,
-                &assets,
-                &emplacement
-            );
+            /*boucle des niveaux*/
+            while (res != 2 && res != 3){
+                res = jouer_partie( &grille, &joueur,&assets, &emplacement);
+                
+                if(res == 1){ /*quand on a gagner*/
+                    if(afficher_victoire(niveau)==1){
+                        niveau++;
+                        score_conserve = joueur.score;
+                        init_grid(&grille, niveau);
+                        init_joueur(&joueur);
+                        joueur.score = score_conserve;
+                    }
+                    else{
+                        res =3;
+                    }
+                }
+                else if (res ==2){
+                    afficher_defaite(joueur.score);
+                }
+            }
         }
 
         /* MEILLEURS SCORES */
