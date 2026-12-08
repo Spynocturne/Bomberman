@@ -1,5 +1,9 @@
+
 #include <MLV/MLV_all.h>
 #include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
+
 #include "../include/grille.h"
 #include "../include/joueur.h"
 #include "../include/affichage_grille.h"
@@ -16,7 +20,6 @@
 
 #define DELAI_DEPLACEMENT_FRAMES 10
 
-
 /* Gerer une partie */
 void jouer_partie(
     Grid *grille,
@@ -26,24 +29,29 @@ void jouer_partie(
 {
     int quitter = 0;
     int delai_deplacement = 0;
+    int temps_jeu = 0;
 
     ToucheClavier touche_p1;
 
-    Temps debut;
-    Temps fin;
+    time_t debut_jeu;
+    time_t temps_actuel;
+
+    struct timespec debut;
+    struct timespec fin;
 
     long temps_ecoule;
-    int temps_jeu = 0;
 
     /* Chargement des images */
     charger_assets_grille(assets);
+
+    /* Initialisation du timer */
+    debut_jeu = time(NULL);
 
     /* Boucle de jeu - image par image */
     while (!quitter) {
 
         /* Recuperation du temps au debut de l'image */
         clock_gettime(CLOCK_REALTIME, &debut);
-
 
         /* AFFICHAGE DE L'IMAGE */
 
@@ -53,17 +61,21 @@ void jouer_partie(
 
         afficher_joueur(*joueur, *assets);
 
+        /* Affichage du score */
         afficher_score_joueur(joueur->score);
 
-        afficher_timer(temps_jeu);
-        
-        MLV_actualise_window();
+        /* Calcul du temps */
+        temps_actuel = time(NULL);
+        temps_jeu = (int)difftime(temps_actuel, debut_jeu);
 
+        /* Affichage du timer */
+        afficher_timer(temps_jeu);
+
+        MLV_actualise_window();
 
         /* RECUPERATION DES EVENEMENTS */
 
         touche_p1 = get_event();
-
 
         /* RESOLUTION DES EVENEMENTS */
 
@@ -84,7 +96,6 @@ void jouer_partie(
 
                 /* REPRENDRE */
                 if (action_pause == PAUSE_REPRENDRE) {
-
                     menu_pause_actif = 0;
                 }
 
@@ -102,7 +113,6 @@ void jouer_partie(
                                 nouvel_emplacement)) {
 
                             *emplacement = nouvel_emplacement;
-
                             message = "Partie sauvegardee.";
 
                         } else {
@@ -125,10 +135,7 @@ void jouer_partie(
                     if (nouvel_emplacement != 0) {
 
                         *emplacement = nouvel_emplacement;
-
                         message = "Partie chargee.";
-
-                        debut_pause = time(NULL);
 
                         delai_deplacement = 0;
 
@@ -142,7 +149,6 @@ void jouer_partie(
                 else if (action_pause == PAUSE_MENU_PRINCIPAL) {
 
                     menu_pause_actif = 0;
-
                     quitter = 1;
                 }
             }
@@ -156,7 +162,6 @@ void jouer_partie(
                 );
             }
         }
-
 
         /* MISE A JOUR DU JEU */
 
@@ -181,7 +186,6 @@ void jouer_partie(
                     break;
             }
 
-
             /* Deplacement du joueur */
 
             if (delai_deplacement > 0) {
@@ -192,61 +196,51 @@ void jouer_partie(
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_z)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_s)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_q)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_d)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
-
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
             }
-
         }
-
 
         /* RESOLUTION DES COLLISIONS ET GESTION DES BOMBES */
 
@@ -256,16 +250,13 @@ void jouer_partie(
 
             /* Verification de la mort du joueur */
             if (joueur->etat == JOUEUR_MORT) {
-
                 quitter = 1;
             }
         }
 
-
         /* RECUPERATION DU TEMPS A LA FIN DE L'IMAGE */
 
         clock_gettime(CLOCK_REALTIME, &fin);
-
 
         /* CALCUL DU TEMPS PASSE EN MILLISECONDES */
 
@@ -273,25 +264,18 @@ void jouer_partie(
             (fin.tv_sec - debut.tv_sec) * 1000
             + (fin.tv_nsec - debut.tv_nsec) / 1000000;
 
-
         /* ATTENTE SI L'IMAGE A ETE TROP RAPIDE */
 
         if (temps_ecoule < 16) {
-
             MLV_wait_milliseconds((int)(16 - temps_ecoule));
         }
     }
 
-
     /* Liberation des images */
-
     liberer_assets_grille(assets);
 
-
     /* Enregistrement du score si le joueur est mort */
-
     if (joueur->etat == JOUEUR_MORT) {
-
         enregistrer_score(joueur);
     }
 }
