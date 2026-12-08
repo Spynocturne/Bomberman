@@ -17,13 +17,13 @@
 #include "../include/controls.h"
 #include "../include/gestion_bombe.h"
 #include "../include/sauvegarde.h"
-#include "../include/fin_partie.h"
-#include "../include/niveau.h"
 
 #define DELAI_DEPLACEMENT_FRAMES 10
+#define TEMPS_LIMITE 180
+
 
 /* Gerer une partie */
-int jouer_partie(
+void jouer_partie(
     Grid *grille,
     Joueur *joueur,
     Assets_Grille *assets,
@@ -31,11 +31,8 @@ int jouer_partie(
 {
     int quitter = 0;
     int delai_deplacement = 0;
-<<<<<<< HEAD
     int temps_jeu = 0;
-=======
-    int res = 0;
->>>>>>> 8c8c68f3aea9fe33a12e5e87454c9bfcdee6bd49
+    int temps_termine = 0;
 
     ToucheClavier touche_p1;
 
@@ -59,6 +56,7 @@ int jouer_partie(
         /* Recuperation du temps au debut de l'image */
         clock_gettime(CLOCK_REALTIME, &debut);
 
+
         /* AFFICHAGE DE L'IMAGE */
 
         MLV_clear_window(MLV_COLOR_BLACK);
@@ -72,20 +70,36 @@ int jouer_partie(
 
         /* Calcul du temps */
         temps_actuel = time(NULL);
-        temps_jeu = (int)difftime(temps_actuel, debut_jeu);
+
+        temps_jeu = (int)difftime(
+            temps_actuel,
+            debut_jeu
+        );
 
         /* Affichage du timer */
         afficher_timer(temps_jeu);
 
         MLV_actualise_window();
 
+
+        /* Verification de la limite de temps */
+        if (temps_jeu >= TEMPS_LIMITE) {
+
+            quitter = 1;
+            temps_termine = 1;
+        }
+
+
         /* RECUPERATION DES EVENEMENTS */
 
-        touche_p1 = get_event();
+        if (!quitter) {
+            touche_p1 = get_event();
+        }
+
 
         /* RESOLUTION DES EVENEMENTS */
 
-        if (touche_p1 == ESCAPE) {
+        if (!quitter && touche_p1 == ESCAPE) {
 
             choix_pause action_pause;
             char *message = NULL;
@@ -102,6 +116,7 @@ int jouer_partie(
 
                 /* REPRENDRE */
                 if (action_pause == PAUSE_REPRENDRE) {
+
                     menu_pause_actif = 0;
                 }
 
@@ -119,6 +134,7 @@ int jouer_partie(
                                 nouvel_emplacement)) {
 
                             *emplacement = nouvel_emplacement;
+
                             message = "Partie sauvegardee.";
 
                         } else {
@@ -141,6 +157,7 @@ int jouer_partie(
                     if (nouvel_emplacement != 0) {
 
                         *emplacement = nouvel_emplacement;
+
                         message = "Partie chargee.";
 
                         delai_deplacement = 0;
@@ -155,6 +172,7 @@ int jouer_partie(
                 else if (action_pause == PAUSE_MENU_PRINCIPAL) {
 
                     menu_pause_actif = 0;
+
                     quitter = 1;
                 }
             }
@@ -166,12 +184,16 @@ int jouer_partie(
                     grille,
                     time(NULL) - debut_pause
                 );
+
+                /* Le timer ne compte pas la pause */
+                debut_jeu += time(NULL) - debut_pause;
             }
         }
 
+
         /* MISE A JOUR DU JEU */
 
-        else {
+        else if (!quitter) {
 
             /* Gestion des bombes */
             switch (touche_p1) {
@@ -192,6 +214,7 @@ int jouer_partie(
                     break;
             }
 
+
             /* Deplacement du joueur */
 
             if (delai_deplacement > 0) {
@@ -202,51 +225,60 @@ int jouer_partie(
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_z)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, -1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_s)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 0, 1);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_q)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, -1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_d)
                        == MLV_PRESSED) {
 
                 avancer_joueur(grille, joueur, 1, 0);
+
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
             }
         }
+
 
         /* RESOLUTION DES COLLISIONS ET GESTION DES BOMBES */
 
@@ -256,21 +288,16 @@ int jouer_partie(
 
             /* Verification de la mort du joueur */
             if (joueur->etat == JOUEUR_MORT) {
-<<<<<<< HEAD
-=======
-                res = 2;
-                quitter = 1;
-            }
-            else if(compte_bloc(grille) == 0){
-                res =1;
->>>>>>> 8c8c68f3aea9fe33a12e5e87454c9bfcdee6bd49
+
                 quitter = 1;
             }
         }
 
+
         /* RECUPERATION DU TEMPS A LA FIN DE L'IMAGE */
 
         clock_gettime(CLOCK_REALTIME, &fin);
+
 
         /* CALCUL DU TEMPS PASSE EN MILLISECONDES */
 
@@ -278,24 +305,26 @@ int jouer_partie(
             (fin.tv_sec - debut.tv_sec) * 1000
             + (fin.tv_nsec - debut.tv_nsec) / 1000000;
 
+
         /* ATTENTE SI L'IMAGE A ETE TROP RAPIDE */
 
         if (temps_ecoule < 16) {
+
             MLV_wait_milliseconds((int)(16 - temps_ecoule));
         }
     }
 
+
     /* Liberation des images */
+
     liberer_assets_grille(assets);
 
-    /* Enregistrement du score si le joueur est mort */
-<<<<<<< HEAD
-    if (joueur->etat == JOUEUR_MORT) {
-=======
 
-    if (res == 2){
->>>>>>> 8c8c68f3aea9fe33a12e5e87454c9bfcdee6bd49
+    /* Enregistrement du score si le joueur est mort
+       ou si le temps est termine */
+
+    if (joueur->etat == JOUEUR_MORT || temps_termine == 1) {
+
         enregistrer_score(joueur);
     }
-    return res;
 }

@@ -94,7 +94,7 @@ void afficher_timer(int temps)
     MLV_draw_text(590, 15, "TEMPS :",
               MLV_COLOR_ORANGE_RED);
 
-    if (temps == 0) {
+    if (temps >= 0) {
         MLV_draw_text(680, 15, texte, MLV_COLOR_WHITE);
     } else {
         MLV_draw_text(680, 15, texte, MLV_COLOR_ORANGE_RED);

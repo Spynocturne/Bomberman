@@ -18,16 +18,10 @@
 #include "../include/niveau.h"
 #include "../include/fin_partie.h"
 
-
-/* Programme principal */
-int main()
+int main(void)
 {
     Grid grille;
     Joueur joueur;
-    
-    int niveau;
-    int res;
-    int score_conserve;
 
     Assets_Grille assets = {
         NULL, NULL, NULL, NULL, NULL, NULL, NULL,
@@ -44,7 +38,6 @@ int main()
 
     Score tab[NB_SCORE] = {0};
 
-    /* Initialisation du hasard */
     srand((unsigned int)time(NULL));
 
     /* Creation de la fenetre */
@@ -63,32 +56,18 @@ int main()
         /* NOUVELLE PARTIE */
         if (choix == MENU_NOUVELLE_PARTIE) {
 
-            niveau = 1;
-            init_grid(&grille, niveau);
-            init_joueur(&joueur);
-            emplacement = 1;
-            res =0;
+            init_grid(&grille, 1);
 
-            /*boucle des niveaux*/
-            while (res != 2 && res != 3){
-                res = jouer_partie( &grille, &joueur,&assets, &emplacement);
-                
-                if(res == 1){ /*quand on a gagner*/
-                    if(afficher_victoire(niveau)==1){
-                        niveau++;
-                        score_conserve = joueur.score;
-                        init_grid(&grille, niveau);
-                        init_joueur(&joueur);
-                        joueur.score = score_conserve;
-                    }
-                    else{
-                        res =3;
-                    }
-                }
-                else if (res ==2){
-                    afficher_defaite(joueur.score);
-                }
-            }
+            init_joueur(&joueur);
+
+            emplacement = 1;
+
+            jouer_partie(
+                &grille,
+                &joueur,
+                &assets,
+                &emplacement
+            );
         }
 
         /* MEILLEURS SCORES */
@@ -107,7 +86,7 @@ int main()
             MLV_wait_mouse(&x, &y);
         }
 
-        /* CHARGER PARTIE */
+        /* CHARGER UNE PARTIE */
         else if (choix == MENU_CHARGER_PARTIE) {
 
             nouvel_emplacement =
@@ -136,5 +115,5 @@ int main()
     /* Fermeture de la fenetre */
     MLV_free_window();
 
-    exit(EXIT_SUCCESS);
+    return EXIT_SUCCESS;
 }
