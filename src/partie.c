@@ -13,12 +13,14 @@
 #include "../include/controls.h"
 #include "../include/gestion_bombe.h"
 #include "../include/sauvegarde.h"
+#include "../include/fin_partie.h"
+#include "../include/niveau.h"
 
 #define DELAI_DEPLACEMENT_FRAMES 10
 
 
 /* Gerer une partie */
-void jouer_partie(
+int jouer_partie(
     Grid *grille,
     Joueur *joueur,
     Assets_Grille *assets,
@@ -26,6 +28,7 @@ void jouer_partie(
 {
     int quitter = 0;
     int delai_deplacement = 0;
+    int res = 0;
 
     ToucheClavier touche_p1;
 
@@ -253,7 +256,11 @@ void jouer_partie(
 
             /* Verification de la mort du joueur */
             if (joueur->etat == JOUEUR_MORT) {
-
+                res = 2;
+                quitter = 1;
+            }
+            else if(compte_bloc(grille) == 0){
+                res =1;
                 quitter = 1;
             }
         }
@@ -287,8 +294,8 @@ void jouer_partie(
 
     /* Enregistrement du score si le joueur est mort */
 
-    if (joueur->etat == JOUEUR_MORT) {
-
+    if (res == 2){
         enregistrer_score(joueur);
     }
+    return res;
 }
