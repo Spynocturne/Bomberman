@@ -1,6 +1,16 @@
 #include "../include/ajout_bonus.h"
 #include <stdlib.h>
 
+/**
+ * @file ajout_bonus.c
+ * @brief Apparition aleatoire et collecte des bonus.
+ */
+
+/** @brief Retourne le bonus d'une position valide ou BONUS_NONE hors grille.
+ *  @param grid Grille consultee.
+ *  @param p Position examinee.
+ *  @return Bonus de la case.
+ */
 BonusType bonus_present(const Grid *grid, Position p)
 {
     BonusType bonus = BONUS_NONE;
@@ -12,6 +22,10 @@ BonusType bonus_present(const Grid *grid, Position p)
     return bonus;
 }
 
+/** @brief Fait apparaitre un bonus aleatoire si les conditions sont reunies.
+ *  @param grid Grille modifiee si un bonus apparait.
+ *  @param p Position candidate.
+ */
 void faire_apparaitre_bonus(Grid *grid, Position p)
 {
     if (p.x >= 0 && p.x < grid->width &&
@@ -24,6 +38,10 @@ void faire_apparaitre_bonus(Grid *grid, Position p)
     }
 }
 
+/** @brief Applique l'effet du bonus sous le joueur puis le retire.
+ *  @param grid Grille dont le bonus est consomme.
+ *  @param j Joueur dont les capacites sont augmentees.
+ */
 void ajout_bonus(Grid *grid, Joueur *j)
 {
     BonusType bonus = bonus_present(grid, j->p);

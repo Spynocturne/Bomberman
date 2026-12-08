@@ -5,6 +5,15 @@
 #include "../include/btn_m_score.h"
 #include "../include/btn_quitter.h"
 
+/**
+ * @file menu.c
+ * @brief Affichage du menu principal et interpretation de ses clics.
+ */
+
+/**
+ * @brief Affiche les choix du menu principal et attend un clic de souris.
+ * @return Choix correspondant au bouton selectionne, ou MENU_RIEN.
+ */
 choix_menu afficher_menu(){
 
     /* Recuperer les coordonnees du clic de la souris */

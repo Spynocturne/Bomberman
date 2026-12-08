@@ -3,6 +3,14 @@
 #include "../include/position.h"
 #include "../include/ajout_bonus.h"
 
+/**
+ * @file joueur.c
+ * @brief Initialisation du joueur et validation de ses deplacements.
+ */
+
+/** @brief Initialise les caracteristiques et la position de depart du joueur.
+ *  @param j Structure du joueur a remplir.
+ */
 void init_joueur(Joueur*j){
     j->id = 0;
     j->p.x = 1; /*on initi la position a x = 0 et y = 0*/
@@ -17,6 +25,11 @@ void init_joueur(Joueur*j){
 }
 
 
+/** @brief Verifie que la case cible est dans la grille, libre et sans bombe.
+ *  @param grid Grille de jeu consultee.
+ *  @param p Position cible.
+ *  @return 1 si la case est accessible, 0 sinon.
+ */
 int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depasse les limites du terrain */
     int valide = 0;
 
@@ -51,6 +64,13 @@ int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depas
     return valide;
 }
 
+/** @brief Applique un deplacement relatif et collecte le bonus de destination.
+ *  @param grid Grille de jeu.
+ *  @param j Joueur a deplacer.
+ *  @param x Decalage horizontal.
+ *  @param y Decalage vertical.
+ *  @return 1 si la position a change, 0 si le deplacement est bloque.
+ */
 int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
     Position p;
     int deplacement_possible = 0; /* Par defaut le deplacement est impossible */

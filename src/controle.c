@@ -1,6 +1,15 @@
 #include "../include/controls.h"
 #include <MLV/MLV_all.h>
 
+/**
+ * @file controle.c
+ * @brief Lecture des evenements et conversion en commandes de jeu.
+ */
+
+/** @brief Lit un evenement MLV et renvoie la touche associee.
+ *  @param state Recoit l'etat de la touche.
+ *  @return Touche clavier rapportee par MLV.
+ */
 MLV_Keyboard_button get_key_pressed(MLV_Button_state *state) {
     MLV_Keyboard_button touche;
     MLV_get_event (
@@ -18,6 +27,10 @@ MLV_Keyboard_button get_key_pressed(MLV_Button_state *state) {
     return touche;
 }
 
+/** @brief Convertit les touches de commande du joueur principal.
+ *  @param key Touche clavier MLV.
+ *  @return Action correspondante, ou NONE.
+ */
 ToucheClavier convert_key_to_enum(MLV_Keyboard_button key) {
     ToucheClavier touche = NONE;
 
@@ -52,6 +65,10 @@ ToucheClavier convert_key_to_enum(MLV_Keyboard_button key) {
     return touche;
 }
 
+/** @brief Convertit les touches ZQSD en commandes du second joueur.
+ *  @param key Touche clavier MLV.
+ *  @return Action correspondante, ou NONE.
+ */
 ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key) {
     ToucheClavier touche = NONE;
 
@@ -74,6 +91,11 @@ ToucheClavier convert_key_to_enum_p2(MLV_Keyboard_button key) {
     return touche;
 }
 
+/** @brief Lit un evenement clavier et le traduit pour les deux joueurs.
+ *  @param p1_key Action du joueur principal.
+ *  @param p2_key Action du second joueur.
+ *  @param state Etat du bouton clavier.
+ */
 void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key, MLV_Button_state *state) {
     MLV_Keyboard_button key;
     MLV_Event event;
@@ -101,6 +123,9 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key, MLV_Butt
     }
 }
 
+/** @brief Recupere une commande clavier du joueur principal ou un clic gauche.
+ *  @return Action reconnue, ou NONE si l'evenement n'est pas gere.
+ */
 ToucheClavier get_event() {
     MLV_Keyboard_button key;
     MLV_Mouse_button    mouse_button;
@@ -130,6 +155,7 @@ ToucheClavier get_event() {
 }
 
 
+/** @brief Retire tous les evenements actuellement en attente dans MLV. */
 void clear_event() {
     MLV_Keyboard_button key;
 

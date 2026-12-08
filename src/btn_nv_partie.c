@@ -2,6 +2,12 @@
 #include <MLV/MLV_all.h>
 #include "../include/btn_nv_partie.h"
 
+/**
+ * @file btn_nv_partie.c
+ * @brief Dessin du bouton de nouvelle partie.
+ */
+
+/** @brief Dessine et centre le bouton « nouvelle partie ». */
 void afficher_bouton_nv_partie(){
 
     /* 760 c'est la dimension de la fenetre et on divise par deux pour avoir le centre en x et y */

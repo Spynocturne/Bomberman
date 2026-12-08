@@ -3,7 +3,17 @@
 #include "../include/menu_charger_partie.h"
 #include "../include/sauvegarde.h"
 
-/* Afficher le menu pour charger une partie */
+/**
+ * @file menu_charger_partie.c
+ * @brief Selection et chargement d'un emplacement de sauvegarde.
+ */
+
+/**
+ * @brief Affiche les emplacements et charge celui selectionne.
+ * @param grille Grille recevant la sauvegarde chargee.
+ * @param joueur Joueur recevant les donnees restaurees.
+ * @return Emplacement charge, ou 0 si l'action est annulee ou echoue.
+ */
 int afficher_menu_charger_partie(Grid *grille, Joueur *joueur)
 {
     /* Coordonnees de la souris */

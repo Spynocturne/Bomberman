@@ -1,45 +1,53 @@
 #ifndef BOMBE_H
 #define BOMBE_H
 
+/**
+ * @file bombe.h
+ * @brief Constantes et types representant les bombes et leurs explosions.
+ */
+
 #include <time.h>
 
-#define BOMB_FUSE_SECONDS 3  /* Temp entre placement et explosion */
-#define MAX_BOMBS 10         /* Nombre max de bombes */
-#define MIN_BOMBS 1          /* Nombre min de bombes */
-#define MAX_EXPLOSION 10     /* Porte max explosion */
-#define MIN_EXPLOSION 1      /* Porte min explosion */
+#define BOMB_FUSE_SECONDS 3  /**< Delai avant explosion, en secondes. */
+#define MAX_BOMBS 10         /**< Nombre maximal de bombes ou bonus de bombe. */
+#define MIN_BOMBS 1          /**< Nombre initial minimal de bombes posables. */
+#define MAX_EXPLOSION 10     /**< Portee maximale d'une explosion, en cases. */
+#define MIN_EXPLOSION 1      /**< Portee minimale d'une explosion, en cases. */
 
-/* Les différents états d'une bombe */
+/** @brief Presence ou absence d'une bombe active. */
 typedef enum {
-    BOMBE_INACTIVE, /* aucune bombe. */
-    BOMBE_ACTIVE    /* bombe en attente*/
+    BOMBE_INACTIVE, /**< Aucune bombe active sur la case. */
+    BOMBE_ACTIVE    /**< Bombe en attente de son explosion. */
 } BombeEtat;
 
 
- /* Portée des explosions du joueur */
+/** @brief Portee d'explosion associee a un joueur ou a une bombe. */
 typedef struct {
-    short taille_explosion;   
+    short taille_explosion; /**< Portee en cases. */
 } Explosion;
 
 
+/** @brief Indique si une bombe a ete touchee par une explosion. */
 typedef enum {
-    BOMBE_NON_TOUCHE, /* ne doit pas exploser de suite */
-    BOMBE_TOUCHE      /* doit exploser de suite*/
+    BOMBE_NON_TOUCHE, /**< La bombe attend son delai normal. */
+    BOMBE_TOUCHE      /**< La bombe doit exploser immediatement. */
 } BombeTouche;
 
+/** @brief Formes de bombes disponibles dans le jeu. */
 typedef enum {
-    BOMBE_TYPE_NORMALE,
-    BOMBE_TYPE_PUISSANTE,
-    BOMBE_TYPE_CARREE
+    BOMBE_TYPE_NORMALE, /**< Explosion dans les quatre directions, arretee par les murs. */
+    BOMBE_TYPE_PUISSANTE, /**< Explosion speciale qui traverse les murs destructibles. */
+    BOMBE_TYPE_CARREE /**< Explosion couvrant une zone carree. */
 } BombeType;
 
+/** @brief Etat complet d'une bombe posee sur la grille. */
 typedef struct {
-    short joueur_id;          /* Identifiant du joueur ayant posé la bombe pour lui rendre une bombe */
-    time_t heure_placement;   /*Moment ou placer */
-    BombeEtat etat;
-    BombeType type;
-    Explosion niv_explosion;  /* Portée de l'explosion de cette bombe */
-    BombeTouche touche;
+    short joueur_id; /**< Identifiant du joueur proprietaire de la bombe. */
+    time_t heure_placement; /**< Heure de pose utilisee pour calculer le delai. */
+    BombeEtat etat; /**< Indique si la bombe est active. */
+    BombeType type; /**< Type d'explosion declenchee. */
+    Explosion niv_explosion; /**< Portee memorisee a la pose de la bombe. */
+    BombeTouche touche; /**< Indique si une reaction en chaine est requise. */
 } Bombe;
 
 

@@ -3,6 +3,12 @@
 #include <MLV/MLV_all.h>
 #include "../include/temp.h"
 
+/**
+ * @file temp.c
+ * @brief Utilitaires d'affichage du temps ecoule.
+ */
+
+/** @brief Affiche periodiquement le temps CPU ecoule depuis le premier appel. */
 void display_time(void)
 {
     static clock_t start_time = 0;
@@ -52,6 +58,9 @@ Mon conseil : utilise gettimeofday() pour ton Bomberman si tu travailles sous Li
 
 */ /* a supprimer mdr */
 
+/** @brief Dessine le temps en secondes dans l'interface de jeu.
+ *  @param temps Temps affiche, en secondes.
+ */
 void afficher_timer(int temps)
 {
     char texte[20];

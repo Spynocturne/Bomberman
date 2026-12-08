@@ -2,8 +2,18 @@
 #include "../include/ajout_bonus.h"
 #include "../include/gestion_bombe.h"
 
+/**
+ * @file gestion_bombe_special.c
+ * @brief Calcul des explosions puissantes et carrees.
+ */
+
+/** @brief Duree d'affichage d'une explosion speciale, en images. */
 #define EXPLOSION_DURATION_FRAMES 12
 
+/** @brief Calcule le terrain resultant d'une explosion puissante.
+ *  @param terrain Terrain initial.
+ *  @return Terrain conserve ou transforme par l'explosion.
+ */
 TerrainType result_explosion_puissante(TerrainType terrain)
 {
     TerrainType resultat = TERRAIN_EMPTY;
@@ -16,6 +26,13 @@ TerrainType result_explosion_puissante(TerrainType terrain)
     return resultat;
 }
 
+/** @brief Propage une branche d'explosion puissante.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur credite des destructions.
+ *  @param p Centre de la branche.
+ *  @param sens Direction numerotee de 1 a 4.
+ *  @param portee Portee maximale en cases.
+ */
 static void explosion_puissante_direction(
     Grid *grid, Joueur *j, Position p, short sens, int portee)
 {
@@ -97,6 +114,12 @@ static void explosion_puissante_direction(
     }
 }
 
+/** @brief Declenche une explosion puissante sur les quatre axes.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur credite des destructions.
+ *  @param p Position de la bombe.
+ *  @param portee Portee de l'explosion en cases.
+ */
 void explosion_puissante(
     Grid *grid, Joueur *j, Position p, int portee)
 {
@@ -106,6 +129,12 @@ void explosion_puissante(
         explosion_puissante_direction(grid, j, p, sens, portee);
 }
 
+/** @brief Applique une explosion en zone carree autour de son centre.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur credite des destructions.
+ *  @param p Centre de l'explosion.
+ *  @param portee Rayon de la zone en cases.
+ */
 void explosion_carre(
     Grid *grid, Joueur *j, Position p, int portee)
 {

@@ -2,7 +2,14 @@
 #include <stdlib.h>
 #include "../include/grille.h"
 
+/**
+ * @file grille.c
+ * @brief Implementation des initialisations et acces aux cellules.
+ */
 
+/** @brief Remet a l'etat vide logique les cases de la capacite maximale.
+ *  @param grid Grille dont les cellules sont reinitialisees.
+ */
 void clear_grid(Grid *grid){
     int ligne, col;
     for (ligne = 0; ligne < MAX_GRID_HEIGHT; ligne++){
@@ -25,6 +32,10 @@ void clear_grid(Grid *grid){
     }
 }
 
+/** @brief Cree une grille de depart de 19 par 19 cases.
+ *  @param grid Grille initialisee par la fonction.
+ *  @param has_borders Indique si les cases du pourtour sont des murs.
+ */
 void init_grid(Grid *grid, int has_borders){
 
     int ligne, col;
@@ -79,10 +90,20 @@ void init_grid(Grid *grid, int has_borders){
     grid->cells[3][1].terrain = TERRAIN_EMPTY;
 }
 
+/** @brief Lit la cellule situee aux coordonnees indiquees.
+ *  @param grid Grille consultee.
+ *  @param p Coordonnees de la cellule.
+ *  @return Copie de la cellule.
+ */
 Cell get_cell(Grid grid, Position p){
     return grid.cells[p.y][p.x];
 }
 
+/** @brief Affecte un type de bonus a une cellule.
+ *  @param grid Grille modifiee.
+ *  @param p Coordonnees de la cellule.
+ *  @param type Bonus a stocker.
+ */
 void set_cell(Grid *grid, Position p, BonusType type){
     grid->cells[p.y][p.x].bonus = type;
 }

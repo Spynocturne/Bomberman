@@ -2,6 +2,16 @@
 #include <MLV/MLV_all.h>
 #include "../include/fin_partie.h"
 
+/**
+ * @file fin_partie.c
+ * @brief Affichage des ecrans de victoire et de defaite.
+ */
+
+/**
+ * @brief Affiche l'ecran de victoire et attend le clic sur le bouton suivant.
+ * @param niveau Numero du niveau termine (non utilise par le rendu actuel).
+ * @return 1 apres le clic sur le bouton de continuation.
+ */
 int afficher_victoire(int niveau)
 {
     MLV_Font *police_titre;
@@ -88,6 +98,9 @@ int afficher_victoire(int niveau)
 }
 
 
+/** @brief Affiche l'ecran de defaite et attend un clic pour continuer.
+ *  @param score Score final (non affiche par le rendu actuel).
+ */
 void afficher_defaite(int score)
 {
     MLV_Font *police_titre;

@@ -2,6 +2,12 @@
 #include <MLV/MLV_all.h>
 #include "../include/btn_m_score.h"
 
+/**
+ * @file btn_meilleur_score.c
+ * @brief Dessin du bouton d'acces au classement.
+ */
+
+/** @brief Dessine et centre le bouton « meilleurs scores ». */
 void afficher_bouton_m_score(){
 
     /* 760 c'est la dimension de la fenetre et on divise par deux pour avoir le centre en x et y */

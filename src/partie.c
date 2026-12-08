@@ -18,11 +18,28 @@
 #include "../include/gestion_bombe.h"
 #include "../include/sauvegarde.h"
 
+/**
+ * @file partie.c
+ * @brief Boucle d'execution, rendu et mise a jour d'une partie.
+ */
+
+/** @brief Nombre d'images entre deux deplacements continus. */
 #define DELAI_DEPLACEMENT_FRAMES 10
+/** @brief Duree maximale d'une partie, en secondes. */
 #define TEMPS_LIMITE 180
 
 
-/* Gerer une partie */
+/**
+ * @brief Execute une partie et gere ses evenements jusqu'a sa terminaison.
+ *
+ * La fonction charge et libere les ressources graphiques, gere le menu de
+ * pause, les deplacements, les bombes et l'enregistrement du score final.
+ *
+ * @param grille Etat de la grille, modifie pendant la partie.
+ * @param joueur Etat du joueur, modifie pendant la partie.
+ * @param assets Ressources graphiques temporaires de la partie.
+ * @param emplacement Emplacement de sauvegarde courant.
+ */
 void jouer_partie(
     Grid *grille,
     Joueur *joueur,

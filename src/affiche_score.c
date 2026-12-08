@@ -2,7 +2,17 @@
 #include <MLV/MLV_all.h>
 #include "../include/affiche_score.h"
 
-/* Afficher un nombre sans utiliser sprintf */
+/**
+ * @file affiche_score.c
+ * @brief Rendu graphique du classement des meilleurs scores.
+ */
+
+/**
+ * @brief Convertit un entier en texte et le dessine aux coordonnees indiquees.
+ * @param nombre Valeur a afficher.
+ * @param x Abscisse d'affichage.
+ * @param y Ordonnee d'affichage.
+ */
 static void afficher_nombre(int nombre, int x, int y)
 {
     char texte[20];
@@ -45,7 +55,11 @@ static void afficher_nombre(int nombre, int x, int y)
 }
 
 
-/* Afficher le classement des meilleurs scores */
+/**
+ * @brief Dessine le classement, ses colonnes et chacune de ses entrees.
+ * @param tab Tableau de scores a afficher.
+ * @param n Nombre d'entrees a dessiner.
+ */
 void afficher_score(Score tab[], int n)
 {
     int i;

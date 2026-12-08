@@ -1,6 +1,15 @@
 #include "../include/gestion_pause.h"
 
-/* Decaler les horloges des bombes actives */
+/**
+ * @file gestion_pause.c
+ * @brief Ajustement des fusees apres une pause.
+ */
+
+/**
+ * @brief Ajoute la duree de pause a l'heure de pose de chaque bombe active.
+ * @param grille Grille contenant les bombes a ajuster.
+ * @param decalage Duree de pause en secondes.
+ */
 void decaler_horloges_bombes(Grid *grille, time_t decalage)
 {
     int x;
