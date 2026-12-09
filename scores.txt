@@ -1,4 +1,6 @@
 Yas 24040
+Hugo 3800
 oups 3500
 yas 2900
+Salu 1800
 test 0
