@@ -47,7 +47,7 @@ void generer_platform_aleatoire(Grid*grid){
 }
 /*a voir comment les probabilités sont réparties bien/mal*/
 
-/** @brief Compte les murs destructibles, renforces et explosifs.
+/** @brief Compte les murs destructibles, renforces et explosifs. Objetif, savoir si l'objetif de destruction est terminé.
  *  @param grid Grille a parcourir.
  *  @return Nombre de blocs correspondants.
  */
