@@ -1,9 +1,7 @@
-
 #include <MLV/MLV_all.h>
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "../include/grille.h"
 #include "../include/joueur.h"
 #include "../include/affichage_grille.h"
@@ -17,29 +15,22 @@
 #include "../include/controls.h"
 #include "../include/gestion_bombe.h"
 #include "../include/sauvegarde.h"
+#include "../include/niveau.h"
+#include "../include/gestion_victoire.h"
+#include "../include/affiche_victoire.h"
 
 /**
  * @file partie.c
  * @brief Boucle d'execution, rendu et mise a jour d'une partie.
  */
 
-/** @brief Nombre d'images entre deux deplacements continus. */
+/* Nombre d'images entre deux deplacements. */
 #define DELAI_DEPLACEMENT_FRAMES 10
-/** @brief Duree maximale d'une partie, en secondes. */
+
+/* Duree maximale d'une partie en secondes. */
 #define TEMPS_LIMITE 180
 
 
-/**
- * @brief Execute une partie et gere ses evenements jusqu'a sa terminaison.
- *
- * La fonction charge et libere les ressources graphiques, gere le menu de
- * pause, les deplacements, les bombes et l'enregistrement du score final.
- *
- * @param grille Etat de la grille, modifie pendant la partie.
- * @param joueur Etat du joueur, modifie pendant la partie.
- * @param assets Ressources graphiques temporaires de la partie.
- * @param emplacement Emplacement de sauvegarde courant.
- */
 void jouer_partie(
     Grid *grille,
     Joueur *joueur,
@@ -50,6 +41,8 @@ void jouer_partie(
     int delai_deplacement = 0;
     int temps_jeu = 0;
     int temps_termine = 0;
+
+    int niveau = 1;
 
     ToucheClavier touche_p1;
 
@@ -67,7 +60,7 @@ void jouer_partie(
     /* Initialisation du timer */
     debut_jeu = time(NULL);
 
-    /* Boucle de jeu - image par image */
+    /* Boucle de jeu */
     while (!quitter) {
 
         /* Recuperation du temps au debut de l'image */
@@ -297,7 +290,7 @@ void jouer_partie(
         }
 
 
-        /* RESOLUTION DES COLLISIONS ET GESTION DES BOMBES */
+        /* GESTION DES BOMBES ET DE LA VICTOIRE */
 
         if (!quitter) {
 
@@ -307,6 +300,39 @@ void jouer_partie(
             if (joueur->etat == JOUEUR_MORT) {
 
                 quitter = 1;
+            }
+
+            /* Verification de la victoire */
+            else if (verifie_tous_murs_detruit(grille)) {
+
+                /* Affichage de l'ecran de victoire */
+                afficher_victoire(niveau);
+
+                /* Passage au niveau suivant */
+                niveau++;
+
+                /* Remise a zero du timer */
+                debut_jeu = time(NULL);
+                temps_jeu = 0;
+
+                /* Reinitialisation de la grille */
+                init_grid(grille, 1);
+
+                /* Nouvelle generation aleatoire */
+                generer_niveau_aleatoire(grille);
+
+                /* Repositionnement du joueur */
+                joueur->p.x = 1;
+                joueur->p.y = 1;
+
+                /* Remise a zero des bombes actives */
+                joueur->nb_bombe_active = 0;
+
+                /* Le joueur reste vivant */
+                joueur->etat = JOUEUR_VIVANT;
+
+                /* Reinitialisation du deplacement */
+                delai_deplacement = 0;
             }
         }
 
@@ -332,13 +358,12 @@ void jouer_partie(
     }
 
 
-    /* Liberation des images */
+    /* LIBERATION DES IMAGES */
 
     liberer_assets_grille(assets);
 
 
-    /* Enregistrement du score si le joueur est mort
-       ou si le temps est termine */
+    /* ENREGISTREMENT DU SCORE */
 
     if (joueur->etat == JOUEUR_MORT || temps_termine == 1) {
 

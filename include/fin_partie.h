@@ -10,10 +10,10 @@
  *  @param niveau Numero du niveau termine.
  *  @return 1 lorsque le joueur selectionne le niveau suivant.
  */
-int afficher_victoire(int niveau);
+int afficher_victoire();
 /** @brief Affiche l'ecran de defaite avec le score final.
  *  @param score Score final du joueur.
  */
-void afficher_defaite(int score);
+void afficher_defaite();
 
 #endif

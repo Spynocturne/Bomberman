@@ -16,17 +16,12 @@
 #include "../include/menu_sauvegarder_partie.h"
 #include "../include/partie.h"
 #include "../include/niveau.h"
-#include "../include/fin_partie.h"
 
 /**
  * @file main.c
  * @brief Point d'entree et orchestration des ecrans du jeu.
  */
 
-/**
- * @brief Initialise MLV puis enchaine le menu et les parties demandees.
- * @return EXIT_SUCCESS a la fermeture normale du jeu.
- */
 int main(void)
 {
     Grid grille;

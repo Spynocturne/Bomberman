@@ -1,5 +1,6 @@
 #ifndef NIVEAU_H
 #define NIVEAU_H
+
 /**
  * @file niveau.h
  * @brief Generation des blocs d'un niveau.
@@ -10,13 +11,12 @@
 /** @brief Genere un terrain aleatoire dans la grille.
  *  @param grid Grille dont les cases sont modifiees.
  */
-void generer_niveau_aleatoire(Grid*grid);
+void generer_niveau_aleatoire(Grid *grid);
 
-/** @brief Genere le niveau avec un patern aleatoire
+/** @brief Compte les murs destructibles, renforces et explosifs.
  *  @param grid Grille a parcourir.
  *  @return Nombre de blocs comptabilises.
  */
-int compte_bloc(Grid * grid);
-
+int compte_bloc(Grid *grid);
 
 #endif

@@ -23,11 +23,9 @@ void enregistrer_score(Joueur *joueur)
 
     MLV_clear_window(MLV_COLOR_BLACK);
 
-    MLV_draw_text(200, 200, "PARTIE TERMINEE !",
-                  MLV_COLOR_GOLD);
+    MLV_draw_text(200, 200, "GAME OVER ! La partie est terminée", MLV_COLOR_GOLD);
 
-    MLV_draw_text(200, 250, "Entrez votre pseudo :",
-                  MLV_COLOR_WHITE);
+    MLV_draw_text(200, 250, "Entrez votre pseudo :", MLV_COLOR_WHITE);
 
     MLV_actualise_window();
 
