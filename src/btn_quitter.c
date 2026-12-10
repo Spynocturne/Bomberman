@@ -10,22 +10,16 @@
 void afficher_bouton_quitter(){
 
     /* 760 c'est la dimension de la fenetre et on divise par deux pour avoir le centre en x et y */
-    int centre_x = 760 / 2;
-    int centre_y = 760 / 2;
+    int centre_x = 760 / 2,centre_y = 760 / 2;
 
     /* Dimensions du bouton */
-    int longueur_bouton = 200;
-    int largeur_bouton = 100;
+    int longueur_bouton = 200,largeur_bouton = 100;
 
     /* Les coordonnees du bouton */
-    int bouton_x = centre_x - longueur_bouton / 2;
-    int bouton_y = centre_y - largeur_bouton / 2 + 265;
+    int bouton_x = centre_x - longueur_bouton / 2, bouton_y = centre_y - largeur_bouton / 2 + 265;
 
     /* taille des textes */
-    int largeur_texte;
-    int hauteur_texte;
-    int quitter_x;
-    int quitter_y;
+    int largeur_texte, hauteur_texte, quitter_x, quitter_y;
 
     /* utilise la police bomb sound */
     MLV_Font* police_bouton = MLV_load_font("font/The_Bomb_Sound.ttf", 20);
