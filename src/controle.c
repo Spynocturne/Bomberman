@@ -12,17 +12,7 @@
  */
 MLV_Keyboard_button get_key_pressed(MLV_Button_state *state) {
     MLV_Keyboard_button touche;
-    MLV_get_event (
-        &touche, 
-        NULL, 
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        state
-    ); 
+    MLV_get_event (&touche, NULL, NULL, NULL, NULL, NULL, NULL, NULL, state); 
 
     return touche;
 }
@@ -103,22 +93,12 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key, MLV_Butt
     *p1_key = NONE;
     *p2_key = NONE;
 
-    event = MLV_get_event(
-        &key,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        state
-    );
+    event = MLV_get_event(&key, NULL, NULL, NULL, NULL, NULL, NULL, NULL, state);
 
-    if (event == MLV_KEY) {
-        /* Vérifie si c'est une touche joueur 1 */
+    if (event == MLV_KEY){
+        /* Vérifie si le joueur appuie sur les fleches directionnelles */
         *p1_key = convert_key_to_enum(key);
-        /* Vérifie si c'est une touche joueur 2 */
+        /* **Vérifie si le joueur appuie sur les flèches ZQSD */
         *p2_key = convert_key_to_enum_p2(key);
     }
 }
@@ -128,49 +108,27 @@ void get_event_one_player(ToucheClavier *p1_key, ToucheClavier *p2_key, MLV_Butt
  */
 ToucheClavier get_event() {
     MLV_Keyboard_button key;
-    MLV_Mouse_button    mouse_button;
-    MLV_Button_state    state;
-    MLV_Event           event;
-    ToucheClavier       touche = NONE;
+    MLV_Mouse_button mouse_button;
+    MLV_Button_state state;
+    MLV_Event event;
+    ToucheClavier touche = NONE;
 
-    event = MLV_get_event(
-        &key,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-    &mouse_button,
-        &state
-    );
+    event = MLV_get_event(&key, NULL, NULL, NULL, NULL, NULL, NULL, &mouse_button, &state);
 
-    if (event == MLV_KEY && state == MLV_PRESSED) {
+    if (event == MLV_KEY && state == MLV_PRESSED){
         touche = convert_key_to_enum(key);
-    } else if (event == MLV_MOUSE_BUTTON && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT) {
+    } 
+    else if (event == MLV_MOUSE_BUTTON && state == MLV_PRESSED && mouse_button == MLV_BUTTON_LEFT){
         touche = MOUSE_LEFT_CLICK;
     }
-
     return touche;
 }
-
 
 /** @brief Retire tous les evenements actuellement en attente dans MLV. */
 void clear_event() {
     MLV_Keyboard_button key;
 
-    while (
-        MLV_get_event (
-        &key, 
-        NULL, 
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL
-    ) != MLV_NONE) {
-        ;
+    while (MLV_get_event(
+        &key, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) != MLV_NONE){
     }
 }
