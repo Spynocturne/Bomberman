@@ -2,6 +2,16 @@
 #include <MLV/MLV_all.h>
 #include "../include/menu_pause.h"
 
+/**
+ * @file menu_pause.c
+ * @brief Rendu et gestion du menu de pause.
+ */
+
+/**
+ * @brief Affiche les actions de pause et retourne celle selectionnee.
+ * @param message Message optionnel affiche dans le menu.
+ * @return Action choisie par le joueur.
+ */
 choix_pause afficher_menu_pause(char *message)
 {
     /* Coordonnees de la souris */

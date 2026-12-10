@@ -2,6 +2,15 @@
 #include <MLV/MLV_all.h>
 #include "../include/menu_sauvegarder_partie.h"
 
+/**
+ * @file menu_sauvegarder_partie.c
+ * @brief Affichage et selection d'un emplacement de sauvegarde.
+ */
+
+/**
+ * @brief Affiche quatre emplacements et attend la selection du joueur.
+ * @return Numero de l'emplacement selectionne, ou 0 si aucun bouton ne correspond.
+ */
 int afficher_menu_sauvegarder_partie(void)
 {
     int x;

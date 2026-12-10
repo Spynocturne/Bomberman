@@ -1,64 +1,95 @@
 #ifndef GRILLE_H
 #define GRILLE_H
 
+/**
+ * @file grille.h
+ * @brief Types et operations de base sur la grille de jeu.
+ */
 
 #include <stdio.h>
 #include "bombe.h"
 #include "position.h"
 
-#define MAX_GRID_WIDTH 50   /* Largeur en cases */
-#define MAX_GRID_HEIGHT 30  /* Hauteur en cases */
-#define MIN_GRID_WIDTH 10   /* Largeur minimale en cases */
-#define MIN_GRID_HEIGHT 10  /* Hauteur minimale en cases */
-#define NB_CELLS 1200
+#define MAX_GRID_WIDTH 50   /**< Largeur maximale de la grille, en cases. */
+#define MAX_GRID_HEIGHT 30  /**< Hauteur maximale de la grille, en cases. */
+#define MIN_GRID_WIDTH 10   /**< Largeur minimale de la grille, en cases. */
+#define MIN_GRID_HEIGHT 10  /**< Hauteur minimale de la grille, en cases. */
+#define NB_CELLS 1200       /**< Nombre de cellules dans les dimensions maximales. */
 
 
 
-/*les different type de terrain possible pour les cases*/
+/** @brief Types de terrain possibles pour une cellule. */
 typedef enum {
-    TERRAIN_EMPTY,                 /* Case vide */
-    TERRAIN_WALL_INDESTRUCTIBLE,   /* Mur incassable */
-    TERRAIN_WALL_CRACKED,          /* Mur destructible */
-    TERRAIN_WALL_REINFORCED,       /* Mur renforcé - Explosion -> TERRAIN_WALL_CRACKED */
-    TERRAIN_WALL_EXPLOSIVE,        /* Mur explosif - Explose comme une bombe si touché par une explosion */
-    TERRAIN_RUBBLE                 /* Débris de mur, marche comme une case vide */
+    TERRAIN_EMPTY,                 /**< Case vide. */
+    TERRAIN_WALL_INDESTRUCTIBLE,   /**< Mur qui bloque les explosions et le joueur. */
+    TERRAIN_WALL_CRACKED,          /**< Mur destructible par une explosion. */
+    TERRAIN_WALL_REINFORCED,       /**< Mur qui devient destructible apres une explosion. */
+    TERRAIN_WALL_EXPLOSIVE,        /**< Mur qui declenche une explosion lorsqu'il est touche. */
+    TERRAIN_RUBBLE                 /**< Debris traversables comme une case vide. */
 } TerrainType;
 
 
-/*Les differents Bonus*/
+/** @brief Bonus possible pour chaque case */
 typedef enum {
-    BONUS_NONE,                 /* Aucun bonus */
-    BONUS_MORE_BOMBS,           /* Augmente le nombre de bombes que le joueur peut poser */
-    BONUS_MORE_EXPLOSION,       /* Augmente la portée des explosions du joueur */
-    BONUS_SPECIAL_DESTRUCTION,  /* Explosion non limitée par les murs */
-    BONUS_SPECIAL_SQUARE        /* Explosion en carré */
+    BONUS_NONE,                 /**< Aucun bonus. */
+    BONUS_MORE_BOMBS,           /**< Augmente le nombre de bombes posables. */
+    BONUS_MORE_EXPLOSION,       /**< Augmente la portee des explosions. */
+    BONUS_SPECIAL_DESTRUCTION,  /**< Donne une bombe a explosion puissante. */
+    BONUS_SPECIAL_SQUARE        /**< Donne une bombe a explosion carree. */
 } BonusType;
 
 
+/** @brief Etat complet d'une case de la grille. */
 typedef struct {
-    TerrainType terrain;        /* Type de terrain de la case */
-    BonusType bonus;            /* Bonus présent sur la case */
+    TerrainType terrain;        /**< Type de terrain. */
+    BonusType bonus;            /**< Bonus present, ou BONUS_NONE. */
 
-    int joueur_id;              /* Identifiant du joueur présent sur la case, -1 si aucun */
-    Bombe bombe;                /* */
+    int joueur_id;              /**< Identifiant du joueur, ou -1 si la case est personne. */
+    Bombe bombe;                /**< Bombe associee a la case. */
     
-    int explosion_timer;        /* Temps restant avant disparition de l'explosion */
+    int explosion_timer;        /**< Temp restant de l'affichage de l'explosion. */
 } Cell;
 
+/** @brief Grille rectangulaire contenant les cases du niveau. */
 typedef struct {
-    int width;
-    int height;
-    int has_borders;
+    int width;      /**< Largeur effective, en cases. */
+    int height;     /**< Hauteur effective, en cases. */
+    int has_borders;/**< Indique si le niveau comporte des bordures. */
     
-    Cell cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
+    Cell cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]; /**< Cases indexees par [ligne][colonne]. */
 } Grid;
 
 /*Fonctions :*/
 
-void clear_grid(Grid *grid);                               /*  - Remplit de CELL_EMPTY */
+/** @brief Remet a l'etat vide toutes les cases de la capacite maximale.
+ *  @param[out] grid Grille a reinitialiser.
+ */
+void clear_grid(Grid *grid);                               /*  - Remplit de TERRAIN_EMPTY */
+
+/** @brief Initialise une grille de jeu et construit son terrain de depart.
+ *  @param[out] grid Grille a initialiser.
+ *  @param has_borders Active ou non les murs de bordure.
+ */
 void init_grid(Grid *grid, int has_borders);                      /*  - Initialise tableau */
+/** @brief Retourne la case situee a la position indiquee.
+ *  @param grid Grille a initialise.
+ *  @param p Coordonnees de la case.
+ *  @return Copie de la cellule a cette position.
+ */
 Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
+
+/** @brief Modifie le terrain d'une case.
+ *  @param grid Grille a modifier.
+ *  @param p Coordonnees de la case.
+ *  @param type Nouveau type de terrain.
+ */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */
+
+/** @brief Modifie le bonus d'une case.
+ *  @param grid Grille a modifier.
+ *  @param p Coordonnees de la case.
+ *  @param type Nouveau type de bonus.
+ */
 void set_cell_Bonus(Grid *grid, Position p, BonusType type);      /*  - Écriture cellule Bonus */
 Cell get_cell(Grid grid, Position p);                             /*  - Lecture cellule */
 void set_cell_Terrain(Grid *grid, Position p, TerrainType type);  /*  - Écriture cellule Terrain */

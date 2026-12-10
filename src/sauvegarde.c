@@ -4,7 +4,17 @@
 
 #include "../include/sauvegarde.h"
 
-/* Ouvrir le fichier correspondant a l'emplacement */
+/**
+ * @file sauvegarde.c
+ * @brief Lecture et ecriture des fichiers de sauvegarde.
+ */
+
+/**
+ * @brief Ouvre le fichier associe a un emplacement de sauvegarde.
+ * @param emplacement Numero de l'emplacement.
+ * @param mode Mode d'ouverture transmis a fopen().
+ * @return Flux ouvert, ou NULL si l'emplacement est invalide ou le fichier inaccessible.
+ */
 FILE *ouvrir_fichier_sauvegarde(int emplacement, char *mode)
 {
     FILE *fichier = NULL;
@@ -29,7 +39,13 @@ FILE *ouvrir_fichier_sauvegarde(int emplacement, char *mode)
 }
 
 
-/* Sauvegarder une partie */
+/**
+ * @brief Serialise la grille et le joueur dans le fichier choisi.
+ * @param grille Grille a enregistrer.
+ * @param joueur Joueur a enregistrer.
+ * @param emplacement Emplacement de sauvegarde entre 1 et NB_SAUVEGARDES.
+ * @return 1 si toutes les donnees sont ecrites et le fichier ferme, 0 sinon.
+ */
 int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;
@@ -145,7 +161,17 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 }
 
 
-/* Charger une partie */
+/**
+ * @brief Lit et valide une sauvegarde avant de restaurer la partie.
+ *
+ * Les donnees sont lues dans des variables temporaires et copiees vers les
+ * arguments seulement lorsque le fichier a ete lu et valide avec succes.
+ *
+ * @param grille Grille recevant les donnees restaurees.
+ * @param joueur Joueur recevant les donnees restaurees.
+ * @param emplacement Emplacement de sauvegarde entre 1 et NB_SAUVEGARDES.
+ * @return 1 si le chargement reussit, 0 en cas d'erreur ou de fichier invalide.
+ */
 int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;

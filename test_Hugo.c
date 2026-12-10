@@ -1,4 +1,11 @@
 
+/**
+ * @file test_Hugo.c
+ * @brief Prototype de test contenant des types de grille et un affichage simple.
+ */
+
+/** @brief Types de terrain du prototype de grille.
+ */
 typedef enum {
     TERRAIN_EMPTY,                 /* Case vide */
     TERRAIN_WALL_INDESTRUCTIBLE,   /* Mur incassable */
@@ -9,6 +16,8 @@ typedef enum {
 } TerrainType;
 
 
+/** @brief Bonus du prototype de grille.
+ */
 typedef enum {
     BONUS_NONE,                    /* Aucun bonus */
     BONUS_MORE_BOMBS,              /* Augmente le nombre de bombes que le joueur peut poser */
@@ -18,6 +27,8 @@ typedef enum {
     BONUS_SPECIAL_SQUARE            /* Explosion en carré */
 } BonusType;
 
+/** @brief Cellule de la grille du prototype.
+ */
 typedef struct {
     TerrainType terrain;       /* Type de terrain de la case */
     BonusType bonus;           /* Bonus présent sur la case */
@@ -31,6 +42,9 @@ typedef struct {
 
 #include <stdio.h>
 #include <stdlib.h>
+/** @brief Affiche une matrice de nombres dans la sortie standard.
+ *  @return 0 apres l'affichage du test.
+ */
 int main() {
     int i, j;
     for(i = 0; i<10; i++){

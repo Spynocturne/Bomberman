@@ -4,7 +4,15 @@
 #include "../include/gestion_score.h"
 #include "../include/score.h"
 
-/* Enregistrer le score du joueur */
+/**
+ * @file gestion_score.c
+ * @brief Saisie du nom du joueur et affichage de son score.
+ */
+
+/**
+ * @brief Demande le nom du joueur et tente d'enregistrer son score.
+ * @param joueur Joueur dont le score est soumis au classement.
+ */
 void enregistrer_score(Joueur *joueur)
 {
     char *nom = NULL;
@@ -46,7 +54,10 @@ void enregistrer_score(Joueur *joueur)
     }
 }
 
-/* Afficher le score du joueur sans sprintf */
+/**
+ * @brief Convertit et dessine le score courant dans la fenetre MLV.
+ * @param score Valeur du score a afficher.
+ */
 void afficher_score_joueur(int score)
 {
     char texte[20];

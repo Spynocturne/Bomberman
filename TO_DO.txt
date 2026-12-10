@@ -1,13 +1,15 @@
 Faire casi ou obligatoirement 
-    -les 4 sauvegardes
-    -le chargement des sauvegardes
     -Arret quand victoir (genre petit ecran de victoire )
     -Crée des conditions de victoire
-    -sauvegardes des meilleurs score
-    -affichage meilleurs score
     -Choix de lancer sur la map aleatoire ou la prédéfinie
 
+    crée fonction  qui fait les truc du main pour appeller en un switch
+    Rajouter les Fps (fait les frames, si le nb de frame atteint, attend le fin de la seconde. sinon continue)
+
+
 En truc que on peut ajouter pour avoir des points bonus car on aurait fait + de truc
+
+
 
 Mode de jeu
     -2 Joueur 

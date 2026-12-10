@@ -1,5 +1,11 @@
 #include "../include/bombe.h"
 
+/**
+ * @file test_bombe.c
+ * @brief Prototype historique de test de gestion des bombes.
+ *
+ * Ce fichier n'est pas inclus dans les cibles du Makefile principal.
+ */
 
 /*Fonctions :*/
 /*
@@ -12,6 +18,9 @@ CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH])         - Actualise les bombes
 */
 
 
+/** @brief Initialise les emplacements de bombes de l'ancien prototype.
+ *  @param gestion Etat de gestion des bombes a initialiser.
+ */
 void initialiser_bombes(GestionBombes *gestion)
 {
     int i;
@@ -24,6 +33,11 @@ void initialiser_bombes(GestionBombes *gestion)
 }
 
 
+/** @brief Enregistre une demande de pose si aucune autre n'est en attente.
+ *  @param gestion Etat de gestion des bombes.
+ *  @param x Colonne de la demande.
+ *  @param y Ligne de la demande.
+ */
 void demander_bombe(GestionBombes *gestion, int x, int y)
 {
     if (gestion->demande_en_attente)
@@ -35,6 +49,10 @@ void demander_bombe(GestionBombes *gestion, int x, int y)
 }
 
 
+/** @brief Recherche un emplacement libre parmi les bombes gerees.
+ *  @param gestion Etat de gestion des bombes.
+ *  @return Indice libre ou -1 si tous les emplacements sont occupes.
+ */
 static int trouver_bombe_libre(GestionBombes *gestion)
 {
     int i;
@@ -49,6 +67,11 @@ static int trouver_bombe_libre(GestionBombes *gestion)
 
 
 /* Vérifie si la case de départ est devenue vide */
+/** @brief Verifie si la case demandee est vide dans l'ancienne grille.
+ *  @param gestion Etat contenant la position demandee.
+ *  @param grille Tableau de cellules de l'ancien prototype.
+ *  @return Valeur non nulle si la case est vide.
+ */
 static int peut_placer_bombe(
     GestionBombes *gestion,
     CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
@@ -62,6 +85,10 @@ static int peut_placer_bombe(
 
 
 /* Place une bombe dans la grille */
+/** @brief Place une bombe dans l'ancien tableau de cellules.
+ *  @param gestion Etat de gestion mis a jour.
+ *  @param grille Tableau de cellules modifie.
+ */
 static void placer_bombe(
     GestionBombes *gestion,
     CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
@@ -88,6 +115,10 @@ static void placer_bombe(
 
 
 /* Vérifie si le délai avant explosion est écoulé */
+/** @brief Verifie si le delai avant explosion est ecoule.
+ *  @param bombe Bombe a verifier.
+ *  @return Valeur non nulle si le delai est atteint.
+ */
 static int verifier_explosion(Bombe *bombe)
 {
     time_t maintenant = time(NULL);
@@ -98,6 +129,10 @@ static int verifier_explosion(Bombe *bombe)
 
 
 /* Déclenche l'explosion d'une bombe */
+/** @brief Retire une bombe expiree de l'ancienne grille.
+ *  @param bombe Bombe a desactiver.
+ *  @param grille Tableau de cellules modifie.
+ */
 static void exploser_bombe(
     Bombe *bombe,
     CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
@@ -117,6 +152,10 @@ static void exploser_bombe(
 
 
 /* Vérifie toutes les bombes actives */
+/** @brief Parcourt les bombes pour declencher celles qui ont expire.
+ *  @param gestion Etat de gestion des bombes.
+ *  @param grille Tableau de cellules modifie.
+ */
 static void verifier_toutes_les_bombes(
     GestionBombes *gestion,
     CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]
@@ -136,6 +175,10 @@ static void verifier_toutes_les_bombes(
 
 
 /* Fonction principale d'actualisation */
+/** @brief Traite une demande de pose puis met a jour les bombes actives.
+ *  @param gestion Etat de gestion des bombes.
+ *  @param grille Tableau de cellules modifie.
+ */
 void actualiser_bombes(
     GestionBombes *gestion,
     CellType grille[MAX_GRID_HEIGHT][MAX_GRID_WIDTH]

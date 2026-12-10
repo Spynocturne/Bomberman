@@ -2,6 +2,14 @@
 #include "../include/grille.h"
 #include <stdlib.h>
 
+/**
+ * @file niveau.c
+ * @brief Generation aleatoire du terrain et comptage des blocs.
+ */
+
+/** @brief Remplit une partie de la grille avec des terrains aleatoires.
+ *  @param grid Grille dont les terrains sont modifies.
+ */
 void generer_platform_aleatoire(Grid*grid){
     int i, j;
     int random;
@@ -39,6 +47,10 @@ void generer_platform_aleatoire(Grid*grid){
 }
 /*a voir comment les probabilités sont réparties bien/mal*/
 
+/** @brief Compte les murs destructibles, renforces et explosifs.
+ *  @param grid Grille a parcourir.
+ *  @return Nombre de blocs correspondants.
+ */
 int compte_bloc(Grid*grid){
     int i, j;
     int compter = 0;

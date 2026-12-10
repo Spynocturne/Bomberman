@@ -1,6 +1,12 @@
 #include <MLV/MLV_all.h>
 #include "../include/btn_quitter.h"
 
+/**
+ * @file btn_quitter.c
+ * @brief Dessin du bouton de sortie du jeu.
+ */
+
+/** @brief Dessine et centre le bouton « quitter ». */
 void afficher_bouton_quitter(){
 
     /* 760 c'est la dimension de la fenetre et on divise par deux pour avoir le centre en x et y */

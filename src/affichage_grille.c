@@ -2,8 +2,37 @@
 #include <MLV/MLV_all.h>
 #include "../include/grille.h"
 #include "../include/affichage_grille.h"
+
+/**
+ * @file affichage_grille.c
+ * @brief Implementation des fonctions d'affichage de la grille.
+ */
+
+/**
+ * @brief Taille, en pixels, d'une case de la grille.
+ *
+ * Toutes les conversions entre coordonnees de grille et coordonnees d'ecran
+ * utilisent cette constante.
+ */
 #define TAILLE_CASE 40
 
+/**
+ * @brief Charge les images du jeu et les adapte a la taille de la grille.
+ *
+ * Les images sont chargees depuis le dossier assets. La valeur TAILLE_CASE
+ * determine leur largeur et leur hauteur apres redimensionnement. MLV retourne
+ * un pointeur NULL lorsqu'une image ne peut pas etre chargee ; le code appelle
+ * donc MLV_resize_image() uniquement lorsque le pointeur est valide.
+ *
+ * @param[out] assets Structure recevant les pointeurs vers les images chargees.
+ *
+ * @note Les images manquantes sont gerees comme des cases en couleur par les
+ *       fonctions d'affichage.
+ *
+ * @see afficher_grille()
+ * @see afficher_joueur()
+ * @see liberer_assets_grille()
+ */
 void charger_assets_grille(Assets_Grille *assets) {
     
     assets->mur_indestructible =
@@ -94,6 +123,23 @@ void charger_assets_grille(Assets_Grille *assets) {
         MLV_resize_image(assets->bonus_carre, TAILLE_CASE / 2, TAILLE_CASE / 2);
 }
 
+/**
+ * @brief Affiche le contenu actuel de la grille.
+ *
+ * Parcours:
+ * - chaque case est dessinee a partir de son terrain ;
+ * - un bonus eventuel est dessine au-dessus du terrain ;
+ * - une explosion active et une bombe active sont ajoutees dans cet ordre ;
+ * - un contour noir delimite enfin chaque case.
+ *
+ * Si les images ne sont pas trouvee les cree avec MLV
+ *
+ * @param grille Etat de la grille, lu ligne par ligne.
+ * @param assets Images disponibles pour dessiner les terrains et les objets.
+ *
+ * @warning La fonction suppose que grille.cells est initialise avec les bonnes
+ *          dimensions de largeur et hauteur.
+ */
 void afficher_grille(Grid grille, Assets_Grille assets) {
     int ligne, col;
 
@@ -101,7 +147,7 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
         for (col = 0; col < grille.width; col++) {
 
             switch (grille.cells[ligne][col].terrain) {
-
+                
                 case TERRAIN_EMPTY:
                     if (assets.sol != NULL) {
                         MLV_draw_image(
@@ -213,7 +259,7 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     }
                     break;
             }
-
+                        
             if (grille.cells[ligne][col].bonus == BONUS_MORE_BOMBS &&
                 assets.bonus_bombes != NULL) {
                 MLV_draw_image(
@@ -320,6 +366,17 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
     }
 }
 
+/**
+ * @brief Dessine un joueur a sa position dans la grille.
+ *
+ * Les coordonnees j.p.x et j.p.y representent des positions de cases. Elles
+ * sont multipliees par TAILLE_CASE pour obtenir la position en pixels.
+ *
+ * @param j Joueur a afficher.
+ * @param assets Ressources graphiques ; personnage doit etre l'image du joueur.
+ *
+ * @note Si assets.personnage vaut NULL, un rectangle rouge est dessine.
+ */
 void afficher_joueur(Joueur j, Assets_Grille assets) {
 
     if (assets.personnage != NULL) {
@@ -343,6 +400,17 @@ void afficher_joueur(Joueur j, Assets_Grille assets) {
     }
 }
 
+/**
+ * @brief Libere les ressources graphiques chargees pour la grille.
+ *
+ * Cette fonction verifie chaque pointeur avant d'appeler MLV_free_image().
+ * Apres la liberation, tous les champs sont remis a NULL
+ *
+ * @param[in,out] assets Structure dont les images doivent etre liberees.
+ *
+ * @warning Ne pas appeler cette fonction deux fois avec la meme structure sans
+ *          avoir recharge les images, car les pointeurs sont remis a NULL.
+ */
 void liberer_assets_grille(Assets_Grille *assets) {
 
     if (assets->mur_indestructible != NULL)

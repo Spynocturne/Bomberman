@@ -5,8 +5,20 @@
 #include "../include/ajout_bonus.h"
 #include <time.h>
 
+/**
+ * @file gestion_bombe.c
+ * @brief Pose des bombes et calcul des explosions.
+ */
+
+/** @brief Duree d'affichage d'une explosion, exprimee en images/Frames. */
 #define EXPLOSION_DURATION_FRAMES 12
 
+/** @brief Verifie les conditions de pose d'une bombe sur la case cible.
+ *  @param grid Grille consultee.
+ *  @param j Joueur qui souhaite poser la bombe.
+ *  @param p Case cible.
+ *  @return 1 si la case est disponible et que le joueur a une bombe, 0 sinon.
+ */
 int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p)
 {
     int valide = 0;
@@ -23,6 +35,12 @@ int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p)
     return valide;
 }
 
+/** @brief Initialise une bombe du type demande, si elle est disponible.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur dont les compteurs sont mis a jour.
+ *  @param p Position de pose.
+ *  @param type Type de bombe a poser.
+ */
 static void poser_bombe_type(
     Grid *grid, Joueur *j, Position p, BombeType type)
 {
@@ -55,27 +73,50 @@ static void poser_bombe_type(
     }
 }
 
+/** @brief Pose une bombe normale.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur proprietaire de la bombe.
+ *  @param p Position de pose.
+ */
 void poser_bombe(Grid *grid, Joueur *j, Position p)
 {
     poser_bombe_type(grid, j, p, BOMBE_TYPE_NORMALE);
 }
 
+/** @brief Pose une bombe puissante.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur proprietaire de la bombe.
+ *  @param p Position de pose.
+ */
 void poser_bombe_puissante(Grid *grid, Joueur *j, Position p)
 {
     poser_bombe_type(grid, j, p, BOMBE_TYPE_PUISSANTE);
 }
 
+/** @brief Pose une bombe a explosion carree.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur proprietaire de la bombe.
+ *  @param p Position de pose.
+ */
 void poser_bombe_carre(Grid *grid, Joueur *j, Position p)
 {
     poser_bombe_type(grid, j, p, BOMBE_TYPE_CARREE);
 }
 
+/** @brief Determine si la fusee est ecoulee ou si la bombe a ete touchee.
+ *  @param b Bombe a examiner.
+ *  @return 1 si une explosion doit etre declenchee, 0 sinon.
+ */
 int verif_explosion(Bombe b)
 {
     return b.touche == BOMBE_TOUCHE ||
            difftime(time(NULL), b.heure_placement) >= BOMB_FUSE_SECONDS;
 }
 
+/** @brief Calcule le terrain resultant d'une explosion standard.
+ *  @param terrain Terrain avant l'explosion.
+ *  @return Terrain apres l'explosion.
+ */
 TerrainType result_explosion(TerrainType terrain)
 {
     TerrainType resultat = terrain;
@@ -107,6 +148,12 @@ TerrainType result_explosion(TerrainType terrain)
 static void explosion_direction_portee(
     Grid *grid, Joueur *j, Position p, short sens, int portee);
 
+/** @brief Propage une explosion sur les quatre axes.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur auquel attribuer les destructions.
+ *  @param p Centre de l'explosion.
+ *  @param portee Portee en cases.
+ */
 static void explosion_portee(
     Grid *grid, Joueur *j, Position p, int portee)
 {
@@ -116,6 +163,13 @@ static void explosion_portee(
         explosion_direction_portee(grid, j, p, sens, portee);
 }
 
+/** @brief Propage une branche d'explosion dans une direction.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur auquel attribuer les destructions.
+ *  @param p Centre de l'explosion.
+ *  @param sens Direction numerotee de 1 a 4.
+ *  @param portee Nombre maximal de cases a parcourir.
+ */
 static void explosion_direction_portee(
     Grid *grid, Joueur *j, Position p, short sens, int portee)
 {
@@ -212,6 +266,12 @@ static void explosion_direction_portee(
     }
 }
 
+/** @brief Propage une explosion dans une seule direction.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur concerne.
+ *  @param p Position de la bombe.
+ *  @param sens Direction numerotee de 1 a 4.
+ */
 void explosion_direction(
     Grid *grid, Joueur *j, Position p, short sens)
 {
@@ -227,6 +287,11 @@ void explosion_direction(
     }
 }
 
+/** @brief Declenche une explosion normale dans les quatre directions.
+ *  @param grid Grille modifiee.
+ *  @param j Joueur auquel attribuer les destructions.
+ *  @param p Position de la bombe.
+ */
 void explosion(Grid *grid, Joueur *j, Position p)
 {
     int portee;
@@ -241,6 +306,10 @@ void explosion(Grid *grid, Joueur *j, Position p)
     }
 }
 
+/** @brief Met a jour les explosions actives puis declenche les bombes dues.
+ *  @param grid Grille dont les bombes et explosions sont mises a jour.
+ *  @param j Joueur dont l'etat et les compteurs peuvent changer.
+ */
 void gerer_bombes(Grid *grid, Joueur *j)
 {
     int x;
