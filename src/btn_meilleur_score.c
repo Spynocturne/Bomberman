@@ -11,16 +11,13 @@
 void afficher_bouton_m_score(){
 
     /* 760 c'est la dimension de la fenetre et on divise par deux pour avoir le centre en x et y */
-    int centre_x = 760 / 2;
-    int centre_y = 760 / 2;
+    int centre_x = 760 / 2, centre_y = 760 / 2;
 
     /* dimensions du bouton */
-    int longueur_bouton = 200;
-    int largeur_bouton = 100;
+    int longueur_bouton = 200, largeur_bouton = 100;
 
     /* Les coordonnees du bouton */
-    int bouton_x = centre_x - longueur_bouton / 2;
-    int bouton_y = centre_y - largeur_bouton / 2 + 25;
+    int bouton_x = centre_x - longueur_bouton / 2, bouton_y = centre_y - largeur_bouton / 2 + 25;
 
     /* taille des textes */
     int largeur_texte, hauteur_texte, m_scores_x, m_scores_y;
