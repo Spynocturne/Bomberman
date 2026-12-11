@@ -17,31 +17,19 @@
 int afficher_menu_charger_partie(Grid *grille, Joueur *joueur)
 {
     /* Coordonnees de la souris */
-    int x;
-    int y;
-
+    int x,y;
     /* Dimensions des boutons */
-    int longueur_bouton = 250;
-    int largeur_bouton = 80;
-
+    int longueur_bouton = 250, largeur_bouton = 80;
     /* Centre de la fenetre */
     int centre_x = 760 / 2;
-
     /* Coordonnees des boutons */
-    int bouton_x;
-    int bouton_y;
-
+    int bouton_x, bouton_y;
     /* Taille des textes */
-    int largeur_texte;
-    int hauteur_texte;
-
+    int largeur_texte, hauteur_texte;
     /* Police */
-  
     MLV_Font *police = MLV_load_font("font/The_Bomb_Sound.ttf", 28);
-    
     /* Resultat */
-    int resultat = 0;
-    int emplacement;
+    int resultat = 0, emplacement;
 
     if (police == NULL) {
         printf("Erreur lors du chargement de la police\n");
