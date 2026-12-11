@@ -1,60 +1,60 @@
 #include <stdio.h>
-#include <string.h>
 #include <time.h>
 #include "../include/sauvegarde.h"
 
-/**
- * @file sauvegarde.c
- * @brief Ecriture et lecture des fichiers de sauvegarde.
- */
-
-/**
- * @brief Enregistre la grille et le joueur dans un emplacement.
- *
- * Le fichier est ecrit au format texte et contient la signature, la version
- * du format, la date, les donnees du joueur, puis celles de chaque case.
- *
- * @param[in] grille Grille dont l'etat doit etre enregistre.
- * @param[in] joueur Joueur dont les caracteristiques doivent etre enregistrees.
- * @param[in] emplacement Numero du fichier de sauvegarde, de 1 a NB_SAUVEGARDES.
- * @return 1 si toutes les donnees ont ete ecrites et le fichier ferme,
- *         0 si les parametres sont invalides ou si une operation echoue.
- *
- * @warning Le fichier de l'emplacement choisi est remplace s'il existe deja.
- */
 int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;
     int ligne, col, valide = 1, heure_bombe, date_sauvegarde;
 
-    if (grille == NULL || joueur == NULL) valide = 0;
-    if (emplacement < 1 || emplacement > NB_SAUVEGARDES) valide = 0;
-    if (valide && (grille->width <= 0 || grille->width > MAX_GRID_WIDTH ||
-        grille->height <= 0 || grille->height > MAX_GRID_HEIGHT)) valide = 0;
-
-    if (valide) {
-        if (emplacement == 1) fichier = fopen(FICHIER_SAUVEGARDE_1, "w");
-        if (emplacement == 2) fichier = fopen(FICHIER_SAUVEGARDE_2, "w");
-        if (emplacement == 3) fichier = fopen(FICHIER_SAUVEGARDE_3, "w");
-        if (emplacement == 4) fichier = fopen(FICHIER_SAUVEGARDE_4, "w");
-        if (fichier == NULL) valide = 0;
+    if (grille == NULL || joueur == NULL){
+        valide = 0;
+    }
+    if (emplacement < 1 || emplacement > NB_SAUVEGARDES){
+        valide = 0;
+    }
+    if (valide && (grille->width <= 0 || grille->width > MAX_GRID_WIDTH || grille->height <= 0 || grille->height > MAX_GRID_HEIGHT)){
+        valide = 0;
     }
 
-    if (valide && fprintf(fichier, "BOMBERMAN\n3\n") < 0) valide = 0;
+    if (valide){
+        if (emplacement == 1){
+            fichier = fopen(FICHIER_SAUVEGARDE_1, "w");
+        }
+        if (emplacement == 2){
+            fichier = fopen(FICHIER_SAUVEGARDE_2, "w");
+        }
+        if (emplacement == 3){
+            fichier = fopen(FICHIER_SAUVEGARDE_3, "w");
+        }
+        if (emplacement == 4){
+            fichier = fopen(FICHIER_SAUVEGARDE_4, "w");
+        }
+        if (fichier == NULL){
+            valide = 0;
+        }
+    }
 
-    if (valide) {
+    if (valide && fprintf(fichier, "3\n") < 0){
+        valide = 0;
+    }
+
+    if (valide){
         date_sauvegarde = time(NULL);
-        if (fprintf(fichier, "%d\n", date_sauvegarde) < 0) valide = 0;
+        if (fprintf(fichier, "%d\n", date_sauvegarde) < 0){
+            valide = 0;
+        }
     }
 
-    if (valide && fprintf(fichier, "%d %d %d\n", grille->width,
-        grille->height, grille->has_borders) < 0) valide = 0;
+    if (valide && fprintf(fichier, "%d %d %d\n", grille->width, grille->height, grille->has_borders) < 0)
+        valide = 0;
 
     if (valide && fprintf(fichier, "%d %d %d %d %d %d %d %d %d %d %d\n",
         joueur->id, joueur->p.x, joueur->p.y, joueur->nb_bombe_active,
         joueur->nb_bombe_max, joueur->nb_special_destruction,
         joueur->nb_special_square, joueur->explosion.taille_explosion,
-        joueur->rayon_bombe_carre, joueur->etat, joueur->score) < 0) valide = 0;
+        joueur->rayon_bombe_carre, joueur->etat, joueur->score) < 0)
+        valide = 0;
 
     for (ligne = 0; valide && ligne < grille->height; ligne++) {
         for (col = 0; valide && col < grille->width; col++) {
@@ -74,25 +74,11 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
         }
     }
 
-    if (fichier != NULL && fclose(fichier) != 0) valide = 0;
+    if (fichier != NULL && fclose(fichier) != 0)
+        valide = 0;
     return valide;
 }
 
-/**
- * @brief Charge une sauvegarde et restaure la grille et le joueur.
- *
- * Accepte les versions 1, 2 et 3 du format. Les donnees sont lues et validees
- * dans des variables temporaires ; la grille et le joueur fournis ne sont
- * remplaces que si la lecture complete reussit. Le temps passe depuis la
- * sauvegarde est ajoute aux dates de pose des bombes actives afin de ne pas
- * faire avancer leur compte a rebours pendant que la partie est sauvegardee.
- *
- * @param[out] grille Grille recevant l'etat restaure.
- * @param[out] joueur Joueur recevant les caracteristiques restaurees.
- * @param[in] emplacement Numero du fichier a charger, de 1 a NB_SAUVEGARDES.
- * @return 1 si le fichier est lu, valide et ferme correctement,
- *         0 si l'emplacement, le fichier ou son contenu est invalide.
- */
 int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;
@@ -106,31 +92,33 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     int terrain, bonus, joueur_id, explosion_timer;
     int id_bombe, heure_bombe, etat_bombe, type_bombe, taille_bombe, touche_bombe;
     int date_sauvegarde, decalage;
-    char signature[20];
 
     if (grille == NULL || joueur == NULL) valide = 0;
-    if (emplacement < 1 || emplacement > NB_SAUVEGARDES) valide = 0;
+    if (emplacement < 1 || emplacement > NB_SAUVEGARDES)
+        valide = 0;
 
     if (valide) {
         if (emplacement == 1) fichier = fopen(FICHIER_SAUVEGARDE_1, "r");
         if (emplacement == 2) fichier = fopen(FICHIER_SAUVEGARDE_2, "r");
         if (emplacement == 3) fichier = fopen(FICHIER_SAUVEGARDE_3, "r");
         if (emplacement == 4) fichier = fopen(FICHIER_SAUVEGARDE_4, "r");
-        if (fichier == NULL) valide = 0;
+        if (fichier == NULL)
+            valide = 0;
     }
 
-    if (valide && (fscanf(fichier, "%19s", signature) != 1 ||
-        strcmp(signature, "BOMBERMAN") != 0)) valide = 0;
-
-    if (valide && (fscanf(fichier, "%d", &version) != 1 ||
-        (version != 1 && version != 2 && version != 3))) valide = 0;
-
-    if (valide && fscanf(fichier, "%d", &date_sauvegarde) != 1) valide = 0;
-    if (valide && fscanf(fichier, "%d %d %d", &largeur, &hauteur, &bordures) != 3) valide = 0;
+    if (valide && fscanf(fichier, "%d", &version) != 1)
+        valide = 0;
+    if (valide && (version != 1 && version != 2 && version != 3))
+        valide = 0;
+    if (valide && fscanf(fichier, "%d", &date_sauvegarde) != 1)
+        valide = 0;
+    if (valide && fscanf(fichier, "%d %d %d", &largeur, &hauteur, &bordures) != 3)
+        valide = 0;
 
     if (valide && (largeur <= 0 || largeur > MAX_GRID_WIDTH ||
         hauteur <= 0 || hauteur > MAX_GRID_HEIGHT ||
-        (bordures != 0 && bordures != 1))) valide = 0;
+        (bordures != 0 && bordures != 1)))
+        valide = 0;
 
     if (valide) {
         clear_grid(&nouvelle_grille);
@@ -177,16 +165,18 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
         if (rayon < RAYON_BOMBE_CARRE_INITIAL || rayon > MAX_RAYON_BOMBE_CARRE)
             nouveau_joueur.rayon_bombe_carre = RAYON_BOMBE_CARRE_INITIAL;
 
-        if (x < 0 || x >= largeur || y < 0 || y >= hauteur) valide = 0;
-        if (etat_joueur < JOUEUR_MORT || etat_joueur > JOUEUR_VIVANT) valide = 0;
+        if (x < 0 || x >= largeur || y < 0 || y >= hauteur)
+            valide = 0;
+        if (etat_joueur < JOUEUR_MORT || etat_joueur > JOUEUR_VIVANT)
+            valide = 0;
     }
 
     for (ligne = 0; valide && ligne < hauteur; ligne++) {
         for (col = 0; valide && col < largeur; col++) {
             if (fscanf(fichier, "%d %d %d %d %d %d %d %d %d %d",
                 &terrain, &bonus, &joueur_id, &explosion_timer,
-                &id_bombe, &heure_bombe, &etat_bombe, &type_bombe,
-                &taille_bombe, &touche_bombe) != 10) valide = 0;
+                &id_bombe, &heure_bombe, &etat_bombe, &type_bombe, &taille_bombe, &touche_bombe) != 10)
+                valide = 0;
 
             if (valide) {
                 nouvelle_grille.cells[ligne][col].terrain = terrain;
@@ -203,7 +193,8 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
         }
     }
 
-    if (fichier != NULL && fclose(fichier) != 0) valide = 0;
+    if (fichier != NULL && fclose(fichier) != 0)
+        valide = 0;
 
     if (valide) {
         decalage = time(NULL) - date_sauvegarde;
