@@ -41,16 +41,8 @@
  * @param debut_jeu Heure de debut du temps de jeu, hors pauses.
  * @return Temps de jeu ecoule en secondes.
  */
-static int afficher_frame(
-    Grid *grille,
-    Joueur *joueur,
-    Assets_Grille *assets,
-    Animation_Joueur *animation,
-    time_t debut_jeu)
-{
-    int joueur_x;
-    int joueur_y;
-    int temps_jeu;
+static int afficher_frame(Grid *grille,Joueur *joueur,Assets_Grille *assets,Animation_Joueur *animation,time_t debut_jeu){
+    int joueur_x, joueur_y, temps_jeu;
 
     /* Reconstruit l'image complete de la partie. */
     MLV_clear_window(MLV_COLOR_BLACK);
@@ -69,7 +61,7 @@ static int afficher_frame(
         joueur_y = joueur->p.y * TAILLE_CASE;
     }
 
-    afficher_joueur(Joueur *joueur, Assets_Grille assets, joueur_x, joueur_y);
+    afficher_joueur(*assets, joueur_x, joueur_y);
 
     /* Fait avancer l'animation . */
     if (animation->active) {
@@ -321,12 +313,7 @@ static void attendre_fin_de_frame(struct timespec debut)
  * @param assets Ressources graphiques chargees puis liberees par la fonction.
  * @param emplacement Emplacement de sauvegarde courant.
  */
-void jouer_partie(
-    Grid *grille,
-    Joueur *joueur,
-    Assets_Grille *assets,
-    int *emplacement)
-{
+void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, int *emplacement){
     int quitter = 0;
     int delai_deplacement = 0;
     int temps_jeu = 0;
@@ -417,7 +404,6 @@ void jouer_partie(
 
                 /* Reinitialisation du deplacement */
                 delai_deplacement = 0;
-                animation_active = 0;
             }
             gerer_fin_de_frame(
                 grille, joueur, &quitter, &niveau, &debut_jeu,
