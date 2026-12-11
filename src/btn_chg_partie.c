@@ -14,7 +14,7 @@ void afficher_bouton_chg_partie(){
     int centre_x = 760 / 2, centre_y = 760 / 2;
 
     /* Dimensions du bouton */
-    int longueur_bouton = 200, argeur_bouton = 100;
+    int longueur_bouton = 200, largeur_bouton = 100;
 
     /* Les coordonnees du bouton */
     int bouton_x = centre_x - longueur_bouton / 2, bouton_y = centre_y - largeur_bouton / 2 + 150;
