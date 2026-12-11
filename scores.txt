@@ -1,6 +1,11 @@
 ok 24200
 Yas 24040
+<<<<<<< HEAD
 y 9600
+=======
+aled 15300
+yolo 7800
+>>>>>>> e6aa9414d9934fa9a9e988c195195df93ca9c1dc
 enfin 7400
 test 6600
 Yas 5700
@@ -8,3 +13,7 @@ c 4000
 Hugo 3800
 ok 3600
 oups 3500
+<<<<<<< HEAD
+=======
+yas 2900
+>>>>>>> e6aa9414d9934fa9a9e988c195195df93ca9c1dc

@@ -29,7 +29,7 @@
 #define ANIMATION_DEPLACEMENT_FRAMES 8
 
 /* Duree maximale d'une partie en secondes. */
-#define TEMPS_LIMITE 180
+#define TEMPS_LIMITE 300 /*5min*/
 
 
 void jouer_partie(
