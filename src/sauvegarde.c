@@ -108,7 +108,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
     /* Informations du joueur */
     if (resultat == 1) {
         if (fprintf(fichier,
-                    "%hd %d %d %hd %hd %hd %hd %hd %d\n",
+                    "%hd %d %d %hd %hd %hd %hd %hd %d %d\n",
                     joueur->id,
                     joueur->p.x,
                     joueur->p.y,
@@ -117,7 +117,8 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
                     joueur->nb_special_destruction,
                     joueur->nb_special_square,
                     joueur->explosion.taille_explosion,
-                    (int)joueur->etat) < 0) {
+                    (int)joueur->etat,
+                    joueur->score) < 0) {
             resultat = 0;
         }
     }
@@ -277,7 +278,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 
     /* Lecture des informations du joueur */
     if (resultat == 1) {
-        if (fscanf(fichier, "%hd %d %d %hd %hd %hd %hd %hd %d",
+        if (fscanf(fichier, "%hd %d %d %hd %hd %hd %hd %hd %d %d",
                    &nouveau_joueur.id,
                    &nouveau_joueur.p.x,
                    &nouveau_joueur.p.y,
@@ -286,7 +287,8 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
                    &nouveau_joueur.nb_special_destruction,
                    &nouveau_joueur.nb_special_square,
                    &nouveau_joueur.explosion.taille_explosion,
-                   &etat_joueur) != 9) {
+                   &etat_joueur,
+                   &nouveau_joueur.score) != 10) {
             resultat = 0;
         }
     }
