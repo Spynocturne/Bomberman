@@ -22,7 +22,6 @@ void init_joueur(Joueur*j){
     j->explosion.taille_explosion = 2; /*dans le jeu la distance etait de 2 */
     j->etat = JOUEUR_VIVANT; /*evidemment le joueur commence vivant*/
     j->score = 0;
-    j->rayon_bombe_carre = RAYON_BOMBE_CARRE_INITIAL;
 }
 
 
