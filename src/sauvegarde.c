@@ -2,6 +2,24 @@
 #include <time.h>
 #include "../include/sauvegarde.h"
 
+/**
+ * @file sauvegarde.c
+ * @brief Serialisation et restauration des parties depuis des fichiers texte.
+ */
+
+/**
+ * @brief Enregistre la grille et le joueur dans un emplacement de sauvegarde.
+ *
+ * Ecrit la version du format, la date de sauvegarde, les dimensions de la
+ * grille, les caracteristiques du joueur et les donnees de chaque case.
+ *
+ * @param[in] grille Grille dont l'etat doit etre enregistre.
+ * @param[in] joueur Joueur dont les caracteristiques doivent etre enregistrees.
+ * @param[in] emplacement Numero d'emplacement, compris entre 1 et NB_SAUVEGARDES.
+ * @return 1 si l'ecriture et la fermeture du fichier reussissent, 0 sinon.
+ *
+ * @warning Le fichier de l'emplacement choisi est remplace s'il existe deja.
+ */
 int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;
@@ -79,6 +97,21 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
     return valide;
 }
 
+/**
+ * @brief Charge une sauvegarde dans la grille et le joueur fournis.
+ *
+ * Accepte les versions 1, 2 et 3 du format. Les anciennes versions ne
+ * contenant pas certaines donnees sont completees avec des valeurs par
+ * defaut. Les structures fournies ne sont mises a jour qu'apres la lecture
+ * complete du fichier. Le temps ecoule depuis la sauvegarde est ajoute a
+ * l'heure de pose des bombes actives pour suspendre leur compte a rebours
+ * pendant que la partie n'est pas chargee.
+ *
+ * @param[out] grille Grille qui recevra l'etat restaure.
+ * @param[out] joueur Joueur qui recevra les caracteristiques restaurees.
+ * @param[in] emplacement Numero d'emplacement, compris entre 1 et NB_SAUVEGARDES.
+ * @return 1 si la lecture et la fermeture du fichier reussissent, 0 sinon.
+ */
 int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
     FILE *fichier = NULL;
