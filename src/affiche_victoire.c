@@ -23,7 +23,7 @@ int afficher_victoire()
 
     if (police == NULL) {
         printf("Erreur lors du chargement de la police\n");
-        exit(EXIT_FAILLURE);
+        exit(EXIT_FAILURE);
     }
     /* fond de la fenetre de couleur noir */
     MLV_clear_window(MLV_COLOR_BLACK);
