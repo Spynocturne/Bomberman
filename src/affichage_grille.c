@@ -273,7 +273,7 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
  *
  * @note Si assets.personnage vaut NULL, un rectangle rouge est dessine.
  */
-void afficher_joueur(Joueur j, Assets_Grille assets, int x, int y) {
+void afficher_joueur(Assets_Grille assets, int x, int y) {
 
     if (assets.personnage != NULL) {
         MLV_draw_image(assets.personnage, x, y);

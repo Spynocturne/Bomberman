@@ -165,32 +165,19 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     Grid nouvelle_grille;
     Joueur nouveau_joueur;
 
-    int ligne;
-    int col;
+    int ligne, col;
 
     int resultat = 1;
 
-    int version;
-    int largeur;
-    int hauteur;
-    int bordures;
+    int version, largeur, hauteur, bordures;
 
-    int terrain;
-    int bonus;
-    int joueur_id;
-    int explosion_timer;
+    int terrain, bonus, joueur_id, explosion_timer;
 
-    int etat_joueur;
-    int etat_bombe;
-    int type_bombe;
-    int touche_bombe;
+    int etat_joueur, etat_bombe, type_bombe, touche_bombe;
 
-    short id_bombe;
-    short taille_bombe;
+    short id_bombe, taille_bombe;
 
-    long date_sauvegarde;
-    long heure_bombe;
-    long decalage;
+    long date_sauvegarde, heure_bombe, decalage;
 
     char signature[20];
 
