@@ -1,10 +1,10 @@
+CARRE  37200
+comment 25806
 Yas 24040
+oops 23900
 aled 15300
+ALED 9400
 yolo 7800
 enfin 7400
 test 6600
 Yas 5700
-c 4000
-Hugo 3800
-oups 3500
-yas 2900

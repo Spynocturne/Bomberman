@@ -362,6 +362,10 @@ void jouer_partie(
 
                 /* Remise a zero des bombes actives */
                 joueur->nb_bombe_active = 0;
+                joueur->nb_bombe_max = MIN_BOMBS;
+                joueur->nb_special_destruction=0;
+                joueur->nb_special_square=0;
+                joueur->explosion.taille_explosion =2;
 
                 /* Le joueur reste vivant */
                 joueur->etat = JOUEUR_VIVANT;
