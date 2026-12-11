@@ -19,17 +19,13 @@
  *  @param p Case cible.
  *  @return 1 si la case est disponible et que le joueur a une bombe, 0 sinon.
  */
-int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p)
-{
+int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p){
     int valide = 0;
 
-    if (p.x >= 0 && p.x < grid->width &&
-        p.y >= 0 && p.y < grid->height) {
-
-        if (j->nb_bombe_active < j->nb_bombe_max &&
-            grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE &&
-            grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY)
+    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height){
+        if (j->nb_bombe_active < j->nb_bombe_max && grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE && grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY){
             valide = 1;
+        }
     }
 
     return valide;
@@ -41,17 +37,13 @@ int verif_pose_bombe(const Grid *grid, const Joueur *j, Position p)
  *  @param p Position de pose.
  *  @param type Type de bombe a poser.
  */
-static void poser_bombe_type(
-    Grid *grid, Joueur *j, Position p, BombeType type)
-{
+static void poser_bombe_type(Grid *grid, Joueur *j, Position p, BombeType type){
     int disponible = verif_pose_bombe(grid, j, p);
 
-    if (type == BOMBE_TYPE_PUISSANTE &&
-        j->nb_special_destruction <= 0)
+    if (type == BOMBE_TYPE_PUISSANTE && j->nb_special_destruction <= 0)
         disponible = 0;
 
-    if (type == BOMBE_TYPE_CARREE &&
-        j->nb_special_square <= 0)
+    if (type == BOMBE_TYPE_CARREE && j->nb_special_square <= 0)
         disponible = 0;
 
     if (disponible) {
@@ -65,11 +57,12 @@ static void poser_bombe_type(
 
         j->nb_bombe_active++;
 
-        if (type == BOMBE_TYPE_PUISSANTE)
+        if (type == BOMBE_TYPE_PUISSANTE){
             j->nb_special_destruction--;
-
-        else if (type == BOMBE_TYPE_CARREE)
+        }
+        else if (type == BOMBE_TYPE_CARREE){
             j->nb_special_square--;
+        }
     }
 }
 
@@ -78,8 +71,7 @@ static void poser_bombe_type(
  *  @param j Joueur proprietaire de la bombe.
  *  @param p Position de pose.
  */
-void poser_bombe(Grid *grid, Joueur *j, Position p)
-{
+void poser_bombe(Grid *grid, Joueur *j, Position p){
     poser_bombe_type(grid, j, p, BOMBE_TYPE_NORMALE);
 }
 
@@ -88,8 +80,7 @@ void poser_bombe(Grid *grid, Joueur *j, Position p)
  *  @param j Joueur proprietaire de la bombe.
  *  @param p Position de pose.
  */
-void poser_bombe_puissante(Grid *grid, Joueur *j, Position p)
-{
+void poser_bombe_puissante(Grid *grid, Joueur *j, Position p){
     poser_bombe_type(grid, j, p, BOMBE_TYPE_PUISSANTE);
 }
 
@@ -98,8 +89,7 @@ void poser_bombe_puissante(Grid *grid, Joueur *j, Position p)
  *  @param j Joueur proprietaire de la bombe.
  *  @param p Position de pose.
  */
-void poser_bombe_carre(Grid *grid, Joueur *j, Position p)
-{
+void poser_bombe_carre(Grid *grid, Joueur *j, Position p){
     poser_bombe_type(grid, j, p, BOMBE_TYPE_CARREE);
 }
 
@@ -107,21 +97,18 @@ void poser_bombe_carre(Grid *grid, Joueur *j, Position p)
  *  @param b Bombe a examiner.
  *  @return 1 si une explosion doit etre declenchee, 0 sinon.
  */
-int verif_explosion(Bombe b)
-{
-    return b.touche == BOMBE_TOUCHE ||
-           difftime(time(NULL), b.heure_placement) >= BOMB_FUSE_SECONDS;
+int verif_explosion(Bombe b){
+    return b.touche == BOMBE_TOUCHE || difftime(time(NULL), b.heure_placement) >= BOMB_FUSE_SECONDS;
 }
 
 /** @brief Calcule le terrain resultant d'une explosion standard.
  *  @param terrain Terrain avant l'explosion.
  *  @return Terrain apres l'explosion.
  */
-TerrainType result_explosion(TerrainType terrain)
-{
+TerrainType result_explosion(TerrainType terrain){
     TerrainType resultat = terrain;
 
-    switch (terrain) {
+    switch (terrain){
 
     case TERRAIN_WALL_REINFORCED:
         resultat = TERRAIN_WALL_CRACKED;
@@ -132,7 +119,13 @@ TerrainType result_explosion(TerrainType terrain)
         break;
 
     case TERRAIN_WALL_EXPLOSIVE:
+        resultat = TERRAIN_EMPTY;
+        break;
+    
     case TERRAIN_WALL_CRACKED:
+        resultat = TERRAIN_EMPTY;
+        break;
+    
     case TERRAIN_EMPTY:
         resultat = TERRAIN_EMPTY;
         break;
@@ -141,12 +134,10 @@ TerrainType result_explosion(TerrainType terrain)
         resultat = TERRAIN_RUBBLE;
         break;
     }
-
     return resultat;
 }
 
-static void explosion_direction_portee(
-    Grid *grid, Joueur *j, Position p, short sens, int portee);
+static void explosion_direction_portee(Grid *grid, Joueur *j, Position p, short sens, int portee);
 
 /** @brief Propage une explosion sur les quatre axes.
  *  @param grid Grille modifiee.
@@ -154,15 +145,12 @@ static void explosion_direction_portee(
  *  @param p Centre de l'explosion.
  *  @param portee Portee en cases.
  */
-static void explosion_portee(
-    Grid *grid, Joueur *j, Position p, int portee)
-{
+static void explosion_portee(Grid *grid, Joueur *j, Position p, int portee){
     short sens;
-
-    for (sens = 1; sens <= 4; sens++)
+    for (sens = 1; sens <= 4; sens++){
         explosion_direction_portee(grid, j, p, sens, portee);
+    }
 }
-
 /** @brief Propage une branche d'explosion dans une direction.
  *  @param grid Grille modifiee.
  *  @param j Joueur auquel attribuer les destructions.
@@ -170,32 +158,25 @@ static void explosion_portee(
  *  @param sens Direction numerotee de 1 a 4.
  *  @param portee Nombre maximal de cases a parcourir.
  */
-static void explosion_direction_portee(
-    Grid *grid, Joueur *j, Position p, short sens, int portee)
-{
-    int dx = 0;
-    int dy = 0;
-    int i;
-    int x;
-    int y;
-    int continuer = 1;
+static void explosion_direction_portee(Grid *grid, Joueur *j, Position p, short sens, int portee){
+    int direction_x = 0, direction_y = 0, i, x, y, continuer = 1;
 
     switch (sens) {
 
     case 1:
-        dx = -1;
+        direction_x = -1;
         break;
 
     case 2:
-        dx = 1;
+        direction_x = 1;
         break;
 
     case 3:
-        dy = 1;
+        direction_y = 1;
         break;
 
     case 4:
-        dy = -1;
+        direction_y = -1;
         break;
 
     default:
@@ -207,30 +188,24 @@ static void explosion_direction_portee(
         x = p.x + dx * i;
         y = p.y + dy * i;
 
-        if (x < 0 || x >= grid->width ||
-            y < 0 || y >= grid->height) {
-
+        if (x < 0 || x >= grid->width || y < 0 || y >= grid->height){
             continuer = 0;
 
-        } else if (grid->cells[y][x].terrain ==
-                   TERRAIN_WALL_INDESTRUCTIBLE) {
-
+        } 
+        else if (grid->cells[y][x].terrain == TERRAIN_WALL_INDESTRUCTIBLE){
             continuer = 0;
+        } 
+        else {
+            grid->cells[y][x].explosion_timer = EXPLOSION_DURATION_FRAMES;
 
-        } else {
-
-            grid->cells[y][x].explosion_timer =
-                EXPLOSION_DURATION_FRAMES;
-
-            if (grid->cells[y][x].bombe.etat == BOMBE_ACTIVE)
+            if (grid->cells[y][x].bombe.etat == BOMBE_ACTIVE){
                 grid->cells[y][x].bombe.touche = BOMBE_TOUCHE;
+            }
 
-            if (grid->cells[y][x].terrain == TERRAIN_WALL_EXPLOSIVE) {
-
+            if (grid->cells[y][x].terrain == TERRAIN_WALL_EXPLOSIVE){
                 Position centre;
-
+                
                 grid->cells[y][x].terrain = TERRAIN_EMPTY;
-
                 j->score += 100;
 
                 centre.x = x;
@@ -240,26 +215,20 @@ static void explosion_direction_portee(
 
                 continuer = 0;
 
-            } else if (grid->cells[y][x].terrain != TERRAIN_EMPTY &&
-                       grid->cells[y][x].terrain != TERRAIN_RUBBLE) {
+            } 
+            else if (grid->cells[y][x].terrain != TERRAIN_EMPTY && grid->cells[y][x].terrain != TERRAIN_RUBBLE){
 
                 TerrainType terrain = grid->cells[y][x].terrain;
 
-                grid->cells[y][x].terrain =
-                    result_explosion(terrain);
+                grid->cells[y][x].terrain = result_explosion(terrain);
 
-                if (terrain == TERRAIN_WALL_CRACKED) {
-
+                if (terrain == TERRAIN_WALL_CRACKED){
                     Position cible;
-
                     cible.x = x;
                     cible.y = y;
-
                     faire_apparaitre_bonus(grid, cible);
-
                     j->score += 100;
                 }
-
                 continuer = 0;
             }
         }
@@ -272,16 +241,12 @@ static void explosion_direction_portee(
  *  @param p Position de la bombe.
  *  @param sens Direction numerotee de 1 a 4.
  */
-void explosion_direction(
-    Grid *grid, Joueur *j, Position p, short sens)
-{
+void explosion_direction(Grid *grid, Joueur *j, Position p, short sens){
     int portee;
 
-    if (p.x >= 0 && p.x < grid->width &&
-        p.y >= 0 && p.y < grid->height) {
+    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height){
 
-        portee =
-            grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
+        portee = grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
 
         explosion_direction_portee(grid, j, p, sens, portee);
     }
@@ -292,15 +257,12 @@ void explosion_direction(
  *  @param j Joueur auquel attribuer les destructions.
  *  @param p Position de la bombe.
  */
-void explosion(Grid *grid, Joueur *j, Position p)
-{
+void explosion(Grid *grid, Joueur *j, Position p){
     int portee;
 
-    if (p.x >= 0 && p.x < grid->width &&
-        p.y >= 0 && p.y < grid->height) {
+    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height){
 
-        portee =
-            grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
+        portee = grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion;
 
         explosion_portee(grid, j, p, portee);
     }
@@ -310,28 +272,24 @@ void explosion(Grid *grid, Joueur *j, Position p)
  *  @param grid Grille dont les bombes et explosions sont mises a jour.
  *  @param j Joueur dont l'etat et les compteurs peuvent changer.
  */
-void gerer_bombes(Grid *grid, Joueur *j)
-{
-    int x;
-    int y;
+void gerer_bombes(Grid *grid, Joueur *j){
+    int x, y;
 
     /* Gestion des durees d'explosion */
-    for (y = 0; y < grid->height; y++) {
+    for (y = 0; y < grid->height; y++){
+        for (x = 0; x < grid->width; x++){
 
-        for (x = 0; x < grid->width; x++) {
-
-            if (grid->cells[y][x].explosion_timer > 0)
+            if (grid->cells[y][x].explosion_timer > 0){
                 grid->cells[y][x].explosion_timer--;
+            }
         }
     }
 
     /* Gestion des explosions */
     for (y = 0; y < grid->height; y++) {
-
         for (x = 0; x < grid->width; x++) {
 
-            if (grid->cells[y][x].bombe.etat == BOMBE_ACTIVE &&
-                verif_explosion(grid->cells[y][x].bombe)) {
+            if (grid->cells[y][x].bombe.etat == BOMBE_ACTIVE && verif_explosion(grid->cells[y][x].bombe)){
 
                 Position p;
                 int portee;
@@ -339,35 +297,29 @@ void gerer_bombes(Grid *grid, Joueur *j)
                 p.x = x;
                 p.y = y;
 
-                portee =
-                    grid->cells[y][x].bombe.niv_explosion.taille_explosion;
+                portee = grid->cells[y][x].bombe.niv_explosion.taille_explosion;
 
-                if (grid->cells[y][x].bombe.type == BOMBE_TYPE_PUISSANTE)
-
+                if (grid->cells[y][x].bombe.type == BOMBE_TYPE_PUISSANTE){
                     explosion_puissante(grid, j, p, portee);
+                }
 
-                else if (grid->cells[y][x].bombe.type == BOMBE_TYPE_CARREE)
-
+                else if (grid->cells[y][x].bombe.type == BOMBE_TYPE_CARREE){
                     explosion_carre(grid, j, p, portee);
-
-                else
-
+                }
+                else{
                     explosion(grid, j, p);
-
+                }
                 grid->cells[y][x].bombe.etat = BOMBE_INACTIVE;
 
-                if (grid->cells[y][x].bombe.joueur_id == j->id &&
-                    j->nb_bombe_active > 0)
-
+                if (grid->cells[y][x].bombe.joueur_id == j->id && j->nb_bombe_active > 0){
                     j->nb_bombe_active--;
+                }
             }
         }
     }
 
     /* Verification de la mort du joueur */
-    if (j->p.x >= 0 && j->p.x < grid->width &&
-        j->p.y >= 0 && j->p.y < grid->height &&
-        grid->cells[j->p.y][j->p.x].explosion_timer > 0)
-
+    if (j->p.x >= 0 && j->p.x < grid->width && j->p.y >= 0 && j->p.y < grid->height && grid->cells[j->p.y][j->p.x].explosion_timer > 0){
         j->etat = JOUEUR_MORT;
+    }
 }
