@@ -58,8 +58,8 @@ static void explosion_puissante_direction(Grid *grid, Joueur *j, Position p, sho
     for (i = 0; i <= portee && continuer; i++){
         TerrainType terrain;
 
-        x = p.x + dx * i;
-        y = p.y + dy * i;
+        x = p.x + direction_x * i;
+        y = p.y + direction_y * i;
 
         if (x < 0 || x >= grid->width || y < 0 || y >= grid->height){
             continuer = 0;
