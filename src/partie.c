@@ -69,7 +69,7 @@ static int afficher_frame(
         joueur_y = joueur->p.y * TAILLE_CASE;
     }
 
-    afficher_joueur(*joueur, *assets, joueur_x, joueur_y);
+    afficher_joueur(Joueur *joueur, Assets_Grille assets, joueur_x, joueur_y);
 
     /* Fait avancer l'animation . */
     if (animation->active) {
@@ -372,7 +372,6 @@ void jouer_partie(
 
         /* Met a jour les bombes et verifie la mort ou la victoire. */
         if (!quitter) {
-<<<<<<< HEAD
 
             gerer_bombes(grille, joueur);
 
@@ -420,11 +419,9 @@ void jouer_partie(
                 delai_deplacement = 0;
                 animation_active = 0;
             }
-=======
             gerer_fin_de_frame(
                 grille, joueur, &quitter, &niveau, &debut_jeu,
                 &temps_jeu, &delai_deplacement, &animation);
->>>>>>> 98c2f0b70af41dda02ed237fe579b5d87abdddb9
         }
 
         attendre_fin_de_frame(debut);
