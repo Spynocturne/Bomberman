@@ -33,10 +33,8 @@ void init_joueur(Joueur*j){
 int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depasse les limites du terrain */
     int valide = 0;
 
-    if (p.x >= 0 && p.x < grid->width &&
-        p.y >= 0 && p.y < grid->height &&
-        grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE) {
-        switch (grid->cells[p.y][p.x].terrain) {
+    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height && grid->cells[p.y][p.x].bombe.etat == BOMBE_INACTIVE){
+        switch (grid->cells[p.y][p.x].terrain){
             case TERRAIN_EMPTY:
                 valide = 1;
                 break;
@@ -60,7 +58,6 @@ int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depas
                 break;
         }
     }
-
     return valide;
 }
 
@@ -71,7 +68,7 @@ int deplacement_valide(Grid*grid, Position p){ /* verifie que le joueur ne depas
  *  @param y Decalage vertical.
  *  @return 1 si la position a change, 0 si le deplacement est bloque.
  */
-int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
+int avancer_joueur(Grid *grid, Joueur *j, int x, int y){
     Position p;
     int deplacement_possible = 0; /* Par defaut le deplacement est impossible */
 
@@ -80,12 +77,11 @@ int avancer_joueur(Grid *grid, Joueur *j, int x, int y) {
     p.y = j->p.y + y;
 
     /* Verifie si le déplacement est possible */
-    if (deplacement_valide(grid, p) == 1) {
+    if (deplacement_valide(grid, p) == 1){
         j->p.x = p.x;
         j->p.y = p.y;
         ajout_bonus(grid, j);
         deplacement_possible = 1;
     }
-
     return deplacement_possible;
 }
