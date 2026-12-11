@@ -21,7 +21,7 @@
 
 /**
  * @file partie.c
- * @brief Boucle d'execution, rendu et mise a jour d'une partie.
+ * @brief Boucle de jeu mise a jour pendant la partie.
  */
 
 /* Nombre d'images entre deux deplacements. */
@@ -31,15 +31,6 @@
 /* Duree maximale d'une partie en secondes. */
 #define TEMPS_LIMITE 300 /*5min*/
 
-/**
- * @brief Etat de l'interpolation du joueur entre deux cases.
- */
-typedef struct {
-    int active;
-    int frame;
-    int depart_x;
-    int depart_y;
-} Animation_Joueur;
 
 /**
  * @brief Dessine la grille, le joueur, le score et le temps de jeu.
@@ -80,7 +71,7 @@ static int afficher_frame(
 
     afficher_joueur(*joueur, *assets, joueur_x, joueur_y);
 
-    /* Fait avancer l'animation apres avoir dessine son image courante. */
+    /* Fait avancer l'animation . */
     if (animation->active) {
         animation->frame++;
         if (animation->frame > ANIMATION_DEPLACEMENT_FRAMES) {
@@ -88,7 +79,7 @@ static int afficher_frame(
         }
     }
 
-    /* Met a jour les informations affichees autour de la grille. */
+    /* Met a jour les information de la grille. */
     afficher_score_joueur(joueur->score);
     temps_jeu = (int)difftime(time(NULL), debut_jeu);
     afficher_timer(temps_jeu);
@@ -138,7 +129,7 @@ static void gerer_deplacement(
     int deplacement_y = 0;
     int deplacement_demande = 0;
 
-    /* Respecte le delai et donne la priorite aux fleches sur ZQSD. */
+    /* Respecte le delai des déplacement (zqsd prio). */
     if (*delai_deplacement > 0) {
         (*delai_deplacement)--;
     } else if (MLV_get_keyboard_state(MLV_KEYBOARD_UP) == MLV_PRESSED) {
@@ -168,7 +159,7 @@ static void gerer_deplacement(
     }
 
     if (deplacement_demande) {
-        /* Garde la position de depart pour animer le trajet vers la cible. */
+        /* Garde la position de depart pour l'animation du trajet vers la case cible. */
         animation->depart_x = joueur->p.x * TAILLE_CASE;
         animation->depart_y = joueur->p.y * TAILLE_CASE;
 
@@ -183,9 +174,9 @@ static void gerer_deplacement(
 
 /**
  * @brief Affiche et traite le menu pause de la partie.
- * @param grille Grille courante, potentiellement remplacee au chargement.
- * @param joueur Joueur courant, potentiellement remplace au chargement.
- * @param emplacement Emplacement de sauvegarde courant.
+ * @param grille Grille de jeu.
+ * @param joueur Joueur principale .
+ * @param emplacement Emplacement de sauvegarde.
  * @param delai_deplacement Delai de deplacement a reinitialiser si necessaire.
  * @param animation Animation a arreter apres un chargement.
  * @param debut_jeu Heure de debut, decalee pour exclure la pause du timer.
@@ -212,7 +203,7 @@ static int gerer_pause(
         action_pause = afficher_menu_pause(message);
 
         if (action_pause == PAUSE_REPRENDRE) {
-            /* La reprise ferme le menu sans autre modification. */
+            /* La reprise ferme le menu sans modification. */
             menu_pause_actif = 0;
         } else if (action_pause == PAUSE_SAUVEGARDER) {
             /* Le message indique le resultat dans le menu suivant. */
@@ -229,7 +220,7 @@ static int gerer_pause(
                 message = "Sauvegarde annulee.";
             }
         } else if (action_pause == PAUSE_CHARGER) {
-            /* Un chargement remplace l'etat courant et annule le deplacement. */
+            /* Un chargement remplace l'etat actuel et annule le deplacement. */
             nouvel_emplacement =
                 afficher_menu_charger_partie(grille, joueur);
 
@@ -242,14 +233,14 @@ static int gerer_pause(
                 message = "Chargement annule.";
             }
         } else if (action_pause == PAUSE_MENU_PRINCIPAL) {
-            /* Signale a la boucle principale qu'elle doit se terminer. */
+            /* Signale a la boucle principale l'arret de jeu. */
             menu_pause_actif = 0;
             quitter = 1;
         }
     }
 
     if (!quitter) {
-        /* Exclut la pause de la duree des bombes et du chronometre. */
+        /* Exclut la pause de la duree des bombes et du chronometre pour un vrai temp de jeu */
         decaler_horloges_bombes(grille, time(NULL) - debut_pause);
         *debut_jeu += time(NULL) - debut_pause;
     }
@@ -268,15 +259,8 @@ static int gerer_pause(
  * @param delai_deplacement Delai de deplacement, remis a zero apres une victoire.
  * @param animation Animation du joueur, arretee apres une victoire.
  */
-static void gerer_fin_de_frame(
-    Grid *grille,
-    Joueur *joueur,
-    int *quitter,
-    int *niveau,
-    time_t *debut_jeu,
-    int *temps_jeu,
-    int *delai_deplacement,
-    Animation_Joueur *animation)
+static void gerer_fin_de_frame(Grid *grille, Joueur *joueur,int *quitter,int *niveau, 
+    time_t *debut_jeu, int *temps_jeu, int *delai_deplacement, Animation_Joueur *animation)
 {
     /* Les bombes peuvent modifier l'etat du joueur ou terminer un niveau. */
     gerer_bombes(grille, joueur);
@@ -353,14 +337,14 @@ void jouer_partie(
     time_t debut_jeu;
     struct timespec debut;
 
-    /* Charge les ressources puis demarre le chronometre de la partie. */
+    /* Charge les images puis demarre le chronometre de la partie. */
     charger_assets_grille(assets);
     debut_jeu = time(NULL);
 
     while (!quitter) {
         clock_gettime(CLOCK_REALTIME, &debut);
 
-        /* Dessine la grille et recupere le temps de jeu courant. */
+        /* Dessine la grille et recupere le temps de jeu. */
         temps_jeu = afficher_frame(
             grille, joueur, assets, &animation, debut_jeu);
 

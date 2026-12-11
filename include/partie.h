@@ -10,6 +10,17 @@
 #include "affichage_grille.h"
 
 /**
+ * @brief Etat du joueur entre deux cases.
+ */
+typedef struct {
+    int active;
+    int frame;
+    int depart_x;
+    int depart_y;
+} Animation_Joueur;
+
+
+/**
  * @brief Execute une partie jusqu'a la sortie, la defaite ou la fin du temps.
  * @param grille Grille de jeu modifiee pendant la partie.
  * @param joueur Joueur dont l'etat et le score sont mis a jour.
