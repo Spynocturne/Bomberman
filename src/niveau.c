@@ -91,6 +91,5 @@ int compte_bloc(Grid *grid){
             }
         }
     }
-
     return compter;
 }
