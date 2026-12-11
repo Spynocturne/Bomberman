@@ -211,7 +211,7 @@ static void explosion_direction_portee(Grid *grid, Joueur *j, Position p, short 
                 centre.x = x;
                 centre.y = y;
 
-                explosion_portee(grid, j, centre, portee);
+                explosion_mur(grid, j, centre);
 
                 continuer = 0;
 
@@ -322,4 +322,8 @@ void gerer_bombes(Grid *grid, Joueur *j){
     if (j->p.x >= 0 && j->p.x < grid->width && j->p.y >= 0 && j->p.y < grid->height && grid->cells[j->p.y][j->p.x].explosion_timer > 0){
         j->etat = JOUEUR_MORT;
     }
+}
+
+void explosion_mur(Grid *grid, Joueur *j, Position p) {
+    explosion_portee(grid, j, p, 1);
 }
