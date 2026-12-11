@@ -38,6 +38,8 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     assets->mur_destructible = MLV_load_image("assets/H_bloc_destructible.png");
 
+    assets->mur_explosif = MLV_load_image("assets/H_bloc_explosif.png");
+
     assets->sol = MLV_load_image("assets/H_bloc_sol.png");
 
     assets->personnage = MLV_load_image("assets/Personnage.png");
@@ -68,6 +70,10 @@ void charger_assets_grille(Assets_Grille *assets) {
 
     if (assets->mur_destructible != NULL){
         MLV_resize_image(assets->mur_destructible, TAILLE_CASE, TAILLE_CASE);
+    }
+
+    if (assets->mur_explosif != NULL){
+        MLV_resize_image(assets->mur_explosif, TAILLE_CASE, TAILLE_CASE);
     }
 
     if (assets->sol != NULL){
@@ -187,7 +193,12 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
                     break;
 
                 case TERRAIN_WALL_EXPLOSIVE:
-                    MLV_draw_filled_rectangle(col * TAILLE_CASE, ligne * TAILLE_CASE, TAILLE_CASE, TAILLE_CASE, MLV_COLOR_RED);
+                    if (assets.mur_explosif != NULL) {
+                        MLV_draw_image(assets.mur_explosif, col * TAILLE_CASE, ligne * TAILLE_CASE);
+                    }
+                    else {
+                        MLV_draw_filled_rectangle(col * TAILLE_CASE, ligne * TAILLE_CASE, TAILLE_CASE, TAILLE_CASE, MLV_COLOR_RED);
+                    }
                     break;
 
                 case TERRAIN_RUBBLE:
@@ -291,6 +302,10 @@ void liberer_assets_grille(Assets_Grille *assets) {
 
     if (assets->mur_destructible != NULL){
         MLV_free_image(assets->mur_destructible);
+    }
+
+    if (assets->mur_explosif != NULL){
+        MLV_free_image(assets->mur_explosif);
     }
 
     if (assets->sol != NULL){

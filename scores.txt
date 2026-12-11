@@ -1,10 +1,10 @@
+ok 24200
 Yas 24040
+y 9600
 enfin 7400
 test 6600
 Yas 5700
 c 4000
 Hugo 3800
+ok 3600
 oups 3500
-yas 2900
-Salut 1800
-ggg 600

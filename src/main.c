@@ -29,7 +29,7 @@ int main(){
     Joueur joueur; 
     
     /* initialisation des assets par defaut NULL */
-    Assets_Grille assets = {NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL};
+    Assets_Grille assets = {NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL};
     int choix, quitter = 0, emplacement = 1, nouvel_emplacement, x, y;
 
     /* initialise le classement des scores */

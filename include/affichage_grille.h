@@ -25,6 +25,7 @@
 typedef struct {
     MLV_Image *mur_indestructible; /**< Image des murs indestructibles. */
     MLV_Image *mur_destructible;   /**< Image des murs destructibles. */
+    MLV_Image *mur_explosif;       /**< Image des murs explosif. */
     MLV_Image *sol;                /**< Image des cases vides. */
     MLV_Image *personnage;         /**< Image du personnage joueur. */
     MLV_Image *bombe;              /**< Image d'une bombe normale. */
