@@ -84,6 +84,6 @@ void liberer_assets_grille(Assets_Grille *assets);
  * @param x Abscisse d'affichage en pixels.
  * @param y Ordonnee d'affichage en pixels.
  */
-void afficher_joueur(Joueur j, Assets_Grille assets, int x, int y);
+void afficher_joueur( Assets_Grille assets, int x, int y);
 
 #endif
