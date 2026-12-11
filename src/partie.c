@@ -390,7 +390,6 @@ void jouer_partie(Grid *grille, Joueur *joueur, Assets_Grille *assets, int *empl
                 joueur->nb_special_destruction=0;
                 joueur->nb_special_square=0;
                 joueur->explosion.taille_explosion = 2;
-                joueur->rayon_bombe_carre = 2;
 
                 /* Le joueur reste vivant */
                 joueur->etat = JOUEUR_VIVANT;

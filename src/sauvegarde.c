@@ -10,7 +10,7 @@
 /**
  * @brief Enregistre la grille et le joueur dans un emplacement de sauvegarde.
  *
- * Ecrit la version du format, la date de sauvegarde, les dimensions de la
+ * Ecrit la version 4 du format, la date de sauvegarde, les dimensions de la
  * grille, les caracteristiques du joueur et les donnees de chaque case.
  *
  * @param[in] grille Grille dont l'etat doit etre sauvegarde.
@@ -56,7 +56,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement){
     }
 
     /* enregistre la version de la sauvegarde */
-    if (valide && fprintf(fichier, "3\n") < 0){
+    if (valide && fprintf(fichier, "4\n") < 0){
         valide = 0;
     }
 
@@ -73,11 +73,11 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement){
         valide = 0;
 
     /* on enregistre chaque coordonne de chaque case */
-    if (valide && fprintf(fichier, "%d %d %d %d %d %d %d %d %d %d %d\n",
+    if (valide && fprintf(fichier, "%d %d %d %d %d %d %d %d %d %d\n",
         joueur->id, joueur->p.x, joueur->p.y, joueur->nb_bombe_active,
         joueur->nb_bombe_max, joueur->nb_special_destruction,
         joueur->nb_special_square, joueur->explosion.taille_explosion,
-        joueur->rayon_bombe_carre, joueur->etat, joueur->score) < 0)
+        joueur->etat, joueur->score) < 0)
         valide = 0;
 
     for (ligne = 0; valide && ligne < grille->height; ligne++) {
@@ -106,12 +106,14 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement){
 /**
  * @brief Charge une sauvegarde dans la grille et le joueur fournis.
  *
- * Accepte les versions 1, 2 et 3 du format. Les anciennes versions ne
- * contenant pas certaines donnees sont completees avec des valeurs par
- * defaut. Les structures fournies ne sont mises a jour qu'apres la lecture
- * complete du fichier. Le temps ecoule depuis la sauvegarde est ajoute a
- * l'heure de pose des bombes actives pour suspendre leur compte a rebours
- * pendant que la partie n'est pas chargee.
+ * Accepte les versions 1 a 4 du format. Les versions 2 et 3 contiennent une
+ * ancienne valeur de portee propre aux bombes carrees, qui est ignoree ; la
+ * version 4 utilise uniquement la portee d'explosion du joueur. Les champs
+ * absents des anciennes versions sont completes avec des valeurs par defaut.
+ * Les structures fournies ne sont mises a jour qu'apres la lecture complete
+ * du fichier. Le temps ecoule depuis la sauvegarde est ajoute a l'heure de
+ * pose des bombes actives pour suspendre leur compte a rebours pendant que la
+ * partie n'est pas chargee.
  *
  * @param[out] grille Grille qui recevra l'etat restaure.
  * @param[out] joueur Joueur qui recevra les caracteristiques restaurees.
@@ -127,7 +129,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     int ligne, col, valide = 1;
     int version, largeur, hauteur, bordures;
     int id, x, y, bombes_actives, bombes_max;
-    int special_destruction, special_square, explosion, rayon;
+    int special_destruction, special_square, explosion, champ_obsolete;
     int score, etat_joueur;
     int terrain, bonus, joueur_id, explosion_timer;
     int id_bombe, heure_bombe, etat_bombe, type_bombe, taille_bombe, touche_bombe;
@@ -150,7 +152,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     /* recupere la version de la sauvegarde */
     if (valide && fscanf(fichier, "%d", &version) != 1)
         valide = 0;
-    if (valide && (version != 1 && version != 2 && version != 3))
+    if (valide && (version < 1 || version > 4))
         valide = 0;
     if (valide && fscanf(fichier, "%d", &date_sauvegarde) != 1)
         valide = 0;
@@ -170,23 +172,28 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     }
 
     if (valide) {
-        if (version == 3) {
+        if (version == 4) {
+            if (fscanf(fichier, "%d %d %d %d %d %d %d %d %d %d",
+                &id, &x, &y, &bombes_actives, &bombes_max,
+                &special_destruction, &special_square, &explosion,
+                &etat_joueur, &score) != 10) valide = 0;
+        } else if (version == 3) {
+            /* Ignore l'ancien rayon carre lors de la lecture des sauvegardes. */
             if (fscanf(fichier, "%d %d %d %d %d %d %d %d %d %d %d",
                 &id, &x, &y, &bombes_actives, &bombes_max,
                 &special_destruction, &special_square, &explosion,
-                &rayon, &etat_joueur, &score) != 11) valide = 0;
+                &champ_obsolete, &etat_joueur, &score) != 11) valide = 0;
         } else if (version == 2) {
             if (fscanf(fichier, "%d %d %d %d %d %d %d %d %d %d",
                 &id, &x, &y, &bombes_actives, &bombes_max,
                 &special_destruction, &special_square, &explosion,
-                &rayon, &etat_joueur) != 10) valide = 0;
+                &champ_obsolete, &etat_joueur) != 10) valide = 0;
             score = 0;
         } else {
             if (fscanf(fichier, "%d %d %d %d %d %d %d %d %d",
                 &id, &x, &y, &bombes_actives, &bombes_max,
                 &special_destruction, &special_square, &explosion,
                 &etat_joueur) != 9) valide = 0;
-            rayon = RAYON_BOMBE_CARRE_INITIAL;
             score = 0;
         }
     }
@@ -200,13 +207,8 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
         nouveau_joueur.nb_special_destruction = special_destruction;
         nouveau_joueur.nb_special_square = special_square;
         nouveau_joueur.explosion.taille_explosion = explosion;
-        nouveau_joueur.rayon_bombe_carre = rayon;
         nouveau_joueur.etat = etat_joueur;
         nouveau_joueur.score = score;
-
-        /* on remet le rayon par defaut a chaque lancement de niveau */
-        if (rayon < RAYON_BOMBE_CARRE_INITIAL || rayon > MAX_RAYON_BOMBE_CARRE)
-            nouveau_joueur.rayon_bombe_carre = RAYON_BOMBE_CARRE_INITIAL;
 
         if (x < 0 || x >= largeur || y < 0 || y >= hauteur)
             valide = 0;
