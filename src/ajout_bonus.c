@@ -63,9 +63,6 @@ void ajout_bonus(Grid *grid, Joueur *j){
             if (j->explosion.taille_explosion < MAX_EXPLOSION){
                 j->explosion.taille_explosion++;
             }
-            if (j->rayon_bombe_carre < MAX_RAYON_BOMBE_CARRE) {
-                j->rayon_bombe_carre++;
-            }
             break;
         case BONUS_SPECIAL_DESTRUCTION:
             if (j->nb_special_destruction < MAX_BOMBS){

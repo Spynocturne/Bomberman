@@ -13,8 +13,8 @@
  * Ecrit la version du format, la date de sauvegarde, les dimensions de la
  * grille, les caracteristiques du joueur et les donnees de chaque case.
  *
- * @param[in] grille Grille dont l'etat doit etre enregistre.
- * @param[in] joueur Joueur dont les caracteristiques doivent etre enregistrees.
+ * @param[in] grille Grille dont l'etat doit etre sauvegarde.
+ * @param[in] joueur Joueur dont les caracteristiques doivent etre sauvegardees.
  * @param[in] emplacement Numero d'emplacement, compris entre 1 et NB_SAUVEGARDES.
  * @return 1 si l'ecriture et la fermeture du fichier reussissent, 0 sinon.
  *
@@ -110,7 +110,8 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
  * @param[out] grille Grille qui recevra l'etat restaure.
  * @param[out] joueur Joueur qui recevra les caracteristiques restaurees.
  * @param[in] emplacement Numero d'emplacement, compris entre 1 et NB_SAUVEGARDES.
- * @return 1 si la lecture et la fermeture du fichier reussissent, 0 sinon.
+ * @return 1 si la lecture et la fermeture du fichier reussissent, 0 si
+ *         l'emplacement est invalide ou si une operation de lecture echoue.
  */
 int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 {

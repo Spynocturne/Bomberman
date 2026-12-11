@@ -55,10 +55,6 @@ static void poser_bombe_type(Grid *grid, Joueur *j, Position p, BombeType type){
         grid->cells[p.y][p.x].bombe.touche = BOMBE_NON_TOUCHE;
         grid->cells[p.y][p.x].bombe.niv_explosion = j->explosion;
 
-        if (type == BOMBE_TYPE_CARREE) {
-            grid->cells[p.y][p.x].bombe.niv_explosion.taille_explosion = j->rayon_bombe_carre;
-        }
-
         j->nb_bombe_active++;
 
         if (type == BOMBE_TYPE_PUISSANTE){
