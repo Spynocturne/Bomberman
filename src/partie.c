@@ -111,11 +111,8 @@ static void gerer_action(ToucheClavier touche, Grid *grille, Joueur *joueur)
  * @param delai_deplacement Delai restant avant le prochain deplacement.
  * @param animation Etat de l'animation a initialiser en cas de deplacement valide.
  */
-static void gerer_deplacement(
-    Grid *grille,
-    Joueur *joueur,
-    int *delai_deplacement,
-    Animation_Joueur *animation)
+static void gerer_deplacement(Grid *grille, Joueur *joueur,
+    int *delai_deplacement, Animation_Joueur *animation)
 {
     int deplacement_x = 0;
     int deplacement_y = 0;
@@ -174,14 +171,9 @@ static void gerer_deplacement(
  * @param debut_jeu Heure de debut, decalee pour exclure la pause du timer.
  * @return 1 si le joueur demande le retour au menu principal, 0 sinon.
  */
-static int gerer_pause(
-    Grid *grille,
-    Joueur *joueur,
-    int *emplacement,
-    int *delai_deplacement,
-    Animation_Joueur *animation,
-    time_t *debut_jeu)
-{
+static int gerer_pause(Grid *grille, Joueur *joueur, int *emplacement,
+    int *delai_deplacement, Animation_Joueur *animation,time_t *debut_jeu){
+
     choix_pause action_pause;
     char *message = NULL;
     time_t debut_pause = time(NULL);
@@ -252,8 +244,8 @@ static int gerer_pause(
  * @param animation Animation du joueur, arretee apres une victoire.
  */
 static void gerer_fin_de_frame(Grid *grille, Joueur *joueur,int *quitter,int *niveau, 
-    time_t *debut_jeu, int *temps_jeu, int *delai_deplacement, Animation_Joueur *animation)
-{
+    time_t *debut_jeu, int *temps_jeu, int *delai_deplacement, Animation_Joueur *animation){
+
     /* Les bombes peuvent modifier l'etat du joueur ou terminer un niveau. */
     gerer_bombes(grille, joueur);
 
@@ -286,6 +278,7 @@ static void gerer_fin_de_frame(Grid *grille, Joueur *joueur,int *quitter,int *ni
  * @brief Limite la cadence de rendu a environ 60 images par seconde.
  * @param debut Instant auquel le traitement de l'image a commence.
  */
+ /*struct timespec appartien a time.h*/
 static void attendre_fin_de_frame(struct timespec debut)
 {
     struct timespec fin;
