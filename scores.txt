@@ -1,8 +1,12 @@
+<<<<<<< HEAD
 df 20800
 zqf 19000
 xcvbn 16800
 fgd 13200
 z 8600
+=======
+ok 7800
+>>>>>>> 2e36ea0937a8afef0095cb30fb102b20a6ec28d0
 lol 4400
 qs 1200
 test 400
