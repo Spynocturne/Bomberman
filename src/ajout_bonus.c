@@ -24,9 +24,24 @@ BonusType bonus_present(const Grid *grid, Position p){
  *  @param grid Grille modifiee si un bonus apparait.
  *  @param p Position candidate.
  */
-void faire_apparaitre_bonus(Grid *grid, Position p){
-    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height && grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY && grid->cells[p.y][p.x].bonus == BONUS_NONE && rand() % 100 < BONUS_PROBABILITY){
-        grid->cells[p.y][p.x].bonus = (BonusType)(BONUS_MORE_BOMBS + rand() % 4);
+void faire_apparaitre_bonus(Grid *grid, Position p) {
+    if (p.x >= 0 && p.x < grid->width && p.y >= 0 && p.y < grid->height && grid->cells[p.y][p.x].terrain == TERRAIN_EMPTY && grid->cells[p.y][p.x].bonus == BONUS_NONE &&
+        rand() % 100 < BONUS_PROBABILITY) {
+
+        int tirage = rand() % 100;
+
+        if (tirage < 30){
+            grid->cells[p.y][p.x].bonus = BONUS_MORE_BOMBS;
+        }
+        else if (tirage < 60){
+            grid->cells[p.y][p.x].bonus = BONUS_MORE_EXPLOSION;
+        }
+        else if (tirage < 85){
+            grid->cells[p.y][p.x].bonus = BONUS_SPECIAL_DESTRUCTION;
+        }
+        else{
+            grid->cells[p.y][p.x].bonus = BONUS_SPECIAL_SQUARE;
+        }
     }
 }
 
@@ -47,6 +62,9 @@ void ajout_bonus(Grid *grid, Joueur *j){
         case BONUS_MORE_EXPLOSION:
             if (j->explosion.taille_explosion < MAX_EXPLOSION){
                 j->explosion.taille_explosion++;
+            }
+            if (j->rayon_bombe_carre < MAX_RAYON_BOMBE_CARRE) {
+                j->rayon_bombe_carre++;
             }
             break;
         case BONUS_SPECIAL_DESTRUCTION:

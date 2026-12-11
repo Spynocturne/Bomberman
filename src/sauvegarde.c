@@ -10,10 +10,7 @@
  */
 
 /**
- * @brief Ouvre le fichier associe a un emplacement de sauvegarde.
- * @param emplacement Numero de l'emplacement.
- * @param mode Mode d'ouverture transmis a fopen().
- * @return Flux ouvert, ou NULL si l'emplacement est invalide ou le fichier inaccessible.
+ * @brief Ouvre le fichier associe a un emplacement.
  */
 FILE *ouvrir_fichier_sauvegarde(int emplacement, char *mode)
 {
@@ -40,11 +37,7 @@ FILE *ouvrir_fichier_sauvegarde(int emplacement, char *mode)
 
 
 /**
- * @brief Serialise la grille et le joueur dans le fichier choisi.
- * @param grille Grille a enregistrer.
- * @param joueur Joueur a enregistrer.
- * @param emplacement Emplacement de sauvegarde entre 1 et NB_SAUVEGARDES.
- * @return 1 si toutes les donnees sont ecrites et le fichier ferme, 0 sinon.
+ * @brief Sauvegarde la grille et le joueur.
  */
 int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
@@ -83,7 +76,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 
     /* Signature et version */
     if (resultat == 1) {
-        if (fprintf(fichier, "BOMBERMAN\n1\n") < 0) {
+        if (fprintf(fichier, "BOMBERMAN\n2\n") < 0) {
             resultat = 0;
         }
     }
@@ -108,7 +101,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
     /* Informations du joueur */
     if (resultat == 1) {
         if (fprintf(fichier,
-                    "%hd %d %d %hd %hd %hd %hd %hd %d %d\n",
+                    "%hd %d %d %hd %hd %hd %hd %hd %hd %d\n",
                     joueur->id,
                     joueur->p.x,
                     joueur->p.y,
@@ -117,8 +110,8 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
                     joueur->nb_special_destruction,
                     joueur->nb_special_square,
                     joueur->explosion.taille_explosion,
-                    (int)joueur->etat,
-                    joueur->score) < 0) {
+                    joueur->rayon_bombe_carre,
+                    (int)joueur->etat) < 0) {
             resultat = 0;
         }
     }
@@ -163,15 +156,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
 
 
 /**
- * @brief Lit et valide une sauvegarde avant de restaurer la partie.
- *
- * Les donnees sont lues dans des variables temporaires et copiees vers les
- * arguments seulement lorsque le fichier a ete lu et valide avec succes.
- *
- * @param grille Grille recevant les donnees restaurees.
- * @param joueur Joueur recevant les donnees restaurees.
- * @param emplacement Emplacement de sauvegarde entre 1 et NB_SAUVEGARDES.
- * @return 1 si le chargement reussit, 0 en cas d'erreur ou de fichier invalide.
+ * @brief Charge une sauvegarde et restaure la partie.
  */
 int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 {
@@ -209,7 +194,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 
     char signature[20];
 
-    /* Vérification des paramètres */
+    /* Verification des parametres */
     if (grille == NULL || joueur == NULL) {
         resultat = 0;
     }
@@ -239,7 +224,8 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 
     /* Lecture de la version */
     if (resultat == 1) {
-        if (fscanf(fichier, "%d", &version) != 1 || version != 1) {
+        if (fscanf(fichier, "%d", &version) != 1 ||
+            (version != 1 && version != 2)) {
             resultat = 0;
         }
     }
@@ -278,21 +264,58 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 
     /* Lecture des informations du joueur */
     if (resultat == 1) {
-        if (fscanf(fichier, "%hd %d %d %hd %hd %hd %hd %hd %d %d",
-                   &nouveau_joueur.id,
-                   &nouveau_joueur.p.x,
-                   &nouveau_joueur.p.y,
-                   &nouveau_joueur.nb_bombe_active,
-                   &nouveau_joueur.nb_bombe_max,
-                   &nouveau_joueur.nb_special_destruction,
-                   &nouveau_joueur.nb_special_square,
-                   &nouveau_joueur.explosion.taille_explosion,
-                   &etat_joueur,
-                   &nouveau_joueur.score) != 10) {
-            resultat = 0;
+
+        if (version == 2) {
+
+            if (fscanf(fichier, "%hd %d %d %hd %hd %hd %hd %hd %hd %d",
+                       &nouveau_joueur.id,
+                       &nouveau_joueur.p.x,
+                       &nouveau_joueur.p.y,
+                       &nouveau_joueur.nb_bombe_active,
+                       &nouveau_joueur.nb_bombe_max,
+                       &nouveau_joueur.nb_special_destruction,
+                       &nouveau_joueur.nb_special_square,
+                       &nouveau_joueur.explosion.taille_explosion,
+                       &nouveau_joueur.rayon_bombe_carre,
+                       &etat_joueur) != 10) {
+                resultat = 0;
+            }
+
+        } else {
+
+            /* Ancienne sauvegarde version 1 */
+            if (fscanf(fichier, "%hd %d %d %hd %hd %hd %hd %hd %d",
+                       &nouveau_joueur.id,
+                       &nouveau_joueur.p.x,
+                       &nouveau_joueur.p.y,
+                       &nouveau_joueur.nb_bombe_active,
+                       &nouveau_joueur.nb_bombe_max,
+                       &nouveau_joueur.nb_special_destruction,
+                       &nouveau_joueur.nb_special_square,
+                       &nouveau_joueur.explosion.taille_explosion,
+                       &etat_joueur) != 9) {
+                resultat = 0;
+            }
+
+            nouveau_joueur.rayon_bombe_carre =
+                RAYON_BOMBE_CARRE_INITIAL;
         }
     }
 
+    /* Verification du rayon de la bombe carree */
+    if (resultat == 1) {
+
+        if (nouveau_joueur.rayon_bombe_carre <
+                RAYON_BOMBE_CARRE_INITIAL ||
+            nouveau_joueur.rayon_bombe_carre >
+                MAX_RAYON_BOMBE_CARRE) {
+
+            nouveau_joueur.rayon_bombe_carre =
+                RAYON_BOMBE_CARRE_INITIAL;
+        }
+    }
+
+    /* Verification de l'etat du joueur */
     if (resultat == 1) {
         if (etat_joueur < JOUEUR_MORT ||
             etat_joueur > JOUEUR_VIVANT) {
@@ -300,6 +323,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
         }
     }
 
+    /* Verification de la position du joueur */
     if (resultat == 1) {
         if (nouveau_joueur.p.x < 0 ||
             nouveau_joueur.p.x >= largeur ||
@@ -328,6 +352,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
             }
 
             if (resultat == 1) {
+
                 if (terrain < TERRAIN_EMPTY ||
                     terrain > TERRAIN_RUBBLE ||
                     bonus < BONUS_NONE ||
@@ -337,6 +362,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
             }
 
             if (resultat == 1) {
+
                 nouvelle_grille.cells[ligne][col].terrain =
                     (TerrainType)terrain;
 
@@ -352,6 +378,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
 
             /* Lecture de la bombe */
             if (resultat == 1) {
+
                 if (fscanf(fichier, "%hd %ld %d %d %hd %d",
                            &id_bombe,
                            &heure_bombe,
@@ -364,6 +391,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
             }
 
             if (resultat == 1) {
+
                 if (etat_bombe < BOMBE_INACTIVE ||
                     etat_bombe > BOMBE_ACTIVE ||
                     type_bombe < BOMBE_TYPE_NORMALE ||
@@ -375,6 +403,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
             }
 
             if (resultat == 1) {
+
                 nouvelle_grille.cells[ligne][col].bombe.joueur_id =
                     id_bombe;
 

@@ -30,6 +30,7 @@ typedef struct{
     short nb_special_square;       /**< Nombre de bombes speciales carrees dispo. */
         
     Explosion explosion; /**< Portee des bombes du joueur. */
+    short rayon_bombe_carre;
     
     JoueurEtat etat; /**< Etat courant du joueur. */
     int score; /**< Score accumule pendant la partie. */

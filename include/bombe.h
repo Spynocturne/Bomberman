@@ -13,6 +13,8 @@
 #define MIN_BOMBS 1          /**< Nombre initial minimal de bombes posables. */
 #define MAX_EXPLOSION 10     /**< Portee max d'une explosion, en cases. */
 #define MIN_EXPLOSION 1      /**< Portee min d'une explosion, en cases. */
+#define RAYON_BOMBE_CARRE_INITIAL 1
+#define MAX_RAYON_BOMBE_CARRE 2
 
 /** @brief Presence ou absence d'une bombe. */
 typedef enum {
