@@ -26,6 +26,7 @@
 
 /* Nombre d'images entre deux deplacements. */
 #define DELAI_DEPLACEMENT_FRAMES 10
+#define ANIMATION_DEPLACEMENT_FRAMES 8
 
 /* Duree maximale d'une partie en secondes. */
 #define TEMPS_LIMITE 180
@@ -39,6 +40,15 @@ void jouer_partie(
 {
     int quitter = 0;
     int delai_deplacement = 0;
+    int animation_active = 0;
+    int animation_frame = 0;
+    int animation_depart_x = 0;
+    int animation_depart_y = 0;
+    int deplacement_x = 0;
+    int deplacement_y = 0;
+    int deplacement_demande = 0;
+    int joueur_x;
+    int joueur_y;
     int temps_jeu = 0;
     int temps_termine = 0;
 
@@ -73,7 +83,25 @@ void jouer_partie(
 
         afficher_grille(*grille, *assets);
 
-        afficher_joueur(*joueur, *assets);
+        if (animation_active) {
+            joueur_x = animation_depart_x
+                + (joueur->p.x * TAILLE_CASE - animation_depart_x) * animation_frame
+                    / ANIMATION_DEPLACEMENT_FRAMES;
+            joueur_y = animation_depart_y
+                + (joueur->p.y * TAILLE_CASE - animation_depart_y) * animation_frame
+                    / ANIMATION_DEPLACEMENT_FRAMES;
+        } else {
+            joueur_x = joueur->p.x * TAILLE_CASE;
+            joueur_y = joueur->p.y * TAILLE_CASE;
+        }
+        afficher_joueur(*joueur, *assets, joueur_x, joueur_y);
+
+        if (animation_active) {
+            animation_frame++;
+            if (animation_frame > ANIMATION_DEPLACEMENT_FRAMES) {
+                animation_active = 0;
+            }
+        }
 
         /* Affichage du score */
         afficher_score_joueur(joueur->score);
@@ -171,6 +199,7 @@ void jouer_partie(
                         message = "Partie chargee.";
 
                         delai_deplacement = 0;
+                        animation_active = 0;
 
                     } else {
 
@@ -233,59 +262,65 @@ void jouer_partie(
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_UP)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 0, -1);
-
+                deplacement_y = -1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_DOWN)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 0, 1);
-
+                deplacement_y = 1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_LEFT)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, -1, 0);
-
+                deplacement_x = -1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_RIGHT)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 1, 0);
-
+                deplacement_x = 1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_z)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 0, -1);
-
+                deplacement_y = -1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_s)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 0, 1);
-
+                deplacement_y = 1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_q)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, -1, 0);
-
+                deplacement_x = -1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
 
             } else if (MLV_get_keyboard_state(MLV_KEYBOARD_d)
                        == MLV_PRESSED) {
-
-                avancer_joueur(grille, joueur, 1, 0);
-
+                deplacement_x = 1;
+                deplacement_demande = 1;
                 delai_deplacement = DELAI_DEPLACEMENT_FRAMES;
+            }
+
+            if (deplacement_demande) {
+                animation_depart_x = joueur->p.x * TAILLE_CASE;
+                animation_depart_y = joueur->p.y * TAILLE_CASE;
+
+                if (avancer_joueur(grille, joueur, deplacement_x, deplacement_y)) {
+                    animation_frame = 1;
+                    animation_active = 1;
+                }
+
+                deplacement_x = 0;
+                deplacement_y = 0;
+                deplacement_demande = 0;
             }
         }
 
@@ -333,6 +368,7 @@ void jouer_partie(
 
                 /* Reinitialisation du deplacement */
                 delai_deplacement = 0;
+                animation_active = 0;
             }
         }
 

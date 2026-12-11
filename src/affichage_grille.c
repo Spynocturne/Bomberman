@@ -2,7 +2,6 @@
 #include <MLV/MLV_all.h>
 #include "../include/grille.h"
 #include "../include/affichage_grille.h"
-#define TAILLE_CASE 40
 
 /**
  * @file affichage_grille.c
@@ -255,21 +254,21 @@ void afficher_grille(Grid grille, Assets_Grille assets) {
 /**
  * @brief Dessine un joueur a sa position dans la grille.
  *
- * Les coordonnees j.p.x et j.p.y representent des positions de cases. Elles
- * sont multipliees par TAILLE_CASE pour obtenir la position en pixels.
+ * Les coordonnees en pixels permettent aussi d'afficher les positions
+ * intermediaires pendant un deplacement.
  *
  * @param j Joueur a afficher.
  * @param assets Ressources graphiques ; personnage doit etre l'image du joueur.
  *
  * @note Si assets.personnage vaut NULL, un rectangle rouge est dessine.
  */
-void afficher_joueur(Joueur j, Assets_Grille assets) {
+void afficher_joueur(Joueur j, Assets_Grille assets, int x, int y) {
 
     if (assets.personnage != NULL) {
-        MLV_draw_image(assets.personnage, j.p.x * TAILLE_CASE, j.p.y * TAILLE_CASE);
+        MLV_draw_image(assets.personnage, x, y);
     }
     else {
-        MLV_draw_filled_rectangle(j.p.x * TAILLE_CASE + 5, j.p.y * TAILLE_CASE + 5, TAILLE_CASE - 10, TAILLE_CASE - 10, MLV_COLOR_RED);
+        MLV_draw_filled_rectangle(x + 5, y + 5, TAILLE_CASE - 10, TAILLE_CASE - 10, MLV_COLOR_RED);
     }
 }
 

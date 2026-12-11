@@ -14,6 +14,8 @@
 #include "grille.h"
 #include "joueur.h"
 
+#define TAILLE_CASE 40 /**< Taille d'une case de la grille, en pixels. */
+
 /**
  * @brief Ensemble des images necessaires a l'affichage de la grille.
  *
@@ -73,13 +75,14 @@ void liberer_assets_grille(Assets_Grille *assets);
 /**
  * @brief Affiche un joueur sur la grille.
  *
- * La position du joueur est convertie depuis des coordonnees de cases vers
- * des coordonnees en pixels. Si l'image du personnage est absente, un
- * rectangle rouge sert de representation de secours. Les ressources
- * graphiques du joueur sont passees dans le second parametre.
+ * La position du joueur est fournie en pixels pour permettre les deplacements
+ * intermediaires. Si l'image du personnage est absente, un rectangle rouge
+ * sert de representation de secours.
  *
  * @param j Joueur dont la position est affichee.
+ * @param x Abscisse d'affichage en pixels.
+ * @param y Ordonnee d'affichage en pixels.
  */
-void afficher_joueur(Joueur j, Assets_Grille);
+void afficher_joueur(Joueur j, Assets_Grille assets, int x, int y);
 
 #endif
