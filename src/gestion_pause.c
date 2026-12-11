@@ -10,17 +10,15 @@
  * @param grille Grille contenant les bombes a ajuster.
  * @param decalage Duree de pause en secondes.
  */
-void decaler_horloges_bombes(Grid *grille, time_t decalage)
-{
-    int x;
-    int y;
+void decaler_horloges_bombes(Grid *grille, time_t decalage){
+    int x, y;
 
-    for (y = 0; y < grille->height; y++) {
-        for (x = 0; x < grille->width; x++) {
+    for (y = 0; y < grille->height; y++){
+        for (x = 0; x < grille->width; x++){
 
             Bombe *bombe = &grille->cells[y][x].bombe;
 
-            if (bombe->etat == BOMBE_ACTIVE) {
+            if (bombe->etat == BOMBE_ACTIVE){
                 bombe->heure_placement += decalage;
             }
         }
