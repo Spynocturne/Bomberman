@@ -73,4 +73,6 @@ void explosion(Grid *grid, Joueur *j, Position p);
  */
 void gerer_bombes(Grid *grid, Joueur *j);
 
+void explosion_mur(Grid *grid, Joueur *j, Position p);
+
 #endif
