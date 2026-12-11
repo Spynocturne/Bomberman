@@ -20,8 +20,9 @@
  *
  * @warning Le fichier de l'emplacement choisi est remplace s'il existe deja.
  */
-int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
-{
+int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement){
+
+    /* verifie que la grille, le joueur et l'emplacement sont valides */
     FILE *fichier = NULL;
     int ligne, col, valide = 1, heure_bombe, date_sauvegarde;
 
@@ -35,6 +36,7 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
         valide = 0;
     }
 
+    /* ouvre le fichier correspondant a l'emplacement qu'on a choisi */
     if (valide){
         if (emplacement == 1){
             fichier = fopen(FICHIER_SAUVEGARDE_1, "w");
@@ -53,10 +55,12 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
         }
     }
 
+    /* enregistre la version de la sauvegarde */
     if (valide && fprintf(fichier, "3\n") < 0){
         valide = 0;
     }
 
+    /* enregistre la date de la sauvegarde */
     if (valide){
         date_sauvegarde = time(NULL);
         if (fprintf(fichier, "%d\n", date_sauvegarde) < 0){
@@ -64,9 +68,11 @@ int sauvegarder_partie(Grid *grille, Joueur *joueur, int emplacement)
         }
     }
 
+    /* enregistre la taille et les bordures de la grille */
     if (valide && fprintf(fichier, "%d %d %d\n", grille->width, grille->height, grille->has_borders) < 0)
         valide = 0;
 
+    /* on enregistre chaque coordonne de chaque case */
     if (valide && fprintf(fichier, "%d %d %d %d %d %d %d %d %d %d %d\n",
         joueur->id, joueur->p.x, joueur->p.y, joueur->nb_bombe_active,
         joueur->nb_bombe_max, joueur->nb_special_destruction,
@@ -126,6 +132,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
     int id_bombe, heure_bombe, etat_bombe, type_bombe, taille_bombe, touche_bombe;
     int date_sauvegarde, decalage;
 
+    /* verifie que la grille, le joueur et l'emplacement de la sauv sont valides */
     if (grille == NULL || joueur == NULL) valide = 0;
     if (emplacement < 1 || emplacement > NB_SAUVEGARDES)
         valide = 0;
@@ -139,6 +146,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
             valide = 0;
     }
 
+    /* recupere la version de la sauvegarde */
     if (valide && fscanf(fichier, "%d", &version) != 1)
         valide = 0;
     if (valide && (version != 1 && version != 2 && version != 3))
@@ -195,6 +203,7 @@ int charger_partie(Grid *grille, Joueur *joueur, int emplacement)
         nouveau_joueur.etat = etat_joueur;
         nouveau_joueur.score = score;
 
+        /* on remet le rayon par defaut a chaque lancement de niveau */
         if (rayon < RAYON_BOMBE_CARRE_INITIAL || rayon > MAX_RAYON_BOMBE_CARRE)
             nouveau_joueur.rayon_bombe_carre = RAYON_BOMBE_CARRE_INITIAL;
 
