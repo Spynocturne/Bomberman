@@ -1,0 +1,9 @@
+<map id="include/niveau.h" name="include/niveau.h">
+<area shape="rect" id="Node000001" title="Generation des blocs d&#39;un niveau." alt="" coords="104,5,233,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,79,95,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,40,71,81,68,76,136,35"/>
+<area shape="rect" id="Node000003" href="$niveau_8c.html" title="Generation aleatoire du terrain et comptage des blocs." alt="" coords="119,79,219,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,44,171,79,166,79,166,44"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="243,79,337,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,35,271,76,269,81,199,40"/>
+</map>

@@ -1,0 +1,31 @@
+<map id="src/gestion_bombe.c" name="src/gestion_bombe.c">
+<area shape="rect" id="Node000001" title="Pose des bombes et calcul des explosions." alt="" coords="138,5,294,31"/>
+<area shape="rect" id="Node000002" href="$gestion__bombe_8h.html" title="Operations de pose, de declenchement et de gestion des bombes." alt="" coords="96,167,229,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,33,115,51,98,64,84,80,78,98,84,117,98,139,118,157,115,161,94,142,79,120,72,98,79,77,94,60,112,46,153,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="41,475,105,500"/>
+<area shape="poly" id="edge19_Node000001_Node000004" title=" " alt="" coords="169,33,119,52,95,65,72,81,44,105,24,126,12,151,8,185,8,342,13,376,25,409,58,463,53,465,20,412,8,378,3,342,3,185,7,150,20,123,41,101,69,77,92,60,117,47,167,28"/>
+<area shape="rect" id="Node000005" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="309,328,376,353"/>
+<area shape="poly" id="edge14_Node000001_Node000005" title=" " alt="" coords="272,28,328,45,390,73,421,91,449,112,475,137,496,165,504,190,502,214,491,237,473,259,427,296,380,324,378,320,424,292,469,255,486,234,497,213,499,191,491,168,471,140,446,116,418,95,388,77,326,50,270,33"/>
+<area shape="rect" id="Node000008" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="240,255,315,280"/>
+<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="225,30,247,78,267,167,278,241,272,241,262,168,241,80,220,32"/>
+<area shape="rect" id="Node000009" href="$gestion__bombe__special_8h.html" title="Effets speciaux d&#39;explosion des bombes." alt="" coords="93,79,232,119"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="210,32,185,69,181,66,206,29"/>
+<area shape="rect" id="Node000010" href="$ajout__bonus_8h.html" title="Apparition et application des bonus de jeu." alt="" coords="305,174,481,199"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="232,29,290,77,375,162,371,165,286,81,229,33"/>
+<area shape="rect" id="Node000003" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="117,401,195,427"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="165,207,159,388,154,388,159,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="175,206,198,242,230,278,264,302,300,320,298,325,261,307,226,282,193,245,170,208"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="192,205,251,245,248,249,189,209"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="144,429,99,468,96,463,141,425"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="314,356,200,399,198,394,312,351"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="340,401,407,427"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="350,353,365,388,361,390,345,355"/>
+<area shape="rect" id="Node000007" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="229,401,315,427"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="333,356,295,394,291,390,329,352"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="269,282,177,392,173,389,265,279"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="290,279,325,316,321,320,286,282"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="280,281,276,388,270,388,274,280"/>
+<area shape="poly" id="edge13_Node000009_Node000002" title=" " alt="" coords="165,119,165,153,160,153,160,119"/>
+<area shape="poly" id="edge18_Node000010_Node000005" title=" " alt="" coords="392,200,353,316,348,314,387,199"/>
+<area shape="poly" id="edge17_Node000010_Node000008" title=" " alt="" coords="378,202,307,249,304,245,375,197"/>
+</map>

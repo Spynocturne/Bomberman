@@ -1,0 +1,16 @@
+<map id="src/gestion_pause.c" name="src/gestion_pause.c">
+<area shape="rect" id="Node000001" title="Ajustement des fusees apres une pause." alt="" coords="5,5,156,31"/>
+<area shape="rect" id="Node000002" href="$gestion__pause_8h.html" title="Operations necessaires a la suspension temporelle du jeu." alt="" coords="14,79,147,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,31,83,65,78,65,78,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="98,313,162,339"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,119,70,148,64,185,65,226,74,264,87,285,104,303,101,307,83,289,69,266,59,226,59,185,65,147,72,118"/>
+<area shape="rect" id="Node000004" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="131,167,198,192"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="103,117,144,155,140,159,99,121"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="83,240,150,265"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,194,134,230,130,227,155,191"/>
+<area shape="rect" id="Node000006" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="175,240,253,265"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="175,191,200,227,196,230,171,194"/>
+<area shape="rect" id="Node000007" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="277,240,364,265"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="191,190,284,232,282,237,189,194"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="202,267,156,306,153,302,199,263"/>
+</map>

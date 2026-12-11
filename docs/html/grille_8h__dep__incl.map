@@ -1,0 +1,91 @@
+<map id="include/grille.h" name="include/grille.h">
+<area shape="rect" id="Node000001" title="Types et operations de base sur la grille de jeu." alt="" coords="1415,5,1534,31"/>
+<area shape="rect" id="Node000002" href="$affichage__grille_8h.html" title="Interface d&#39;affichage de la grille, des objets et des joueurs." alt="" coords="1447,152,1633,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1488,42,1537,151,1532,153,1483,45"/>
+<area shape="rect" id="Node000003" href="$partie_8h.html" title="Interface de la boucle principale d&#39;une partie." alt="" coords="1345,233,1468,258"/>
+<area shape="poly" id="edge51_Node000001_Node000003" title=" " alt="" coords="1470,44,1413,233,1408,232,1465,43"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="1678,313,1767,339"/>
+<area shape="poly" id="edge58_Node000001_Node000004" title=" " alt="" coords="1548,24,1722,48,1829,66,1939,88,2045,115,2139,146,2214,182,2243,202,2264,224,2272,245,2270,257,2263,267,2237,281,2188,292,2049,309,1892,320,1768,326,1768,320,1892,315,2048,303,2187,286,2235,276,2260,263,2265,254,2267,246,2259,227,2239,206,2212,187,2137,151,2044,120,1938,93,1828,71,1722,53,1547,30"/>
+<area shape="rect" id="Node000005" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="1210,313,1305,339"/>
+<area shape="poly" id="edge60_Node000001_Node000005" title=" " alt="" coords="1461,43,1268,315,1263,312,1456,40"/>
+<area shape="rect" id="Node000006" href="$affichage__grille_8c.html" title="Implementation des fonctions d&#39;affichage de la grille." alt="" coords="1594,233,1750,258"/>
+<area shape="poly" id="edge53_Node000001_Node000006" title=" " alt="" coords="1511,35,1579,82,1615,114,1646,151,1658,172,1666,194,1673,232,1668,233,1660,195,1653,174,1642,153,1612,117,1576,86,1508,40"/>
+<area shape="rect" id="Node000007" href="$ajout__bonus_8h.html" title="Apparition et application des bonus de jeu." alt="" coords="334,152,498,177"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="1402,22,1287,25,1140,34,976,52,813,81,780,93,746,107,616,136,499,155,498,150,615,131,745,101,778,88,811,76,975,47,1139,29,1287,20,1402,17"/>
+<area shape="rect" id="Node000009" href="$gestion__bombe_8c.html" title="Pose des bombes et calcul des explosions." alt="" coords="305,313,461,339"/>
+<area shape="poly" id="edge54_Node000001_Node000009" title=" " alt="" coords="1402,22,1112,24,720,33,526,40,356,50,224,64,179,72,149,81,83,117,55,138,32,161,16,185,9,210,12,236,29,264,46,277,72,289,144,306,227,315,305,320,304,326,226,321,143,311,71,294,43,282,25,267,7,238,3,210,11,183,28,157,51,134,81,112,147,76,177,67,224,59,355,45,526,35,720,27,1112,19,1402,17"/>
+<area shape="rect" id="Node000011" href="$joueur_8c.html" title="Initialisation du joueur et validation de ses deplacements." alt="" coords="39,233,135,258"/>
+<area shape="poly" id="edge57_Node000001_Node000011" title=" " alt="" coords="1402,24,1033,41,789,58,543,81,472,85,407,82,295,71,244,72,195,84,147,109,97,154,86,172,83,193,86,232,81,233,77,193,81,170,93,150,144,105,193,79,244,67,295,66,408,76,472,80,543,76,789,53,1032,36,1401,19"/>
+<area shape="rect" id="Node000012" href="$gestion__bombe_8h.html" title="Operations de pose, de declenchement et de gestion des bombes." alt="" coords="685,152,870,177"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="1402,22,1268,25,1106,33,953,51,893,64,848,81,827,96,809,116,785,153,781,150,805,113,823,92,845,76,891,59,953,46,1105,28,1267,19,1402,17"/>
+<area shape="rect" id="Node000014" href="$gestion__pause_8h.html" title="Operations necessaires a la suspension temporelle du jeu." alt="" coords="555,79,733,104"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="1402,27,752,81,734,83,733,78,752,76,1401,22"/>
+<area shape="rect" id="Node000016" href="$gestion__victoire_8h_source.html" title=" " alt="" coords="859,79,1048,104"/>
+<area shape="poly" id="edge24_Node000001_Node000016" title=" " alt="" coords="1402,32,1038,81,1037,76,1401,27"/>
+<area shape="rect" id="Node000017" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="1072,79,1197,104"/>
+<area shape="poly" id="edge26_Node000001_Node000017" title=" " alt="" coords="1408,36,1190,81,1189,76,1406,31"/>
+<area shape="rect" id="Node000020" href="$sauvegarde_8h.html" title="Interface de sauvegarde et de restauration des parties." alt="" coords="1826,152,1987,177"/>
+<area shape="poly" id="edge52_Node000001_Node000020" title=" " alt="" coords="1535,32,1690,76,1796,115,1881,149,1879,154,1795,120,1689,81,1534,37"/>
+<area shape="rect" id="Node000024" href="$niveau_8h.html" title="Generation des blocs d&#39;un niveau." alt="" coords="2106,79,2235,104"/>
+<area shape="poly" id="edge47_Node000001_Node000024" title=" " alt="" coords="1548,23,1788,45,2087,76,2106,78,2105,84,2086,81,1787,50,1547,28"/>
+<area shape="rect" id="Node000025" href="$niveau_8c.html" title="Generation aleatoire du terrain et comptage des blocs." alt="" coords="2427,152,2527,177"/>
+<area shape="poly" id="edge59_Node000001_Node000025" title=" " alt="" coords="1548,19,1911,37,2106,53,2186,64,2247,76,2275,88,2301,102,2440,149,2438,154,2299,106,2273,93,2246,81,2186,69,2106,59,1911,42,1548,24"/>
+<area shape="rect" id="Node000026" href="$grille_8c.html" title="Implementation des initialisations et acces aux cellules." alt="" coords="2311,79,2401,104"/>
+<area shape="poly" id="edge55_Node000001_Node000026" title=" " alt="" coords="1548,19,1872,37,2081,54,2292,76,2312,79,2311,84,2292,81,2080,59,1871,43,1548,25"/>
+<area shape="rect" id="Node000027" href="$grille__ancien_8c.html" title="Ancienne implementation de la gestion des grilles." alt="" coords="2425,79,2564,104"/>
+<area shape="poly" id="edge56_Node000001_Node000027" title=" " alt="" coords="1548,19,1919,38,2165,54,2414,76,2425,77,2425,83,2413,81,2164,60,1919,43,1548,25"/>
+<area shape="rect" id="Node000028" href="$score_8c.html" title="Initialisation, tri et persistance du classement." alt="" coords="2588,79,2679,104"/>
+<area shape="poly" id="edge61_Node000001_Node000028" title=" " alt="" coords="1548,17,1729,20,1984,29,2278,47,2576,76,2588,78,2587,83,2576,81,2278,52,1984,34,1729,26,1548,22"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1510,187,1428,235,1425,230,1507,182"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="1547,190,1560,228,1570,247,1583,263,1605,281,1629,295,1678,313,1677,318,1627,299,1602,285,1579,267,1566,250,1555,230,1542,192"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="1534,191,1514,230,1500,250,1482,267,1439,292,1392,309,1346,319,1305,325,1305,320,1345,314,1390,304,1437,288,1478,263,1496,247,1510,228,1529,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="1572,182,1654,230,1651,235,1570,187"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1466,259,1678,311,1677,316,1465,264"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1374,267,1281,315,1278,311,1372,262"/>
+<area shape="rect" id="Node000008" href="$ajout__bonus_8c.html" title="Apparition aleatoire et collecte des bonus." alt="" coords="210,233,345,258"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="385,186,299,235,297,230,383,182"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="323,183,247,201,217,213,199,227,192,243,193,256,202,268,217,279,262,298,312,311,311,316,260,303,215,284,198,272,188,258,187,242,195,224,215,209,245,196,321,177"/>
+<area shape="rect" id="Node000010" href="$gestion__bombe__special_8c.html" title="Calcul des explosions puissantes et carrees." alt="" coords="503,313,713,339"/>
+<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="436,186,469,224,511,263,550,290,587,311,584,316,547,295,508,267,465,228,432,190"/>
+<area shape="poly" id="edge12_Node000007_Node000011" title=" " alt="" coords="349,183,154,228,127,235,125,230,153,223,348,178"/>
+<area shape="poly" id="edge19_Node000012_Node000004" title=" " alt="" coords="816,180,925,223,993,245,1062,263,1149,279,1239,293,1415,310,1569,319,1678,322,1678,327,1568,324,1415,316,1239,298,1149,285,1061,268,991,250,923,228,814,185"/>
+<area shape="poly" id="edge20_Node000012_Node000005" title=" " alt="" coords="793,188,824,228,844,247,867,263,894,274,932,284,1026,300,1210,319,1210,324,1025,306,931,289,892,279,864,268,840,251,820,231,789,191"/>
+<area shape="poly" id="edge17_Node000012_Node000009" title=" " alt="" coords="671,181,591,199,510,228,475,248,443,272,396,315,392,311,439,268,472,243,508,223,589,194,670,176"/>
+<area shape="poly" id="edge18_Node000012_Node000010" title=" " alt="" coords="767,191,742,229,709,267,671,295,634,316,632,311,668,291,705,263,738,225,762,188"/>
+<area shape="rect" id="Node000013" href="$gestion__bombe__special_8h.html" title="Effets speciaux d&#39;explosion des bombes." alt="" coords="521,225,695,265"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="741,185,650,228,648,223,739,181"/>
+<area shape="poly" id="edge15_Node000013_Node000009" title=" " alt="" coords="542,272,417,316,415,311,540,267"/>
+<area shape="poly" id="edge16_Node000013_Node000010" title=" " alt="" coords="611,279,611,313,605,313,605,279"/>
+<area shape="poly" id="edge23_Node000014_Node000005" title=" " alt="" coords="650,117,659,147,674,176,706,210,736,232,770,247,816,263,869,279,923,293,1033,310,1133,319,1210,322,1210,327,1133,324,1033,316,922,298,867,285,814,268,768,252,733,236,702,214,670,179,654,149,645,118"/>
+<area shape="rect" id="Node000015" href="$gestion__pause_8c.html" title="Ajustement des fusees apres une pause." alt="" coords="107,152,258,177"/>
+<area shape="poly" id="edge22_Node000014_Node000015" title=" " alt="" coords="557,109,257,155,257,149,556,103"/>
+<area shape="poly" id="edge25_Node000016_Node000005" title=" " alt="" coords="959,117,965,151,978,190,997,230,1024,263,1068,291,1117,309,1166,318,1210,322,1210,327,1166,324,1116,314,1066,296,1021,267,992,233,973,192,960,152,954,118"/>
+<area shape="poly" id="edge27_Node000017_Node000002" title=" " alt="" coords="1211,103,1475,149,1475,155,1210,109"/>
+<area shape="poly" id="edge33_Node000017_Node000003" title=" " alt="" coords="1212,103,1271,121,1328,150,1352,169,1373,191,1402,231,1398,234,1369,195,1349,173,1325,154,1269,126,1210,109"/>
+<area shape="poly" id="edge45_Node000017_Node000004" title=" " alt="" coords="1170,108,1232,150,1262,182,1281,211,1301,238,1335,263,1362,274,1400,284,1495,300,1678,319,1678,324,1494,305,1399,289,1361,279,1332,268,1298,242,1277,214,1258,185,1229,154,1167,113"/>
+<area shape="poly" id="edge46_Node000017_Node000005" title=" " alt="" coords="1085,112,1056,129,1034,153,1026,177,1026,206,1034,236,1051,264,1086,291,1128,308,1171,318,1210,322,1209,327,1170,323,1126,313,1084,295,1047,267,1029,238,1020,207,1021,176,1030,151,1053,125,1082,107"/>
+<area shape="poly" id="edge28_Node000017_Node000007" title=" " alt="" coords="1059,107,906,123,786,133,518,155,499,157,498,151,517,149,786,127,905,118,1058,101"/>
+<area shape="poly" id="edge43_Node000017_Node000009" title=" " alt="" coords="1059,107,961,115,876,117,729,118,662,125,594,143,524,176,447,227,427,248,410,272,389,314,385,312,405,269,422,244,444,223,521,171,592,138,661,120,729,112,876,112,961,110,1058,101"/>
+<area shape="poly" id="edge44_Node000017_Node000011" title=" " alt="" coords="1059,107,946,115,849,117,685,112,606,112,523,117,430,130,322,155,296,166,270,180,122,235,120,230,268,175,294,161,321,149,429,125,523,111,606,106,685,107,849,111,946,110,1059,101"/>
+<area shape="poly" id="edge29_Node000017_Node000012" title=" " alt="" coords="1064,109,836,155,835,149,1063,104"/>
+<area shape="rect" id="Node000018" href="$gestion__score_8h.html" title="Enregistrement et affichage du score pendant la partie." alt="" coords="1045,152,1219,177"/>
+<area shape="poly" id="edge30_Node000017_Node000018" title=" " alt="" coords="1136,118,1135,152,1130,152,1131,118"/>
+<area shape="poly" id="edge34_Node000017_Node000020" title=" " alt="" coords="1212,97,1826,153,1825,159,1211,102"/>
+<area shape="poly" id="edge32_Node000018_Node000005" title=" " alt="" coords="1100,187,1079,204,1064,227,1057,246,1064,264,1077,279,1094,291,1132,309,1172,319,1210,323,1209,328,1171,324,1130,314,1091,296,1074,283,1059,267,1052,246,1059,224,1075,201,1097,183"/>
+<area shape="rect" id="Node000019" href="$gestion__score_8c.html" title="Saisie du nom du joueur et affichage de son score." alt="" coords="1073,233,1220,258"/>
+<area shape="poly" id="edge31_Node000018_Node000019" title=" " alt="" coords="1139,190,1147,232,1142,233,1134,191"/>
+<area shape="poly" id="edge39_Node000020_Node000004" title=" " alt="" coords="1902,191,1886,229,1874,250,1859,267,1838,284,1815,297,1769,316,1767,311,1813,293,1835,279,1856,263,1870,246,1882,227,1897,189"/>
+<area shape="poly" id="edge41_Node000020_Node000005" title=" " alt="" coords="1890,189,1848,235,1808,268,1765,282,1708,294,1567,312,1420,322,1305,326,1305,321,1420,316,1566,306,1707,289,1764,277,1805,263,1844,231,1886,186"/>
+<area shape="rect" id="Node000021" href="$menu__charger__partie_8h.html" title="Interface du menu de chargement de sauvegarde." alt="" coords="2083,225,2250,265"/>
+<area shape="poly" id="edge35_Node000020_Node000021" title=" " alt="" coords="1958,179,2105,223,2103,228,1957,184"/>
+<area shape="rect" id="Node000022" href="$menu__charger__partie_8c.html" title="Selection et chargement d&#39;un emplacement de sauvegarde." alt="" coords="2129,313,2324,339"/>
+<area shape="poly" id="edge40_Node000020_Node000022" title=" " alt="" coords="2001,166,2077,171,2154,182,2221,198,2246,210,2263,224,2270,235,2272,247,2267,272,2254,296,2240,315,2235,311,2249,293,2262,270,2267,247,2265,237,2259,227,2243,214,2219,203,2153,187,2076,177,2001,171"/>
+<area shape="rect" id="Node000023" href="$sauvegarde_8c.html" title="Lecture et ecriture des fichiers de sauvegarde." alt="" coords="1927,233,2059,258"/>
+<area shape="poly" id="edge42_Node000020_Node000023" title=" " alt="" coords="1932,185,1982,230,1979,234,1928,189"/>
+<area shape="poly" id="edge36_Node000021_Node000004" title=" " alt="" coords="2070,268,1768,320,1767,315,2069,263"/>
+<area shape="poly" id="edge38_Node000021_Node000005" title=" " alt="" coords="2070,268,1842,293,1622,310,1305,326,1305,321,1621,305,1841,288,2069,263"/>
+<area shape="poly" id="edge37_Node000021_Node000022" title=" " alt="" coords="2192,275,2220,311,2216,315,2187,278"/>
+<area shape="poly" id="edge48_Node000024_Node000004" title=" " alt="" coords="2215,107,2275,135,2335,173,2357,195,2371,218,2373,243,2359,267,2347,276,2327,283,2268,295,2100,313,1912,322,1768,327,1767,321,1912,317,2099,307,2267,290,2326,278,2345,271,2355,264,2368,242,2366,220,2353,198,2332,177,2273,140,2213,112"/>
+<area shape="poly" id="edge50_Node000024_Node000005" title=" " alt="" coords="2092,100,2016,107,1935,118,1863,133,1835,143,1815,154,1802,167,1795,180,1790,210,1785,239,1777,254,1763,268,1727,285,1676,299,1615,310,1548,317,1413,325,1305,328,1305,322,1413,320,1547,312,1614,304,1675,294,1725,280,1760,263,1773,251,1780,238,1785,209,1790,178,1798,164,1812,150,1833,138,1861,128,1934,112,2015,101,2092,95"/>
+<area shape="poly" id="edge49_Node000024_Node000025" title=" " alt="" coords="2234,104,2428,149,2427,154,2233,110"/>
+</map>

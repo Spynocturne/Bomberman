@@ -1,0 +1,8 @@
+<map id="src/controle.c" name="src/controle.c">
+<area shape="rect" id="Node000001" title="Lecture des evenements/touches et conversion en commandes de jeu." alt="" coords="81,5,191,31"/>
+<area shape="rect" id="Node000002" href="$controls_8h.html" title="Traduction des evenements MLV en actions de jeu." alt="" coords="5,79,155,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,33,100,69,95,66,125,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="79,152,193,177"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="146,30,159,51,169,78,171,95,168,112,155,141,150,139,163,110,165,95,164,79,154,54,142,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,103,121,140,116,143,87,106"/>
+</map>

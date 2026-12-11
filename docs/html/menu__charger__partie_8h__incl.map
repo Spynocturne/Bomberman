@@ -1,0 +1,20 @@
+<map id="include/menu_charger_partie.h" name="include/menu_charger_partie.h">
+<area shape="rect" id="Node000001" title="Interface du menu de chargement de sauvegarde." alt="" coords="78,5,245,45"/>
+<area shape="rect" id="Node000002" href="$sauvegarde_8h.html" title="Interface de sauvegarde et de restauration des parties." alt="" coords="106,93,217,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,46,164,79,159,79,159,46"/>
+<area shape="rect" id="Node000003" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="92,240,159,265"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,120,134,227,129,226,156,118"/>
+<area shape="rect" id="Node000008" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="161,167,236,192"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="170,118,189,153,184,156,165,120"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,313,72,339"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="113,267,65,307,62,302,110,263"/>
+<area shape="rect" id="Node000005" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="207,313,286,339"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="146,263,217,304,214,309,143,268"/>
+<area shape="rect" id="Node000007" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="97,313,183,339"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="130,265,137,299,132,300,125,266"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="215,387,279,412"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="249,339,249,373,244,373,244,339"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="188,194,149,232,145,228,185,190"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="205,192,241,299,236,301,200,193"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="198,193,173,266,156,302,151,300,168,264,193,192"/>
+</map>

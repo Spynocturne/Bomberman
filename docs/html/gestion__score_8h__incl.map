@@ -1,0 +1,17 @@
+<map id="include/gestion_score.h" name="include/gestion_score.h">
+<area shape="rect" id="Node000001" title="Enregistrement et affichage du score pendant la partie." alt="" coords="63,5,237,31"/>
+<area shape="rect" id="Node000002" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="113,79,187,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,31,153,65,147,65,147,31"/>
+<area shape="rect" id="Node000003" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="5,225,92,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="143,106,107,154,66,215,61,212,102,150,139,103"/>
+<area shape="rect" id="Node000004" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="208,225,287,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="162,103,198,150,236,212,232,215,193,154,157,106"/>
+<area shape="rect" id="Node000006" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="117,152,183,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="153,104,153,138,147,138,147,104"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="215,299,279,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="250,251,250,285,245,285,245,251"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="135,180,78,219,75,215,132,175"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="167,175,222,215,219,219,164,180"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="117,225,183,251"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="153,178,153,212,147,212,147,178"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="include/menu_pause.h" name="include/menu_pause.h">
+<area shape="rect" id="Node000001" title="Actions proposees dans le menu de pause." alt="" coords="105,5,273,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,79,95,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,39,74,81,71,76,153,34"/>
+<area shape="rect" id="Node000003" href="$menu__pause_8c.html" title="Rendu et gestion du menu de pause." alt="" coords="119,79,258,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,44,191,79,186,79,186,44"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="283,79,377,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,34,308,76,306,81,222,39"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="include/menu_charger_partie.h" name="include/menu_charger_partie.h">
+<area shape="rect" id="Node000001" title="Interface du menu de chargement de sauvegarde." alt="" coords="133,5,300,45"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,93,95,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,54,76,96,73,91,163,49"/>
+<area shape="rect" id="Node000003" href="$menu__charger__partie_8c.html" title="Selection et chargement d&#39;un emplacement de sauvegarde." alt="" coords="119,93,314,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,59,219,93,214,93,214,59"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="339,93,433,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="271,49,362,91,360,96,268,53"/>
+</map>

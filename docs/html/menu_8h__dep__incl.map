@@ -1,0 +1,7 @@
+<map id="include/menu.h" name="include/menu.h">
+<area shape="rect" id="Node000001" title="Les choix disponibles du menu principal." alt="" coords="46,5,169,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,79,95,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,43,61,80,57,77,87,40"/>
+<area shape="rect" id="Node000003" href="$menu_8c.html" title="Affichage du menu principal et interpretation de ses clics." alt="" coords="119,79,213,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,40,159,77,154,80,124,43"/>
+</map>

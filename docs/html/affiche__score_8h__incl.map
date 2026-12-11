@@ -1,0 +1,5 @@
+<map id="include/affiche_score.h" name="include/affiche_score.h">
+<area shape="rect" id="Node000001" title="Interface graphique du classement avec scores." alt="" coords="5,5,176,31"/>
+<area shape="rect" id="Node000002" href="$score_8h.html" title="Structure et fonctions de gestion du classement des scores." alt="" coords="56,79,125,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,31,93,65,88,65,88,31"/>
+</map>

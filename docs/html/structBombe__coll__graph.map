@@ -1,0 +1,5 @@
+<map id="Bombe" name="Bombe">
+<area shape="rect" id="Node000001" title="Etat complet d&#39;une bombe posee sur la grille." alt="" coords="14,93,82,119"/>
+<area shape="rect" id="Node000002" href="$structExplosion.html" title="Portee d&#39;explosion associee a un joueur ou a une bombe." alt="" coords="5,5,91,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,45,51,93,45,93,45,45"/>
+</map>

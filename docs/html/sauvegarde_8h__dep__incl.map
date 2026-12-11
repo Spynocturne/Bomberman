@@ -1,0 +1,16 @@
+<map id="include/sauvegarde.h" name="include/sauvegarde.h">
+<area shape="rect" id="Node000001" title="Interface de sauvegarde et de restauration des parties." alt="" coords="173,5,335,31"/>
+<area shape="rect" id="Node000002" href="$menu__charger__partie_8h.html" title="Interface du menu de chargement de sauvegarde." alt="" coords="171,79,337,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,44,257,79,251,79,251,44"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,167,95,192"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="217,39,183,58,149,81,98,127,61,168,57,165,94,124,146,77,180,53,215,35"/>
+<area shape="rect" id="Node000004" href="$menu__charger__partie_8c.html" title="Selection et chargement d&#39;un emplacement de sauvegarde." alt="" coords="119,167,314,192"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="209,39,182,56,162,80,156,98,162,118,180,144,202,165,198,169,176,148,157,120,151,98,157,77,179,52,206,34"/>
+<area shape="rect" id="Node000005" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="339,167,433,192"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="296,34,325,52,352,77,366,100,377,124,387,166,382,167,372,126,362,102,348,80,322,57,293,39"/>
+<area shape="rect" id="Node000006" href="$sauvegarde_8c.html" title="Lecture et ecriture des fichiers de sauvegarde." alt="" coords="413,86,545,111"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="300,33,447,83,446,88,299,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="193,126,81,169,79,164,191,121"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="241,132,225,167,220,165,237,130"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="299,123,368,164,365,169,296,128"/>
+</map>

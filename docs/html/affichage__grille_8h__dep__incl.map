@@ -1,0 +1,13 @@
+<map id="include/affichage_grille.h" name="include/affichage_grille.h">
+<area shape="rect" id="Node000001" title="Interface d&#39;affichage de la grille, des objets et des joueurs." alt="" coords="65,5,251,31"/>
+<area shape="rect" id="Node000002" href="$partie_8h.html" title="Interface de la boucle principale d&#39;une partie." alt="" coords="47,79,170,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,44,119,80,114,77,140,41"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,152,95,177"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="94,38,62,55,38,80,32,98,33,117,46,151,41,153,28,118,27,97,33,77,59,51,91,33"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="139,152,233,177"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="172,42,185,78,189,118,189,152,184,152,184,119,179,79,167,44"/>
+<area shape="rect" id="Node000005" href="$affichage__grille_8c.html" title="Implementation des fonctions d&#39;affichage de la grille." alt="" coords="245,79,401,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="198,34,297,76,295,81,196,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="92,116,62,154,57,150,88,113"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="133,111,175,150,172,154,129,115"/>
+</map>

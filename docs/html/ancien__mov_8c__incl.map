@@ -1,0 +1,13 @@
+<map id="src/ancien_mov.c" name="src/ancien_mov.c">
+<area shape="rect" id="Node000001" title="Ancien prototype de conversion des touches en mouvements." alt="" coords="123,5,258,31"/>
+<area shape="rect" id="Node000002" href="$ancien__mov_8h.html" title="Ancienne interface de gestion des mouvements du joueur." alt="" coords="103,79,278,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,31,193,65,188,65,188,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,72,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="167,106,77,149,75,144,165,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="97,152,167,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="183,106,152,143,148,140,179,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="192,152,307,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="202,103,233,140,229,143,198,106"/>
+<area shape="rect" id="Node000006" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="331,152,418,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="221,102,333,144,331,149,219,107"/>
+</map>

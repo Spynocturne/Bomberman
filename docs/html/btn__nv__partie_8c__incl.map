@@ -1,0 +1,7 @@
+<map id="src/btn_nv_partie.c" name="src/btn_nv_partie.c">
+<area shape="rect" id="Node000001" title="Dessin du bouton de nouvelle partie." alt="" coords="77,5,222,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,120,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,33,89,72,86,68,134,29"/>
+<area shape="rect" id="Node000003" href="$btn__nv__partie_8h.html" title="Declaration du bouton de nouvelle partie." alt="" coords="144,79,331,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,29,214,68,211,72,162,33"/>
+</map>

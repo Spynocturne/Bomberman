@@ -1,0 +1,7 @@
+<map id="include/btn_m_score.h" name="include/btn_m_score.h">
+<area shape="rect" id="Node000001" title="Declaration du bouton d&#39;affichage des meilleurs scores." alt="" coords="91,5,259,31"/>
+<area shape="rect" id="Node000002" href="$btn__meilleur__score_8c.html" title="Dessin du bouton d&#39;acces au classement." alt="" coords="5,79,185,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,42,110,80,107,76,151,38"/>
+<area shape="rect" id="Node000003" href="$menu_8c.html" title="Affichage du menu principal et interpretation de ses clics." alt="" coords="210,79,303,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,38,245,76,242,80,197,42"/>
+</map>

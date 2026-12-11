@@ -1,0 +1,9 @@
+<map id="src/menu_pause.c" name="src/menu_pause.c">
+<area shape="rect" id="Node000001" title="Rendu et gestion du menu de pause." alt="" coords="84,5,223,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,33,70,74,68,69,134,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,79,211,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,31,156,65,151,65,151,31"/>
+<area shape="rect" id="Node000004" href="$menu__pause_8h.html" title="Actions proposees dans le menu de pause." alt="" coords="235,79,415,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,28,286,71,284,76,180,33"/>
+</map>

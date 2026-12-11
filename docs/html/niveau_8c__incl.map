@@ -1,0 +1,18 @@
+<map id="src/niveau.c" name="src/niveau.c">
+<area shape="rect" id="Node000001" title="Generation aleatoire du terrain et comptage des blocs." alt="" coords="141,5,241,31"/>
+<area shape="rect" id="Node000002" href="$niveau_8h.html" title="Generation des blocs d&#39;un niveau." alt="" coords="12,79,153,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,33,113,73,110,69,172,28"/>
+<area shape="rect" id="Node000003" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="103,152,169,177"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="190,32,168,105,151,141,146,139,163,103,185,30"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="229,79,299,104"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="205,29,244,67,240,71,201,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,103,121,140,117,143,89,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,225,72,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="122,180,67,219,64,215,119,175"/>
+<area shape="rect" id="Node000005" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="97,225,175,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="139,178,139,212,133,212,133,178"/>
+<area shape="rect" id="Node000007" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="199,225,286,251"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="155,175,215,215,212,220,152,180"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="104,299,168,324"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="139,251,139,285,133,285,133,251"/>
+</map>

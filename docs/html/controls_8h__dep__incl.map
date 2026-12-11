@@ -1,0 +1,9 @@
+<map id="include/controls.h" name="include/controls.h">
+<area shape="rect" id="Node000001" title="Traduction des evenements MLV en actions de jeu." alt="" coords="115,5,253,31"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html" title="Lecture des evenements/touches et conversion en commandes de jeu." alt="" coords="5,79,115,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,40,82,81,79,76,151,35"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="139,79,229,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,44,187,79,181,79,181,44"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="253,79,347,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,35,282,76,280,81,213,40"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="include/score.h" name="include/score.h">
+<area shape="rect" id="Node000001" title="Structure et fonctions de gestion du classement des scores." alt="" coords="211,5,331,31"/>
+<area shape="rect" id="Node000002" href="$affiche__score_8h.html" title="Interface graphique du classement avec scores." alt="" coords="9,79,179,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,38,124,81,122,76,229,33"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="172,152,261,177"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="261,44,244,80,222,152,217,151,240,78,256,42"/>
+<area shape="rect" id="Node000005" href="$gestion__score_8c.html" title="Saisie du nom du joueur et affichage de son score." alt="" coords="254,79,401,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="291,40,320,77,316,80,287,43"/>
+<area shape="rect" id="Node000006" href="$score_8c.html" title="Initialisation, tri et persistance du classement." alt="" coords="425,79,515,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="317,33,438,76,437,81,315,38"/>
+<area shape="rect" id="Node000003" href="$affiche__score_8c.html" title="Rendu graphique du classement des meilleurs scores." alt="" coords="5,152,148,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,118,82,153,77,151,85,117"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="127,108,198,149,195,154,124,113"/>
+</map>

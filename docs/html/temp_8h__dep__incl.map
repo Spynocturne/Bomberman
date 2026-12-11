@@ -1,0 +1,7 @@
+<map id="include/temp.h" name="include/temp.h">
+<area shape="rect" id="Node000001" title="Types et fonctions utilitaires d&#39;affichage du temps." alt="" coords="52,5,171,31"/>
+<area shape="rect" id="Node000002" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="5,79,100,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,43,64,80,60,77,91,40"/>
+<area shape="rect" id="Node000003" href="$temp_8c.html" title="Utilitaires d&#39;affichage du temps ecoule." alt="" coords="125,79,215,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,40,163,77,158,80,128,43"/>
+</map>

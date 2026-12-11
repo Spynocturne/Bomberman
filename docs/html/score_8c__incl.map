@@ -1,0 +1,18 @@
+<map id="src/score.c" name="src/score.c">
+<area shape="rect" id="Node000001" title="Initialisation, tri et persistance du classement." alt="" coords="79,5,169,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,152,72,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,33,44,51,28,64,16,80,11,94,12,109,24,139,20,141,7,110,6,93,11,77,25,60,42,47,79,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,79,97,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,33,83,70,79,66,112,29"/>
+<area shape="rect" id="Node000004" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="121,79,252,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="136,29,169,66,165,70,132,33"/>
+<area shape="rect" id="Node000008" href="$score_8h.html" title="Structure et fonctions de gestion du classement des scores." alt="" coords="277,79,409,104"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="160,28,295,72,293,77,158,33"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="164,106,76,148,74,144,162,102"/>
+<area shape="rect" id="Node000005" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="122,152,201,177"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="185,105,172,140,167,138,180,103"/>
+<area shape="rect" id="Node000007" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="225,152,311,177"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="201,102,246,141,243,145,198,106"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="129,225,193,251"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="164,178,164,212,159,212,159,178"/>
+</map>

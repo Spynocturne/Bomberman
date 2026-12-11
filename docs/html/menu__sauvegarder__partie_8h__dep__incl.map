@@ -1,0 +1,9 @@
+<map id="include/menu_sauvegarder_partie.h" name="include/menu_sauvegarder_partie.h">
+<area shape="rect" id="Node000001" title="Interface du choix d&#39;emplacement de sauvegarde." alt="" coords="105,5,304,45"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="5,101,95,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,54,72,103,69,98,157,50"/>
+<area shape="rect" id="Node000003" href="$menu__sauvegarder__partie_8c.html" title="Affichage et selection d&#39;un emplacement de sauvegarde." alt="" coords="119,93,290,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,59,207,93,202,93,202,59"/>
+<area shape="rect" id="Node000004" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="315,101,409,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="252,49,342,98,340,103,250,54"/>
+</map>

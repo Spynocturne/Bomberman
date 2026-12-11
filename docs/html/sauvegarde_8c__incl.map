@@ -1,0 +1,24 @@
+<map id="src/sauvegarde.c" name="src/sauvegarde.c">
+<area shape="rect" id="Node000001" title="Lecture et ecriture des fichiers de sauvegarde." alt="" coords="195,5,327,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,299,72,324"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,31,145,49,121,63,101,80,83,104,69,130,51,187,43,241,41,285,35,284,37,241,46,185,64,128,78,101,97,77,118,58,143,44,194,26"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="362,79,433,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,28,364,70,362,75,282,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="197,372,261,397"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="273,30,306,85,321,123,327,163,327,239,322,285,301,325,282,348,261,366,257,362,278,344,296,323,317,283,321,239,321,164,315,124,301,87,268,32"/>
+<area shape="rect" id="Node000005" href="$sauvegarde_8h.html" title="Interface de sauvegarde et de restauration des parties." alt="" coords="111,79,284,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="253,33,219,70,215,67,249,29"/>
+<area shape="rect" id="Node000006" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="89,225,156,251"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="187,106,168,127,150,153,138,183,130,212,125,211,133,181,146,151,164,124,183,103"/>
+<area shape="rect" id="Node000009" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="160,152,235,177"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="200,104,200,138,195,138,195,104"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="111,253,65,292,61,287,107,249"/>
+<area shape="rect" id="Node000007" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="97,299,175,324"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="127,251,134,285,129,286,122,251"/>
+<area shape="rect" id="Node000008" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="199,299,286,324"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="143,248,212,289,210,294,141,253"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="153,322,205,361,202,366,149,326"/>
+<area shape="poly" id="edge13_Node000009_Node000006" title=" " alt="" coords="187,179,147,218,143,214,184,175"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="196,179,170,252,152,288,147,285,166,250,191,177"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="204,177,237,285,232,286,198,179"/>
+</map>

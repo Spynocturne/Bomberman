@@ -1,0 +1,9 @@
+<map id="src/menu_sauvegarder_partie.c" name="src/menu_sauvegarder_partie.c">
+<area shape="rect" id="Node000001" title="Affichage et selection d&#39;un emplacement de sauvegarde." alt="" coords="68,5,239,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,101,72,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,48,67,94,64,90,126,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,101,211,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,46,156,87,151,87,151,46"/>
+<area shape="rect" id="Node000004" href="$menu__sauvegarder__partie_8h.html" title="Interface du choix d&#39;emplacement de sauvegarde." alt="" coords="235,93,445,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,43,288,85,286,90,193,48"/>
+</map>

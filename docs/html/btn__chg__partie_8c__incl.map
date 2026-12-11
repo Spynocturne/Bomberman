@@ -1,0 +1,7 @@
+<map id="src/btn_chg_partie.c" name="src/btn_chg_partie.c">
+<area shape="rect" id="Node000001" title="Dessin du bouton de chargement d&#39;une partie." alt="" coords="61,5,213,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,86,120,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,33,85,78,81,74,124,29"/>
+<area shape="rect" id="Node000003" href="$btn__chg__partie_8h.html" title="Declaration du bouton de chargement du menu principal." alt="" coords="144,79,280,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,29,186,67,182,70,146,33"/>
+</map>

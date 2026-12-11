@@ -1,0 +1,24 @@
+<map id="include/partie.h" name="include/partie.h">
+<area shape="rect" id="Node000001" title="Interface de la boucle principale d&#39;une partie." alt="" coords="63,5,185,31"/>
+<area shape="rect" id="Node000002" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="19,225,85,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,33,70,52,57,65,46,80,36,113,35,149,39,183,46,212,41,213,34,184,29,149,31,113,42,78,53,61,67,48,97,29"/>
+<area shape="rect" id="Node000007" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="205,152,280,177"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="147,29,177,49,206,77,225,108,238,138,233,140,220,110,202,80,173,53,144,33"/>
+<area shape="rect" id="Node000008" href="$affichage__grille_8h.html" title="Interface d&#39;affichage de la grille, des objets et des joueurs." alt="" coords="57,79,191,104"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="127,31,127,65,121,65,121,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,299,72,324"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="52,251,46,286,41,285,47,251"/>
+<area shape="rect" id="Node000004" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="97,299,175,324"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="67,249,113,287,110,292,64,253"/>
+<area shape="rect" id="Node000006" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="199,299,286,324"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="84,248,200,291,198,296,82,253"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="104,372,168,397"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="139,324,139,358,133,358,133,324"/>
+<area shape="poly" id="edge9_Node000007_Node000002" title=" " alt="" coords="213,180,97,223,95,218,211,175"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="236,179,155,289,151,286,232,176"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="245,178,245,285,240,285,240,178"/>
+<area shape="poly" id="edge12_Node000008_Node000002" title=" " alt="" coords="104,106,78,126,57,153,50,182,50,211,45,211,44,182,52,151,75,122,101,102"/>
+<area shape="poly" id="edge13_Node000008_Node000007" title=" " alt="" coords="144,102,213,142,210,147,142,106"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="67,152,181,177"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="127,104,127,138,121,138,121,104"/>
+</map>

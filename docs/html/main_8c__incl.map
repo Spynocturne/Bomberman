@@ -1,0 +1,63 @@
+<map id="src/main.c" name="src/main.c">
+<area shape="rect" id="Node000001" title="Point d&#39;entree et orchestration des ecrans du jeu." alt="" coords="789,5,878,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="91,255,205,280"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="789,24,474,42,313,59,256,69,226,81,212,103,194,147,159,242,154,241,189,145,208,100,222,77,255,64,312,54,473,37,788,18"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="401,401,468,427"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="788,22,676,24,533,32,462,40,397,50,343,64,304,81,276,102,258,124,248,151,245,185,245,268,249,294,260,316,276,335,296,352,343,380,389,398,387,403,340,384,293,357,272,339,255,319,244,295,240,269,240,185,243,149,253,122,272,98,301,76,341,59,396,45,461,34,533,27,676,19,788,17"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="998,86,1069,111"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="863,28,992,78,990,83,861,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="903,475,967,500"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="850,29,906,77,952,121,986,160,998,181,1006,205,1012,233,1013,266,1013,342,1008,378,994,412,975,442,957,466,953,463,971,439,989,410,1003,377,1008,342,1008,266,1006,233,1001,206,993,183,981,163,948,124,902,81,847,33"/>
+<area shape="rect" id="Node000006" href="$grille_8h.html" title="Types et operations de base sur la grille de jeu." alt="" coords="513,328,644,353"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="789,23,696,27,584,36,478,53,437,66,408,81,379,108,362,138,359,170,372,205,395,226,442,256,548,319,545,324,439,261,392,230,367,208,354,170,357,136,375,105,405,76,435,61,477,48,583,31,696,21,788,17"/>
+<area shape="rect" id="Node000009" href="$joueur_8h.html" title="Etat et operations de deplacement du joueur." alt="" coords="654,255,791,280"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="835,32,829,71,817,119,802,166,778,208,747,247,743,243,774,205,797,163,812,118,823,70,829,31"/>
+<area shape="rect" id="Node000010" href="$affichage__grille_8h.html" title="Interface d&#39;affichage de la grille, des objets et des joueurs." alt="" coords="382,167,527,207"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="788,21,697,23,586,31,532,38,485,49,447,63,422,80,414,97,415,116,422,135,433,154,428,157,418,138,410,117,409,96,418,77,444,58,483,44,531,33,585,26,696,18,788,16"/>
+<area shape="rect" id="Node000011" href="$menu_8h.html" title="Les choix disponibles du menu principal." alt="" coords="1093,86,1227,111"/>
+<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="879,27,1100,80,1098,85,877,33"/>
+<area shape="rect" id="Node000012" href="$menu__pause_8h.html" title="Actions proposees dans le menu de pause." alt="" coords="1251,86,1431,111"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="879,23,1239,76,1267,81,1266,86,1238,81,878,28"/>
+<area shape="rect" id="Node000013" href="$menu__charger__partie_8h.html" title="Interface du menu de chargement de sauvegarde." alt="" coords="592,79,771,119"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="812,33,731,75,729,70,810,28"/>
+<area shape="rect" id="Node000014" href="$sauvegarde_8h.html" title="Interface de sauvegarde et de restauration des parties." alt="" coords="654,174,765,199"/>
+<area shape="poly" id="edge30_Node000001_Node000014" title=" " alt="" coords="831,32,814,73,785,120,762,146,737,167,734,163,758,142,781,117,809,70,827,30"/>
+<area shape="rect" id="Node000015" href="$controls_8h.html" title="Traduction des evenements MLV en actions de jeu." alt="" coords="5,174,155,199"/>
+<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="788,22,653,23,473,31,381,38,297,49,226,63,175,81,149,98,127,119,95,164,91,160,123,116,146,94,172,76,225,58,296,44,381,33,472,26,652,18,788,16"/>
+<area shape="rect" id="Node000016" href="$gestion__bombe_8h.html" title="Operations de pose, de declenchement et de gestion des bombes." alt="" coords="840,167,973,207"/>
+<area shape="poly" id="edge26_Node000001_Node000016" title=" " alt="" coords="846,29,863,51,880,77,894,116,904,153,899,154,889,118,875,80,859,54,842,32"/>
+<area shape="rect" id="Node000017" href="$affiche__score_8h.html" title="Interface graphique du classement avec scores." alt="" coords="1507,79,1637,119"/>
+<area shape="poly" id="edge31_Node000001_Node000017" title=" " alt="" coords="878,19,1138,36,1312,53,1488,76,1494,77,1493,82,1488,81,1311,58,1137,41,878,24"/>
+<area shape="rect" id="Node000018" href="$score_8h.html" title="Structure et fonctions de gestion du classement des scores." alt="" coords="1485,174,1555,199"/>
+<area shape="poly" id="edge33_Node000001_Node000018" title=" " alt="" coords="878,16,1005,18,1171,25,1255,33,1332,43,1397,58,1444,76,1467,94,1486,116,1512,160,1508,163,1482,119,1463,98,1441,81,1395,63,1331,49,1254,38,1171,31,1005,23,878,22"/>
+<area shape="rect" id="Node000019" href="$menu__sauvegarder__partie_8h.html" title="Interface du choix d&#39;emplacement de sauvegarde." alt="" coords="1661,79,1872,119"/>
+<area shape="poly" id="edge34_Node000001_Node000019" title=" " alt="" coords="878,19,1195,36,1417,53,1648,76,1647,81,1417,59,1195,42,878,24"/>
+<area shape="rect" id="Node000020" href="$partie_8h.html" title="Interface de la boucle principale d&#39;une partie." alt="" coords="433,86,567,111"/>
+<area shape="poly" id="edge35_Node000001_Node000020" title=" " alt="" coords="789,32,562,86,561,80,788,27"/>
+<area shape="rect" id="Node000021" href="$niveau_8h.html" title="Generation des blocs d&#39;un niveau." alt="" coords="280,255,421,280"/>
+<area shape="poly" id="edge39_Node000001_Node000021" title=" " alt="" coords="789,24,671,30,524,42,394,59,350,69,327,81,316,98,310,119,308,140,311,163,324,206,340,241,335,244,319,208,306,164,303,140,304,118,311,96,324,77,348,64,393,53,524,36,670,25,788,19"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="557,356,472,397,469,393,554,351"/>
+<area shape="rect" id="Node000007" href="$bombe_8h.html" title="Constantes et types representant les bombes et leurs explosions." alt="" coords="811,401,890,427"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="623,351,799,396,797,402,622,356"/>
+<area shape="rect" id="Node000008" href="$position_8h.html" title="Type representant une position en coordonnees de grille." alt="" coords="603,401,690,427"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="592,352,628,389,624,393,588,356"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="866,425,912,463,909,468,862,429"/>
+<area shape="poly" id="edge13_Node000009_Node000006" title=" " alt="" coords="701,282,616,324,613,319,698,278"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="735,279,833,389,829,393,731,282"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="719,282,661,391,657,388,714,279"/>
+<area shape="poly" id="edge15_Node000010_Node000002" title=" " alt="" coords="383,209,207,254,205,249,381,204"/>
+<area shape="poly" id="edge16_Node000010_Node000006" title=" " alt="" coords="472,205,563,315,558,319,468,209"/>
+<area shape="poly" id="edge17_Node000010_Node000009" title=" " alt="" coords="520,204,671,248,670,253,518,209"/>
+<area shape="poly" id="edge21_Node000013_Node000014" title=" " alt="" coords="690,118,704,160,699,161,685,120"/>
+<area shape="poly" id="edge22_Node000014_Node000006" title=" " alt="" coords="698,202,643,256,596,318,592,315,639,253,694,198"/>
+<area shape="poly" id="edge23_Node000014_Node000009" title=" " alt="" coords="714,199,721,241,716,242,709,200"/>
+<area shape="poly" id="edge25_Node000015_Node000002" title=" " alt="" coords="92,198,131,243,127,246,88,201"/>
+<area shape="poly" id="edge28_Node000016_Node000006" title=" " alt="" coords="892,209,855,246,804,282,768,299,731,312,658,330,657,325,729,307,766,294,801,278,851,242,889,205"/>
+<area shape="poly" id="edge27_Node000016_Node000007" title=" " alt="" coords="905,207,859,388,854,387,899,206"/>
+<area shape="poly" id="edge29_Node000016_Node000009" title=" " alt="" coords="864,209,763,252,761,247,862,204"/>
+<area shape="poly" id="edge32_Node000017_Node000018" title=" " alt="" coords="1563,120,1537,163,1532,160,1558,118"/>
+<area shape="poly" id="edge36_Node000020_Node000006" title=" " alt="" coords="511,110,526,135,541,166,565,246,578,314,573,315,560,247,536,168,521,138,506,113"/>
+<area shape="poly" id="edge37_Node000020_Node000009" title=" " alt="" coords="517,109,643,205,697,244,694,248,640,209,514,114"/>
+<area shape="poly" id="edge38_Node000020_Node000010" title=" " alt="" coords="496,113,473,156,469,153,492,110"/>
+<area shape="poly" id="edge40_Node000021_Node000006" title=" " alt="" coords="388,277,529,321,528,326,387,283"/>
+</map>

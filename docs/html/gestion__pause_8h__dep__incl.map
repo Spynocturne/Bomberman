@@ -1,0 +1,7 @@
+<map id="include/gestion_pause.h" name="include/gestion_pause.h">
+<area shape="rect" id="Node000001" title="Operations necessaires a la suspension temporelle du jeu." alt="" coords="65,5,243,31"/>
+<area shape="rect" id="Node000002" href="$gestion__pause_8c.html" title="Ajustement des fusees apres une pause." alt="" coords="5,79,156,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,42,94,80,91,77,130,38"/>
+<area shape="rect" id="Node000003" href="$partie_8c.html" title="Boucle d&#39;execution, rendu et mise a jour d&#39;une partie." alt="" coords="180,79,275,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,38,217,77,214,80,174,42"/>
+</map>
