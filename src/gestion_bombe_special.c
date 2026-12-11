@@ -83,7 +83,7 @@ static void explosion_puissante_direction(Grid *grid, Joueur *j, Position p, sho
                 centre.x = x;
                 centre.y = y;
 
-                explosion_puissante(grid, j, centre, portee);
+                explosion_mur(grid, j, centre);
             } 
             else {
                 grid->cells[y][x].terrain = result_explosion_puissante(terrain);
@@ -144,7 +144,7 @@ void explosion_carre(Grid *grid, Joueur *j, Position p, int portee){
                     centre.x = x;
                     centre.y = y;
 
-                    explosion_carre(grid, j, centre, portee);
+                    explosion_mur(grid, j, centre);
 
                 } 
                 else {
