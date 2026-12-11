@@ -13,8 +13,7 @@
  * @brief Demande le nom du joueur et tente d'enregistrer son score.
  * @param joueur Joueur dont le score est soumis au classement.
  */
-void enregistrer_score(Joueur *joueur)
-{
+void enregistrer_score(Joueur *joueur){
     char *nom = NULL;
     Score tab[NB_SCORE];
 
@@ -25,25 +24,15 @@ void enregistrer_score(Joueur *joueur)
 
     MLV_draw_text(200, 200, "GAME OVER ! La partie est terminée", MLV_COLOR_GOLD);
 
-    MLV_draw_text(200, 250, "Entrez votre pseudo :", MLV_COLOR_WHITE);
+    MLV_draw_text(200, 250, "Entrez votre pseudo : ", MLV_COLOR_WHITE);
 
     MLV_actualise_window();
 
-    MLV_wait_input_box(
-        200, 300, 360, 50,
-        MLV_COLOR_WHITE,
-        MLV_COLOR_BLACK,
-        MLV_COLOR_WHITE,
-        "Votre pseudo : ",
-        &nom
-    );
+    MLV_wait_input_box(200, 300, 360, 50, MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE, "Votre pseudo : ", &nom);
 
-    if (nom != NULL && nom[0] != '\0') {
-
+    if (nom != NULL && nom[0] != '\0'){
         ajouter_score(tab, NB_SCORE, nom, joueur->score);
-
         score_trier(tab, NB_SCORE);
-
         score_sauvegarder(tab, NB_SCORE);
     }
 
@@ -56,37 +45,29 @@ void enregistrer_score(Joueur *joueur)
  * @brief Convertit et dessine le score courant dans la fenetre MLV.
  * @param score Valeur du score a afficher.
  */
-void afficher_score_joueur(int score)
-{
-    char texte[20];
-    int i;
-    int nombre;
-    int chiffre;
-    int debut;
-    int fin;
-    char temporaire;
+void afficher_score_joueur(int score){
+    char texte[150], temporaire;
+    int i, nombre, chiffre, debut, fin;
 
     i = 0;
     nombre = score;
 
-    if (nombre == 0) {
+    if (nombre == 0){
         texte[i] = '0';
         i++;
     }
-
-    while (nombre > 0) {
+    
+    while (nombre > 0){
         chiffre = nombre % 10;
         texte[i] = '0' + chiffre;
         i++;
         nombre = nombre / 10;
     }
-
     texte[i] = '\0';
-
     debut = 0;
     fin = i - 1;
 
-    while (debut < fin) {
+    while (debut < fin){
         temporaire = texte[debut];
         texte[debut] = texte[fin];
         texte[fin] = temporaire;
@@ -94,8 +75,6 @@ void afficher_score_joueur(int score)
         debut++;
         fin--;
     }
-
     MLV_draw_text(20, 15, "SCORE :", MLV_COLOR_GOLD);
-
     MLV_draw_text(110, 15, texte, MLV_COLOR_WHITE);
 }
