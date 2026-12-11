@@ -13,25 +13,13 @@
  */
 int afficher_menu_sauvegarder_partie(void)
 {
-    int x;
-    int y;
-
-    int longueur_bouton = 250;
-    int largeur_bouton = 70;
-
+    int x,y;
+    int longueur_bouton = 250, largeur_bouton = 70;
     int centre_x = 760 / 2;
-
-    int bouton_x;
-    int bouton_y;
-
-    int largeur_texte;
-    int hauteur_texte;
-
-    int emplacement = 0;
-    int i;
-
+    int bouton_x, bouton_y;
+    int largeur_texte, hauteur_texte;
+    int emplacement = 0, i;
     char texte[30];
-
     MLV_Font *police;
 
     police = MLV_load_font("font/The_Bomb_Sound.ttf", 28);
